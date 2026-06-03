@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Logs / tmp
+*.log
+sync.log
+/tmp/
+
+# 显式保留（这些是给别人开箱即用的"已知型号库"）
+!corpus/
+!corpus/**
+!index/
+!index/**
+!dist/
+!dist/**
+!references/
+!references/**

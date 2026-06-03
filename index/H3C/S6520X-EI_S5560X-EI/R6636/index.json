@@ -1,0 +1,3151 @@
+{
+  "meta": {
+    "vendor": "H3C",
+    "model_family": "S6520X-EI_S5560X-EI",
+    "models": [
+      "S6520X-EI",
+      "S5560X-EI",
+      "S6520-SI",
+      "S5560X-HI",
+      "S5000-EI",
+      "MS4600"
+    ],
+    "version": "R6636",
+    "built_at": "2026-05-29T18:22:10.569329+08:00",
+    "total": 52
+  },
+  "commands": [
+    {
+      "chapter_no": "1.1.1",
+      "command_name": "bandwidth",
+      "command_template": "bandwidth bandwidth-value",
+      "undo_command": "undo bandwidth",
+      "context": "VLAN接口视图",
+      "description": "bandwidth 命令用来配置VLAN接口的期望带宽。",
+      "default_value": "接口的期望带宽＝接口的波特率÷1000（kbit/s）。",
+      "placeholders": [
+        {
+          "name": "bandwidth-value",
+          "description": "表示接口的期望带宽，取值范围为1～400000000，单位为kbit/s。",
+          "range": [
+            1,
+            400000000
+          ]
+        }
+      ],
+      "usage_guide": "接口的期望带宽会对OSPF和 IS-IS的链路开销值有影响。具体介绍请参见“三层技术-IP路由配置指导”中的“OSPF”和“IS-IS”。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface vlan-interface 1",
+        "[Sysname-Vlan-interface1] bandwidth 10000"
+      ],
+      "example_comments": [
+        "# 配置VLAN接口1的期望带宽为10000kbit/s。"
+      ],
+      "validation": [
+        {
+          "type": "range_check",
+          "param": "bandwidth-value",
+          "min": 1,
+          "max": 400000000,
+          "message": "bandwidth-value 取值范围 1～400000000"
+        }
+      ],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.1.1",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.1-bandwidth",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.10",
+      "command_name": "flow-control",
+      "command_template": "flow-control",
+      "undo_command": "undo flow-control",
+      "context": "以太网接口视图",
+      "description": "只有本端和对端设备都开启了流量控制功能，才能实现对本端以太网接口的流量控制。",
+      "default_value": "以太网接口的流量控制功能处于关闭状态。",
+      "placeholders": [],
+      "usage_guide": "配置 flow-control 命令后，设备具有发送和接收流量控制报文的能力：当本端发生拥塞时，设备会向对端发送流量控制报文；当本端收到对端的流量控制报文后，会停止报文发送。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] flow-control"
+      ],
+      "example_comments": [
+        "# 开启以太网接口FortyGigE1/0/1的流量控制功能。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.10",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.10-flow-control",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.10",
+      "command_name": "name",
+      "command_template": "name text",
+      "undo_command": "undo name",
+      "context": "VLAN视图",
+      "description": "name 命令用来指定当前VLAN的名称。",
+      "default_value": "VLAN的名称为“VLAN vlan-id ”，其中 vlan-id 为该VLAN的编号。例如，VLAN 100的名称为“VLAN 0100”。",
+      "placeholders": [
+        {
+          "name": "text",
+          "description": "VLAN名称，为1～32个字符的描述信息，可以包含字母（区分大小写）、数字、特殊字符（包括~ ! @ # $ % ^ & * ( ) - _ + = { } [ ] | \\ : ; \" ' < >\n, . /）、空格以及符合unicode编码规范的其他文字和符号。"
+        }
+      ],
+      "usage_guide": "当VLAN数量很多的时候，使用名称可以更明确的定位VLAN。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] vlan 2",
+        "[Sysname-vlan2] name test vlan"
+      ],
+      "example_comments": [
+        "# 指定VLAN 2的名称为“test vlan”。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.1.10",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [
+        "命名VLAN",
+        "VLAN名称"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.10-name",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.11",
+      "command_name": "flow-control receive enable",
+      "command_template": "flow-control receive enable",
+      "undo_command": "undo flow-control",
+      "context": "以太网接口视图",
+      "description": "flow-control receive enable 命令用来配置以太网接口的接收流量控制功能。",
+      "default_value": "以太网接口的接收流量控制功能处于关闭状态。",
+      "placeholders": [],
+      "usage_guide": "配置 flow-control receive enable 命令后，设备具有接收流量控制报文的能力，但不具有发送流量控制报文的能力。当设备收到对端的流量控制报文，会停止向对端发送报文；当本端发生拥塞时，设备不能向对端发送流量控制报文。因此，如果要应对单向网络拥塞的情况，可以在一端配置 flow-control receive enable ，在对端配置 flow-control ；如果要求本端和对端网络拥塞都能处理，则两端都必须配置 flow-control 。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] flow-control receive enable"
+      ],
+      "example_comments": [
+        "# 使能以太网接口FortyGigE1/0/1的接收流量控制功能。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.11",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.11-flow-control_receive_enable",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.11",
+      "command_name": "reserve-vlan-interface",
+      "command_template": "reserve-vlan-interface { vlan-interface-id1 [ to vlan-interface-id2 ]\n[ global ] }",
+      "undo_command": "undo reserve-vlan-interface { vlan-interface-id1 [ to vlan-interface-id2 ]\n[ global ] }",
+      "context": "系统视图",
+      "description": "reserve-vlan-interface 命令用来配置VLAN接口资源预留。",
+      "default_value": "没有任何预留VLAN接口资源。",
+      "placeholders": [
+        {
+          "name": "vlan-interface-id1",
+          "description": "预留VLAN接口资源的VLAN编号，取值范围为1～4094。",
+          "range": [
+            1,
+            4094
+          ]
+        },
+        {
+          "name": "vlan-interface-id1 to vlan-interface-id2",
+          "description": "指定预留VLAN接口资源的VLAN编号范围。 vlan-interface-id1 和 vlan-interface-id2 为预留VLAN接口资源的VLAN编号，取值范围为1～4094。 vlan-interface-id2 的值要大于或等于 vlan-interface-id1 的值。",
+          "range": [
+            1,
+            4094
+          ]
+        },
+        {
+          "name": "global",
+          "description": "配置全局类型VLAN接口资源预留。如果不指定本参数，预留的VLAN接口资源为本地类型。"
+        }
+      ],
+      "usage_guide": "· 创建指定VLAN的VLAN接口与配置该VLAN的接口资源预留互斥。请根据实际情况选择不需要使用的VLAN预留VLAN接口资源。\n· 如果某VLAN配置了预留VLAN接口资源，建议不创建和使用该VLAN。\n· 创建编号为D的三层以太网子接口或三层聚合子接口，与配置预留VLAN D的接口资源互斥（三层以太网子接口的编号规则为interface type A/B/C.D，三层聚合子接口的编号规则为interface type A.D，D表示子接口编号）。这是因为三层以太网子接口或三层聚合子接口需要收发携带子接口编号的VLAN Tag的报文，因此需要使用对应VLAN接口的资源。\n· 配置本地类型的VLAN接口资源预留，与配置相同编号VLAN接口的全局类型资源预留互斥。如果需要切换VLAN接口资源预留类型，需要先取消该VLAN的资源预留，然后重新配置。\n· 如果预留的VLAN接口资源已经被使用，则不能取消该VLAN接口的资源预留。\n· 为了便于管理和避免频繁配置VLAN接口资源预留，建议您一次预留一批编号连续的VLAN接口资源，在网络规划允许的情况下，建议优先考虑预留VLAN 3000~VLAN 3500接口资源。\n· 软件版本由不支持配置VLAN接口资源预留的版本升级为支持配置VLAN接口资源预留的版本（Release 2117及以上版本）时，需要先查看已有配置中是否有需要预留VLAN接口资源的配置，如果有，需要先配置足够数量的VLAN接口资源预留才能使相关功能正常工作。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] reserve-vlan-interface 3000",
+        "<Sysname> system-view",
+        "[Sysname] reserve-vlan-interface 3000 to 3400",
+        "<Sysname> system-view",
+        "[Sysname] reserve-vlan-interface 3400 to 3500 global"
+      ],
+      "example_comments": [
+        "# 配置VLAN接口3000资源预留（本地类型）。",
+        "# 配置VLAN接口3000～3400资源预留（本地类型）。",
+        "# 配置VLAN接口3400～3500资源预留（全局类型）。"
+      ],
+      "validation": [
+        {
+          "type": "range_check",
+          "param": "vlan-interface-id1",
+          "min": 1,
+          "max": 4094,
+          "message": "vlan-interface-id1 取值范围 1～4094"
+        },
+        {
+          "type": "range_check",
+          "param": "vlan-interface-id1 to vlan-interface-id2",
+          "min": 1,
+          "max": 4094,
+          "message": "vlan-interface-id1 to vlan-interface-id2 取值范围 1～4094"
+        }
+      ],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.1.11",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.11-reserve-vlan-interface",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.12",
+      "command_name": "interface",
+      "command_template": "interface interface-type { interface-number | interface-number.subnumber }",
+      "undo_command": null,
+      "context": "系统视图",
+      "description": "interface 命令用来进入相应接口/子接口视图。如果进入视图前，相应子接口不存在，则先创建子接口，再进入该子接口视图。",
+      "default_value": "",
+      "placeholders": [
+        {
+          "name": "interface-type",
+          "description": "指定接口类型。"
+        },
+        {
+          "name": "interface-number",
+          "description": "指定接口编号。"
+        },
+        {
+          "name": "interface-number.subnumber",
+          "description": "指定子接口编号。其中 interface-number 为主接口编号， subnumber 为子接口编号，取值范围为1～4094。",
+          "range": [
+            1,
+            4094
+          ]
+        }
+      ],
+      "usage_guide": "· 创建三层以太网子接口时，请先通过 reserve-vlan-interface 命令预留足够的VLAN接口资源，每个三层以太网接口及其每个子接口都需要占用一个VLAN接口资源，如果没有预留足够数量的VLAN接口资源将会影响三层以太网子接口成功创建。例如，需要在一个三层以太网接口上创建四个三层以太网子接口，此时需要通过 reserve-vlan-interface 命令预留出五个VLAN接口资源。\n· 配置了预留VLAN接口资源的VLAN不能再创建VLAN接口，请根据实际情况选择不需要使用的VLAN预留资源。为了便于管理和避免频繁配置VLAN接口资源预留，建议用户一次预留一批编号连续的VLAN接口资源，在网络规划允许的情况下，建议优先考虑预留VLAN 3000~VLAN 3500接口资源。\n· 如果 配置 了 预留 VLAN D 的接口资源 ，则不能创建 编号为 D 的 三层以太网子接口 （三层以太网子接口的编号规则为interface type A/B/C.D，D表示子接口编号），反之亦然。这是因为 三层以太网子接口需要 收发 携带子接口编号的 VLAN Tag 的报文，因此需要 使 用对应 VLAN 接口的资源。\n· 软件版本由不支持配置VLAN接口资源预留的版本升级为支持配置VLAN接口资源预留的版本时，设备可以加载原有配置文件正常运行。此时如果不需要新增三层以太网接口/子接口，则不需要进行预留VLAN接口资源的配置；如果需要新增三层以太网接口/子接口，请先计算原有配置中三层接口/子接口和新增的三层接口/子接口共需要占用的VLAN接口资源数量，并配置预留对应数量的VLAN接口资源，然后创建新增三层以太网接口/子接口。\n· 有关预留VLAN接口资源的详细信息，请参见\"二层技术—以太网交换”中的“VLAN”。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1]",
+        "<Sysname> system-view",
+        "[Sysname] reserve-vlan-interface 3000",
+        "[Sysname] interface fortygige 1/0/1.1",
+        "[Sysname-FortyGigE1/0/1.1]"
+      ],
+      "example_comments": [
+        "# 进入以太网接口FortyGigE1/0/1视图。",
+        "# 创建以太网子接口FortyGigE1/0/1.1并进入该子接口的视图。"
+      ],
+      "validation": [
+        {
+          "type": "range_check",
+          "param": "interface-number.subnumber",
+          "min": 1,
+          "max": 4094,
+          "message": "interface-number.subnumber 取值范围 1～4094"
+        }
+      ],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.12",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [
+        "进入接口视图"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.12-interface",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.12",
+      "command_name": "service",
+      "command_template": "独立运行模式：",
+      "undo_command": "undo service slot",
+      "context": "VLAN接口视图",
+      "description": "serv ice 命令用来指定转发当前接口流量的业务处理板。",
+      "default_value": "没有指定转发当前接口流量的业务处理板。",
+      "placeholders": [],
+      "usage_guide": "没有通过 service 命令指定转发当前接口流量的业务处理板时，直接在接收报文的单板/成员设备上进行业务处理。而某些业务（如IPsec抗重放检测）要求同一个VLAN接口的流量必须在同一个单板/成员设备上进行处理，此时可以在VLAN接口下通过 service 命令指定转发当前接口流量的业务处理板。\n需要注意的是，如果拔出指定的转发流量业务板，即使VLAN接口UP，流量也转发不通；如果重新插入指定的转发流量业务板，则流量可以恢复在指定板正常转发。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface vlan-interface200",
+        "[Sysname-Vlan-interface200] service slot 2",
+        "<Sysname> system-view",
+        "[Sysname] interface vlan-interface200",
+        "[Sysname-Vlan-interface200] service chassis 2 slot 2"
+      ],
+      "example_comments": [
+        "# 指定在2号单板转发VLAN接口200的流量。（独立运行模式）",
+        "# 指定在2号成员设备的2号板转发VLAN接口200的流量。（IRF模式）"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.1.12",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.12-service",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.13",
+      "command_name": "jumboframe enable",
+      "command_template": "jumboframe enable [ value ]",
+      "undo_command": "undo jumboframe enable",
+      "context": "以太网接口视图",
+      "description": "jumboframe enable 命令用来允许超长帧通过。",
+      "default_value": "设备允许长度为12288字节的超长帧通过。",
+      "placeholders": [
+        {
+          "name": "value",
+          "description": "以太网接口上允许通过的超长帧的最大长度，取值范围为1536～12288。",
+          "range": [
+            1536,
+            12288
+          ]
+        }
+      ],
+      "usage_guide": "多次执行本命令配置不同的 value 值时，最新的配置生效。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] jumboframe enable"
+      ],
+      "example_comments": [
+        "# 允许超长帧通过以太网接口FortyGigE1/0/1。"
+      ],
+      "validation": [
+        {
+          "type": "range_check",
+          "param": "value",
+          "min": 1536,
+          "max": 12288,
+          "message": "value 取值范围 1536～12288"
+        }
+      ],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.13",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.13-jumboframe_enable",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.13",
+      "command_name": "shutdown",
+      "command_template": "shutdown",
+      "undo_command": "undo shutdown",
+      "context": "VLAN接口视图",
+      "description": "shutdown 命令用来手工关闭VLAN接口。",
+      "default_value": "未手工关闭VLAN接口。此时VLAN接口状态受VLAN中端口状态的影响，即：当VLAN中所有以太网端口状态均为down时，VLAN接口为down状态，即关闭状态；当VLAN中有一个或一个以上的以太网端口处于up状态时，则VLAN接口处于up状态。",
+      "placeholders": [],
+      "usage_guide": "· 如果手工关闭VLAN接口，则VLAN接口的状态始终为down（Administratively），不受VLAN中端口状态的影响。\n· 配置VLAN接口参数前，为了避免配置过程中对网络造成影响，建议先使用 shutdown 命令手工关闭接口，之后再配置参数。配置完成后，使用 undo shutdown 命令取消手工关闭接口，使配置的参数生效。\n· 当VLAN接口出现故障时，可以使用 shutdown 命令手工关闭接口，然后再使用 undo shutdown 命令取消手工关闭接口，这样有可能使接口恢复正常。\n· 关闭和打开VLAN接口对于属于这个VLAN的任何一个以太网端口本身都不起作用，以太网端口的状态不随VLAN接口状态的改变而改变。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface vlan-interface 2",
+        "[Sysname-Vlan-interface2] shutdown",
+        "[Sysname-Vlan-interface2] undo shutdown"
+      ],
+      "example_comments": [
+        "# 将VLAN接口2关闭后再重新打开。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.1.13",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [
+        "关闭接口"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.13-shutdown",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.14",
+      "command_name": "link-delay",
+      "command_template": "link-delay [ msec ] delay-time [ mode { up | updown }\n]",
+      "undo_command": "undo link-delay",
+      "context": "以太网接口视图",
+      "description": "link-delay 命令用来设置以太网接口物理连接状态抑制功能。",
+      "default_value": "接口状态改变时立即上报CPU，即不进行抑制。",
+      "placeholders": [
+        {
+          "name": "msec",
+          "description": "表示配置的抑制时间为毫秒级。不指定该参数时，表示配置的抑制时间为秒级。"
+        },
+        {
+          "name": "delay-time",
+          "description": "接口物理连接状态抑制时间值。取值范围为0～30，单位为秒；当和 msec 参数一起使用的时候，取值范围为0～10000，且为100的倍数，单位为毫秒。0表示不抑制，即接口状态改变时立即上报CPU。 mode up ：设置以太网接口物理连接up状态抑制功能。 mode updown ：设置以太网接口物理连接up和down状态抑制功能。",
+          "range": [
+            0,
+            30
+          ]
+        }
+      ],
+      "usage_guide": "配置 link-delay delay-time 命令后，接口状态从up变成down时，不会立即上报CPU。而是等待 delay-time 时间后，再检查接口状态，如果状态仍然是down，再上报。接口状态从down变成up时，立即上报CPU。\n配置 link-delay delay-time mode up 命令后，接口状态从down变成up时，不会立即上报CPU。而是等待 delay-time 时间后，再检查接口状态，如果状态仍然是up，再上报。接口状态从up变成down时，立即上报CPU。\n配置 link-delay delay-time mode updown 命令后，接口状态从up变成down或者down变成up时，都不会立即上报CPU。等待 delay-time 时间后，再检查接口状态，如果状态仍然是down或者up，再上报。\n· 在同一端口上，如果多次执行本命令，则最新配置生效。\n· 对于使能了MSTP的端口不推荐使用该命令。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] link-delay 8",
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] link-delay msec 8 mode up"
+      ],
+      "example_comments": [
+        "# 设置以太网接口物理连接down状态抑制时间为8秒。",
+        "# 设置以太网接口物理连接up状态抑制时间为8毫秒。"
+      ],
+      "validation": [
+        {
+          "type": "range_check",
+          "param": "delay-time",
+          "min": 0,
+          "max": 30,
+          "message": "delay-time 取值范围 0～30"
+        }
+      ],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.14",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.14-link-delay",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.14",
+      "command_name": "vlan",
+      "command_template": "vlan { vlan-id1 [ to vlan-id2 ] | all }",
+      "undo_command": "undo vlan { vlan-id1 [ to vlan-id2 ] | all }",
+      "context": "系统视图",
+      "description": "vlan vlan-id 命令用来创建VLAN并进入VLAN视图。如果指定的VLAN已创建，则直接进入该VLAN的视图。",
+      "default_value": "系统只有一个缺省VLAN（VLAN 1）。",
+      "placeholders": [
+        {
+          "name": "vlan-id1",
+          "description": "VLAN的编号，取值范围为1～4094。",
+          "range": [
+            1,
+            4094
+          ]
+        },
+        {
+          "name": "vlan-id1 to vlan-id2",
+          "description": "指定VLAN的编号范围。 vlan-id1 和 vlan-id2 为VLAN的编号，取值范围为1～4094。 vlan - id2 的值要大于或等于 vlan - id1 的值。",
+          "range": [
+            1,
+            4094
+          ]
+        },
+        {
+          "name": "all",
+          "description": "除保留VLAN外的其他VLAN。"
+        }
+      ],
+      "usage_guide": "· VLAN 1为系统缺省VLAN，用户不能创建和删除。\n· 保留VLAN是系统为实现特定功能预留的VLAN，用户也不能手工创建和删除。\n· 动态学习到的VLAN、配置有QoS策略的VLAN、被其他应用锁定不让删除的VLAN，都不能使用 undo vlan 命令直接删除。只有将相关配置删除之后，才能删除相应的VLAN。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] vlan 2",
+        "[Sysname-vlan2]",
+        "<Sysname> system-view",
+        "[Sysname] vlan 4 to 100"
+      ],
+      "example_comments": [
+        "# 创建VLAN 2，并进入该VLAN视图。",
+        "# 批量创建VLAN 4～VLAN 100。"
+      ],
+      "validation": [
+        {
+          "type": "range_check",
+          "param": "vlan-id1",
+          "min": 1,
+          "max": 4094,
+          "message": "vlan-id1 取值范围 1～4094"
+        },
+        {
+          "type": "range_check",
+          "param": "vlan-id1 to vlan-id2",
+          "min": 1,
+          "max": 4094,
+          "message": "vlan-id1 to vlan-id2 取值范围 1～4094"
+        }
+      ],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.1.14",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [
+        "创建VLAN",
+        "新建VLAN",
+        "划分VLAN",
+        "VLAN配置"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.14-vlan",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.15",
+      "command_name": "port link-mode",
+      "command_template": "port link-mode { bridge | route }",
+      "undo_command": "undo port link-mode",
+      "context": "以太网接口视图",
+      "description": "port link-mode 命令用来切换以太网接口的工作模式。",
+      "default_value": "以太网接口工作在二层模式。",
+      "placeholders": [
+        {
+          "name": "bridge",
+          "description": "工作在二层模式。"
+        },
+        {
+          "name": "route",
+          "description": "工作在三层模式。"
+        }
+      ],
+      "usage_guide": "如果将工作模式设置为二层模式（ bridge ），则作为一个二层以太网接口使用，如果将工作模式设置为三层模式（ route ），则作为一个三层以太网接口使用。\n需要注意的是：\n· 二层以太网接口切换为三层以太网接口时，请先通过 reserve-vlan-interface 命令预留足够的VLAN接口资源，每个三层以太网接口都需要占用一个VLAN接口资源，如果没有预留足够数量的VLAN接口资源将会影响三层以太网接口成功创建。例如，需要将四个二层以太网接口切换为三层以太网接口，此时需要通过 reserve-vlan-interface 命令预留出四个VLAN接口资源。\n· 配置了预留VLAN接口资源的VLAN不能再创建VLAN接口，请根据实际情况选择不需要使用的VLAN预留资源。为了便于管理和避免频繁配置VLAN接口资源预留，建议用户一次预留一批编号连续的VLAN接口资源，在网络规划允许的情况下，建议优先考虑预留VLAN 3000~VLAN 3500接口资源。\n· 软件版本由不支持配置VLAN接口资源预留的版本升级为支持配置VLAN接口资源预留的版本时，设备可以加载原有配置文件正常运行。此时如果不需要新增三层以太网接口/子接口，则不需要进行预留VLAN接口资源的配置；如果需要新增三层以太网接口/子接口，请先计算原有配置中三层接口/子接口和新增的三层接口/子接口共需要占用的VLAN接口资源数量，并配置预留对应数量的VLAN接口资源，然后创建新增三层以太网接口/子接口。\n· 有关预留VLAN接口资源的详细信息，请参见\"二层技术—以太网交换”中的“VLAN”。\n· 接口模式切换后，除了 shutdown 命令，该以太网接口下的其它所有命令都将恢复到新模式下的缺省情况。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] port link-mode bridge",
+        "<Sysname> system-view",
+        "[Sysname] reserve-vlan-interface 3000",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] port link-mode route"
+      ],
+      "example_comments": [
+        "# 使接口FortyGigE1/0/1工作在二层模式。",
+        "# 使接口FortyGigE1/0/1工作在三层模式。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.15",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.15-port_link-mode",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.16",
+      "command_name": "priority-flow-control",
+      "command_template": "priority-flow-control { auto | enable }",
+      "undo_command": "undo priority-flow-control",
+      "context": "以太网接口视图",
+      "description": "priority-flow-control 命令用来配置开启PFC（Priority-based Flow Control，基于优先级的流量控制）功能。",
+      "default_value": "PFC功能处于关闭状态。",
+      "placeholders": [
+        {
+          "name": "auto",
+          "description": "表示与对端自动协商是否开启PFC功能。"
+        },
+        {
+          "name": "enable",
+          "description": "表示强制开启PFC功能。"
+        }
+      ],
+      "usage_guide": "PFC功能的状态由本端和对端的配置共同决定，如 表1-8 所示，第一行表示本端的PFC配置，第一列表示对端的PFC配置，使能和未使能表示协商结果。\n表1-8 PFC 配置和协商结果描述表\n本端配置 对端配置 enable auto 缺省情况 enable 使能 使能 未使能 auto 使能 · 协商成功，则为使能 · 协商失败，则为未使能 未使能 缺省情况 未使能 未使能 未使能",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] priority-flow-control auto"
+      ],
+      "example_comments": [
+        "# 在以太网接口FortyGigE1/0/1上配置PFC功能的开启模式为自动协商模式。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.16",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.16-priority-flow-control",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.17",
+      "command_name": "priority-flow-control no-drop dot1p",
+      "command_template": "priority-flow-control no-drop dot1p dot1p-list",
+      "undo_command": "undo priority-flow-control no-drop dot1p",
+      "context": "以太网接口视图",
+      "description": "priority-flow-control no-drop dot1p 命令用来开启指定802.1p优先级的PFC功能。",
+      "default_value": "所有802.1p优先级的PFC功能都处于关闭状态。",
+      "placeholders": [
+        {
+          "name": "dot1p-list",
+          "description": "802.1p优先级（CoS值，又称为dot1p优先级）列表，例如：1,3-5。（表示数值区间时使用连字符“-”，数值之间用英文格式的逗号“,”分隔，最多可配置16个字符）"
+        }
+      ],
+      "usage_guide": "当在本端和对端开启了针对某个802.1p优先级的PFC功能后，若收到携带有802.1p优先级的报文所进入的队列发生拥塞时，交换机会根据该接收报文的802.1p优先级进行判别，从而确定对报文的处理方式。\n· 若接收报文的802.1p优先级开启了PFC功能，本端则接收该报文，并向对端发送PFC pause帧，通知对端设备暂时停止发送该类报文。对端设备在接收到PFC pause帧后，将暂时停止向本端发送该类报文，暂停时间长短信息由PFC pause帧所携带。当拥塞仍然存在时，此过程将重复进行，直至拥塞解除。\n· 若接收报文的802.1p优先级没有开启PFC功能，则直接丢弃该报文。\n· PFC功能和 flow-control 流量控制功能之间配置相互影响，具体情况如 表1-9 所示。\n表1-9 PFC 功能和 flow-control 流量控制功能之间配置限制\nflow-control priority-flow-control enable priority-flow-control no-drop dot1p 说明 不可配置 完成配置 完成配置 当在端口上使能了PFC功能，且对指定的802.1p优先级也开启了PFC功能后，将无法配置该端口的 flow-control 流量控制功能 完成配置 可配置 不可配置 · 当先配置了该端口的 flow-control 流量控制功能后，此时虽然能够使能PFC功能，但无法对指定的802.1p优先级开启PFC功能 · 在端口上既配置 flow-control 流量控制功能又使能了PFC功能后，若此时本端口发生拥塞，本端口将无法产生普通pause帧和PFC pause帧以通知对端暂时停止发送报文，但可以处理接收到的普通pause帧和PFC pause帧，从而暂停向对端发送报文\n需要注意的是：\n· 不建议在802.1p优先级为0，6或7时配置PFC功能，以免影响设备IRF功能及其它协议正常运行。\n· 为了避免报文在传输过程中因拥塞而发生丢包，请在报文流经的所有端口上都进行相同的PFC功能配置。\n有关802.1p优先级、优先级信任模式、端口优先级的详细介绍，请参见“ACL和QoS配置指导”中的“优先级映射配置”。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] priority-flow-control auto",
+        "[Sysname-FortyGigE1/0/1] priority-flow-control no-drop dot1p 5"
+      ],
+      "example_comments": [
+        "# 在以太网接口FortyGigE1/0/1上配置PFC功能的开启模式为自动协商模式，并开启802.1p优先级5的PFC功能。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.17",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.17-priority-flow-control_no-drop_dot1p",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.18",
+      "command_name": "reset counters interface",
+      "command_template": "reset counters interface [ interface-type [ interface-number ] ]",
+      "undo_command": null,
+      "context": "用户视图",
+      "description": "reset counters interface 命令用来清除接口的统计信息。",
+      "default_value": "",
+      "placeholders": [
+        {
+          "name": "interface-type",
+          "description": "指定接口类型。"
+        },
+        {
+          "name": "interface-number",
+          "description": "指定接口编号。"
+        }
+      ],
+      "usage_guide": "在某些情况下，需要统计一定时间内某接口的流量，这就需要在统计开始前清除该接口原有的统计信息，重新进行统计。\n· 如果不指定 interface-type 和 interface-number ，则清除所有接口的统计信息；\n· 如果指定 interface-type 而不指定 interface-number ，则清除所有该类型接口的统计信息；\n· 如果同时指定 interface-type 和 interface-number ，则清除指定接口的统计信息。",
+      "examples": [
+        "<Sysname> reset counters interface fortygige 1/0/1"
+      ],
+      "example_comments": [
+        "# 清除以太网接口FortyGigE1/0/1的统计信息。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.18",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.18-reset_counters_interface",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.19",
+      "command_name": "reset ethernet statistics",
+      "command_template": "独立运行模式：",
+      "undo_command": null,
+      "context": "用户视图",
+      "description": "S9804交换机的主控单元和S9810交换机的交换引擎板都是设备的控制管理和交换核心，其中S9804交换机的主控单元集成在设备内，设备显示的槽位号为 0 ，S9810交换机的交换引擎板为可插拔部件，槽位号为10和11。如无特殊说明，文中的单板可以是业务板、交换引擎板或主控单元。",
+      "default_value": "",
+      "placeholders": [],
+      "usage_guide": "",
+      "examples": [
+        "<Sysname> reset ethernet statistics slot 6",
+        "<Sysname> reset ethernet statistics chassis 1 slot 1"
+      ],
+      "example_comments": [
+        "#清除以太网软件模块关于6号单板收发报文的统计信息。（独立运行模式）",
+        "#清除以太网软件模块关于成员设备1上1号单板收发报文的统计信息。（IRF模式）"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.19",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.19-reset_ethernet_statistics",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.2",
+      "command_name": "default",
+      "command_template": "default",
+      "undo_command": null,
+      "context": "VLAN接口视图",
+      "description": "default 命令用来恢复当前VLAN接口的缺省配置。",
+      "default_value": "",
+      "placeholders": [],
+      "usage_guide": "执行 default 命令并不能保证接口下的所有命令都能恢复到缺省情况，某些命令可能会由于不满足必备条件而恢复失败。因此，执行 default 命令后建议通过 display this 命令确认执行效果。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface vlan-interface 1",
+        "[Sysname-Vlan-interface1] default"
+      ],
+      "example_comments": [
+        "# 将VLAN接口1恢复为缺省配置。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.1.2",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [
+        "恢复缺省配置"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.2-default",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.20",
+      "command_name": "reset packet-drop interface",
+      "command_template": "reset packet-drop interface [ interface-type [ interface-number ] ]",
+      "undo_command": null,
+      "context": "用户视图",
+      "description": "reset packet-drop interface 命令用来清除指定接口丢弃报文的统计信息。",
+      "default_value": "",
+      "placeholders": [
+        {
+          "name": "interface-type",
+          "description": "清除指定类型接口丢弃的报文的信息。不指定该参数时，清除所有接口丢弃的报文的信息。"
+        },
+        {
+          "name": "interface-number",
+          "description": "清除指定编号接口丢弃的报文的信息。不指定该参数时，清除该类型所有接口丢弃的报文的信息。"
+        }
+      ],
+      "usage_guide": "",
+      "examples": [
+        "<Sysname> reset packet-drop interface fortygige 1/0/1",
+        "<Sysname> reset packet-drop interface"
+      ],
+      "example_comments": [
+        "# 清除以太网接口FortyGigE1/0/1丢弃报文的统计信息。",
+        "# 清除所有接口丢弃报文的统计信息。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.20",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.20-reset_packet-drop_interface",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.21",
+      "command_name": "shutdown",
+      "command_template": "shutdown",
+      "undo_command": "undo shutdown",
+      "context": "以太网接口视图/三层以太网子接口视图",
+      "description": "shutdown 命令用来关闭以太网接口/子接口。",
+      "default_value": "以太网接口均处于开启状态。",
+      "placeholders": [],
+      "usage_guide": "在某些特殊情况下（例如修改接口的工作参数），接口相关配置不能立即生效，需要关闭再打开接口后，才能生效。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] shutdown",
+        "[Sysname-FortyGigE1/0/1] undo shutdown",
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1.1",
+        "[Sysname-FortyGigE1/0/1.1] shutdown",
+        "[Sysname-FortyGigE1/0/1.1] undo shutdown"
+      ],
+      "example_comments": [
+        "# 关闭以太网接口FortyGigE1/0/1后打开该接口。",
+        "# 关闭以太网子接口FortyGigE1/0/1.1后打开该接口。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.21",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [
+        "关闭接口"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.21-shutdown",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.22",
+      "command_name": "speed",
+      "command_template": "speed { 1000 | 10000 | 40000 | auto }",
+      "undo_command": "undo speed",
+      "context": "以太网接口视图",
+      "description": "speed 命令用来设置以太网接口的速率。",
+      "default_value": "以太网接口的速率为 auto （自协商）状态。",
+      "placeholders": [
+        {
+          "name": "1000",
+          "description": "表示接口速率为1000Mbps。"
+        },
+        {
+          "name": "10000",
+          "description": "表示接口速率为10000Mbps。"
+        },
+        {
+          "name": "40000",
+          "description": "表示接口速率为40000Mbps。"
+        },
+        {
+          "name": "auto",
+          "description": "表示接口速率处于自协商状态。"
+        }
+      ],
+      "usage_guide": "使用 speed 命令设置端口速率，目的是使其与可插拔光模块进行速率匹配。\n需要注意的是：\n· 40GE 的QSFP+接口只支持配置 40000 和 auto 参数。\n· 万兆的 SFP+接口只支持配置 1000 、 10000 和 auto 参数。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] speed auto"
+      ],
+      "example_comments": [
+        "# 将以太网接口FortyGigE1/0/1的速率设置为自协商获得。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.22",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [
+        "接口速率",
+        "速率配置"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.22-speed",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.23",
+      "command_name": "using fortygige",
+      "command_template": "using fortygige",
+      "undo_command": "undo using fortygige",
+      "context": "10GE拆分接口视图",
+      "description": "using fortygige 命令用来将从40GE的QSFP+接口拆分的四个10GE接口合并为一个40GE接口。",
+      "default_value": "40GE接口作为单个接口使用，不会自动拆分。",
+      "placeholders": [],
+      "usage_guide": "如果用户需要更大的带宽，可以将已拆分的10GE接口合并为40GE接口使用。在任何一个10GE拆分接口下执行该命令均生效，无需在其它拆分接口上配置。\n需要注意的是，命令配置成功后，系统提示需要重启单板，重启后才能看到合并后的40GE接口。",
+      "examples": [
+        "<System> system-view",
+        "[System] interface ten-gigabitethernet1/0/16:1",
+        "[System-Ten-GigabitEthernet1/0/16:1] using fortygige",
+        "The interfaces Ten-GigabitEthernet1/0/16:1 through Ten-GigabitEthernet1/0/16:4 will be deleted. Continue? [Y/N]:y",
+        "Reboot line card to make the configuration take effect."
+      ],
+      "example_comments": [
+        "# 将Ten-GigabitEthernet1/0/16:1～Ten-GigabitEthernet1/0/16:4接口合并。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.23",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.23-using_fortygige",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.24",
+      "command_name": "using tengige",
+      "command_template": "using tengige",
+      "undo_command": "undo using tengige",
+      "context": "40GE接口视图",
+      "description": "using tengige 命令用来将一个40GE的QSFP+端口拆分成四个10GE接口。",
+      "default_value": "高带宽的接口单独使用，不会自动拆分。",
+      "placeholders": [],
+      "usage_guide": "为了提高端口密度，减少用户使用成本，增加组网灵活性，设备支持将一个40GE接口如FortyGigE1/0/1拆分成四个10GE接口Ten-GigabitEthernet1/0/1:1～Ten-GigabitEthernet1/0/1:4。 拆分出来的10GE接口除了命名方式外，支持的配置和特性均和普通10GE物理接口相同。\n· 需要注意的是，命令配置成功后，系统提示需要重启单板，重启后才能看到被拆分出来的多个10GE拆分接口。",
+      "examples": [
+        "<System> system-view",
+        "[System] interface fortygige 1/0/1",
+        "[System-FortyGigE1/0/1] using tengige",
+        "The interface FortyGigE1/0/1 will be deleted. Continue? [Y/N]:y",
+        "Reboot line card to make the configuration take effect."
+      ],
+      "example_comments": [
+        "# 将40GE接口FortyGigE1/0/1拆分成四个10GE接口。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.24",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.24-using_tengige",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.3",
+      "command_name": "description",
+      "command_template": "description text",
+      "undo_command": "undo description",
+      "context": "VLAN视图/VLAN接口视图",
+      "description": "description 命令用来配置当前VLAN或VLAN接口的描述信息。",
+      "default_value": "VLAN的描述信息为“VLAN vlan-id ”，其中 vlan-id 为该VLAN的编号。例如，VLAN 100的描述信息为“VLAN 0100”；VLAN接口的描述信息为该VLAN接口的接口名，如“Vlan-interface1 Interface”。",
+      "placeholders": [
+        {
+          "name": "text",
+          "description": "VLAN或VLAN接口的描述字符串，可以包含字母（区分大小写）、数字、特殊字符（包括~ ! @ # $ % ^ & * ( ) - _ + = { } [ ] | \\ : ; \" ' < >\n, . /）、空格以及符合unicode编码规范的其他文字和符号。VLAN或VLAN接口的描述信息为1～255个字符的字符串。"
+        }
+      ],
+      "usage_guide": "当设备上配置的VLAN较多时，用户可以根据功能或者连接情况为VLAN或VLAN接口设置特定的描述信息，以便记忆和管理VLAN或VLAN接口。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] vlan 2",
+        "[Sysname-vlan2] description sales-private",
+        "<Sysname> system-view",
+        "[Sysname] vlan 2",
+        "[Sysname-vlan2] quit",
+        "[Sysname] interface vlan-interface 2",
+        "[Sysname-Vlan-interface2] description linktoPC56"
+      ],
+      "example_comments": [
+        "# 将VLAN 2的描述信息配置为sales-private。",
+        "# 将VLAN接口2的描述信息配置为linktoPC56。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.1.3",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [
+        "描述",
+        "添加描述"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.3-description",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.4",
+      "command_name": "display counters",
+      "command_template": "display counters { inbound | outbound } interface [ interface-type [ interface-number ] ]",
+      "undo_command": null,
+      "context": "任意视图",
+      "description": "display counters 命令用来显示接口的流量统计信息。",
+      "default_value": "",
+      "placeholders": [
+        {
+          "name": "inbound",
+          "description": "显示输入报文的流量统计信息。"
+        },
+        {
+          "name": "outbound",
+          "description": "显示输出报文的流量统计信息。"
+        },
+        {
+          "name": "interface-type",
+          "description": "指定接口类型。"
+        },
+        {
+          "name": "interface-number",
+          "description": "指定接口编号。"
+        }
+      ],
+      "usage_guide": "· 本命令显示的是统计周期内报文的数量，统计周期可以通过 flow-interval 命令进行设置。\n· 可通过命令 reset counters interface 清除以太网接口的统计信息，具体指导请参见 reset counters interface 命令描述。\n· 如果不指定 interface-type ，则显示所有可统计的接口的流量统计信息。\n· 如果指定 interface-type 而不指定 interface-number ，则显示该类型下所有接口的流量统计信息。\n· 如果同时指定 interface-type 和 interface-number ，则显示指定接口的报文流量统计信息。",
+      "examples": [
+        "<Sysname> display counters inbound interface fortygige",
+        "Interface        \n      Total (pkts)    Broadcast (pkts)    Multicast (pkts)  Err (pkts)",
+        "FGE1/0/1        \n               100    \n           100     \n            0              0",
+        "FGE1/0/2            \n             0    \n             0      \n           0       \n      0",
+        "FGE1/0/3              \n    Overflow           Overflow           Overflow       Overflow",
+        "FGE1/0/4            \n             0    \n             0  \n               0\n             0",
+        "",
+        "Overflow: More than 14 digits\n(7 digits for column \"Err\").",
+        "--: Not supported."
+      ],
+      "example_comments": [
+        "# 显示FortyGigE类型接口的报文输入流量统计信息。",
+        "表1-1 display counters命令显示信息描述表",
+        "字段 描述 Interface 接口名称缩写 Total (pkts) 接口接收或发送报文的总数（单位为包） Broadcast (pkts) 接口接收或发送广播报文的总数（单位为包） Multicast (pkts) 接口接收或发送组播报文的总数（单位为包） Err (pkts) 接口接收或发送错误报文的总数（单位为包） Overflow: More than 14 digits (7 digits for column\n  \"Err\"). 当某个统计信息的值为Overflow时，表示该项数据的长度超过了显示范围： · 对于Err项，Overflow表示数据的长度超过了7位十进制数 · 对于其它项，Overflow表示数据的长度超过了14位十进制数 --: Not supported. 当某个统计信息的值为“--”时，表示设备不支持该项数据的统计"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.4",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [
+        "查看",
+        "查询"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.4-display_counters",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.4",
+      "command_name": "display interface vlan-interface",
+      "command_template": "display interface vlan-interface [ vlan-interface-id ] [ brief [ description ] ]",
+      "undo_command": null,
+      "context": "任意视图",
+      "description": "display interface vlan-interface 命令用来显示VLAN接口的相关信息。",
+      "default_value": "",
+      "placeholders": [
+        {
+          "name": "vlan-interface-id",
+          "description": "VLAN接口的编号，显示指定VLAN接口的信息。不指定该参数时，将显示已创建的所有VLAN接口的信息。"
+        },
+        {
+          "name": "brief",
+          "description": "显示接口的概要信息。不指定该参数时，将显示接口的详细信息。"
+        },
+        {
+          "name": "description",
+          "description": "用来显示用户配置的接口的全部描述信息。如果某接口的描述信息超过27个字符，指定 brief 参数而不指定 description 参数时，只显示描述信息中的前27个字符，超出部分不显示；指定 description 参数时，可以显示全部描述信息。"
+        }
+      ],
+      "usage_guide": "",
+      "examples": [
+        "<Sysname> display interface vlan-interface 10",
+        "Vlan-interface10",
+        "Current state: UP",
+        "Line protocol state: UP",
+        "Description: Vlan-interface10 Interface",
+        "Bandwidth: 100000 kbps",
+        "Maximum transmission unit: 1500",
+        "Internet address: 192.168.1.54/24 (primary)",
+        "IP packet frame type: Ethernet II,\nhardware address: 1231-2312-3134",
+        "IPv6 packet frame type: Ethernet II,\nhardware address: 1231-2312-3134",
+        "Last clearing of counters: Never",
+        "<Sysname> display interface vlan-interface 2 brief",
+        "Brief information on interfaces in route mode:",
+        "Link: ADM - administratively down; Stby - standby",
+        "Protocol: (s) - spoofing",
+        "Interface          \n Link Protocol Primary IP         Description",
+        "Vlan2              \n DOWN DOWN     --"
+      ],
+      "example_comments": [
+        "# 显示VLAN-interface 10的相关信息。",
+        "# 显示VLAN-interface 2的概要信息。",
+        "表1-1 display interface vlan-interface命令显示信息描述表",
+        "字段 描述 Vlan-interface2 VLAN接口名 Current state VLAN接口的物理状态，状态可能为： · DOWN ( Administratively )：表示该VLAN接口已经通过 shutdown 命令被关闭，即管理状态为关闭 · DOWN：表示该VLAN接口的管理状态为开启，但物理状态为关闭，即该接口对应的VLAN内没有处于UP状态的物理端口（可能因为没有物理连线或者线路故障） · UP：该端口的管理状态和物理状态均为开启 Line protocol state VLAN接口的链路层协议状态，状态可能为： · DOWN：该VLAN接口的协议状态为关闭 · UP：该VLAN接口的协议状态为开启 Description VLAN接口的字符串描述 Bandwidth VLAN接口的期望带宽 Maximum transmission unit VLAN接口允许通过的最大传输单元 Internet protocol processing : Disabled 该接口还不具有处理IP报文的能力（当没有为该接口配置IP地址时会显示该信息） Internet address: 192.168.1.54/24\n  (primary) 该接口的主IP地址为192.168.1.54/24（只有为该接口配置主IP地址后才会显示该信息） IP packet frame type IPv4发送帧格式 hardware address VLAN接口对应的MAC地址 IPv6 packet frame type IPv6发送帧格式 Brief information on interfaces in route mode 三层模式下（route）的接口的概要信息，即三层接口的概要信息 Link: ADM - administratively down; Stby -\n  standby · 如果某接口的Link属性值为“ADM”，则表示该接口被管理员手工关闭了，需要在该接口下执行 undo shutdown 命令才能恢复端口本身的物理状态 · 如果某接口的Link属性值为“Stby”，则表示该接口是一个备份接口 Protocol: (s) - spoofing 如果某接口的Protocol属性值中带有“(s)”字符串，则表示该接口的链路层协议状态显示是UP的，但实际可能没有对应的链路，或者所对应的链路不是永久存在而是按需建立 Interface 接口名称缩写 Link 接口物理连接状态，取值可能为： · UP：表示本链路物理上是连通的 · ADM：表示本链路被手工关闭了，需要执行 undo shutdown 命令才能恢复真实的物理状态 Protocol 接口数据链路层协议状态，取值为： · UP：表示接口的数据链路层是连通的 · DOWN：表示接口的数据链路层不通 · UP(s)：表示接口的数据链路层协议状态显示为UP，但实际可能没有对应的链路，或者对应的链路不是永久存在而是按需建立的 Primary IP 接口主IP地址 Description 接口的描述信息"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.1.4",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [
+        "查看",
+        "查询"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.4-display_interface_vlan-interface",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.5",
+      "command_name": "display counters rate",
+      "command_template": "display counters rate { inbound | outbound } interface [ interface-type [ interface-number ] ]",
+      "undo_command": null,
+      "context": "任意视图",
+      "description": "display counters rate 命令用来显示最近一个统计周期内处于up状态的接口的报文速率统计信息。",
+      "default_value": "",
+      "placeholders": [
+        {
+          "name": "inbound",
+          "description": "显示报文接收速率统计信息。"
+        },
+        {
+          "name": "outbound",
+          "description": "显示报文发送速率统计信息。"
+        },
+        {
+          "name": "interface-type",
+          "description": "指定接口类型。"
+        },
+        {
+          "name": "interface-number",
+          "description": "指定接口编号。"
+        }
+      ],
+      "usage_guide": "· 如果不指定 interface-type 和 interface-number ，则显示所有可统计的接口类型中最近一个统计周期内处于up状态的接口的报文速率统计信息。\n· 如果指定 interface-type 而不指定 interface-number ，则显示该类型下最近一个统计周期内处于up状态接口的报文速率统计信息。\n· 如果同时指定 interface-type 和 interface-number ，则显示指定接口在最近一个统计周期内报文速率统计信息。如果该接口在最近一个统计周期内一直处于down状态，则提示接口不支持该操作。\n· 统计周期可以通过 flow-interval 命令来配置。",
+      "examples": [
+        "<Sysname> display counters rate inbound interface fortygige",
+        "Interface          \n       Total (pps)       Broadcast\n(pps)       Multicast (pps)",
+        "FGE1/0/1       \n                   200    \n              --\n                  --",
+        "FGE1/0/2       \n                   300    \n              --    \n              --",
+        "FGE1/0/3       \n                   300    \n              --   \n               --",
+        "",
+        "Overflow: More than 14 digits.",
+        "--: Not supported.",
+        ""
+      ],
+      "example_comments": [
+        "# 显示FortyGigE类型接口的报文接收速率统计信息。",
+        "表1-2 display counters rate命令显示信息描述表",
+        "字段 描述 Interface 接口名称缩写 Total (pps) 在最近一个统计周期内，接口接收或发送所有类型报文的平均速率（单位为包/秒） Broadcast (pps) 在最近一个统计周期内，接口接收或发送广播报文的平均速率（单位为包/秒） Multicast (pps) 在最近一个统计周期内，接口接收或发送组播报文的平均速率（单位为包/秒） Overflow: More than 14 digits. 当某个统计信息的值为Overflow时，表示该项数据的长度超过了14位十进制数 --: Not supported. 当某个统计信息的值为“--”时，则表示设备不支持该项数据的统计"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.5",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [
+        "查看",
+        "查询"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.5-display_counters_rate",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.5",
+      "command_name": "display reserve-vlan-interface",
+      "command_template": "display reserve-vlan-interface [ global ]",
+      "undo_command": null,
+      "context": "任意视图",
+      "description": "display reserve-vlan-interface 命令用来查看VLAN接口资源预留信息。",
+      "default_value": "",
+      "placeholders": [
+        {
+          "name": "global",
+          "description": "显示配置了全局类型VLAN接口资源预留的VLAN。如果不指定本参数，仅显示配置了本地类型VLAN接口资源预留的VLAN。"
+        }
+      ],
+      "usage_guide": "",
+      "examples": [
+        "<Sysname> display reserve-vlan-interface",
+        "3000-3400",
+        "<Sysname> display reserve-vlan-interface global",
+        "3401"
+      ],
+      "example_comments": [
+        "# 查看配置了本地类型VLAN接口资源预留的VLAN。",
+        "# 查看配置了全局类型VLAN接口资源预留的VLAN。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.1.5",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [
+        "查看",
+        "查询"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.5-display_reserve-vlan-interface",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.6",
+      "command_name": "display ethernet statistics",
+      "command_template": "独立运行模式：",
+      "undo_command": null,
+      "context": "任意视图",
+      "description": "S9804交换机的主控单元和S9810交换机的交换引擎板都是设备的控制管理和交换核心，其中S9804交换机的主控单元集成在设备内，设备显示的槽位号为 0 ，S9810交换机的交换引擎板为可插拔部件，槽位号为10和11。如无特殊说明，文中的单板可以是业务板、交换引擎板或主控单元。",
+      "default_value": "",
+      "placeholders": [],
+      "usage_guide": "",
+      "examples": [
+        "<Sysname> display ethernet statistics slot 2",
+        "ETH receive packet statistics:",
+        "Totalnum        : 10447          ETHIINum     : 4459",
+        "SNAPNum         : 0              RAWNum       : 0",
+        "LLCNum          : 0              UnknownNum   : 0",
+        "ForwardNum      : 4459           ARP          : 0",
+        "MPLS            : 0              ISIS         : 0",
+        "ISIS2          \n: 0              IP           : 0",
+        "IPV6            : 0",
+        "ETH receive error statistics:",
+        "NullPoint       : 0              ErrIfindex   : 0",
+        "ErrIfcb         : 0              IfShut       : 0",
+        "ErrAnalyse      : 5988           ErrSrcMAC    : 5988",
+        "ErrHdrLen       : 0",
+        "",
+        "ETH send packet statistics:",
+        "L3OutNum        : 211            VLANOutNum   : 0",
+        "FastOutNum      : 155            L2OutNum     : 0",
+        "ETH send error statistics:",
+        "MbufRelayNum    : 0              NullMbuf     : 0",
+        "ErrAdjFwd       : 0              ErrPrepend   : 0",
+        "ErrHdrLen       : 0              ErrPad       : 0",
+        "ErrQoSTrs      \n: 0              ErrVLANTrs   : 0",
+        "ErrEncap       \n: 0              ErrTagVLAN   : 0",
+        "IfShut         \n: 0              IfErr        : 0",
+        "<Sysname> display ethernet statistics chassis 1 slot 1",
+        "ETH receive packet statistics:",
+        "Totalnum        : 10447          ETHIINum     : 4459",
+        "SNAPNum         : 0              RAWNum       : 0",
+        "LLCNum          : 0              UnknownNum   : 0",
+        "ForwardNum      : 4459           ARP          : 0",
+        "MPLS            : 0              ISIS         : 0",
+        "ISIS2           : 0              IP           : 0",
+        "IPV6            : 0",
+        "ETH receive error statistics:",
+        "NullPoint       : 0              ErrIfindex   : 0",
+        "ErrIfcb         : 0              IfShut       : 0",
+        "ErrAnalyse      : 5988           ErrSrcMAC    : 5988",
+        "ErrHdrLen       : 0",
+        "",
+        "ETH send packet statistics:",
+        "L3OutNum        : 211            VLANOutNum   : 0",
+        "FastOutNum      : 155            L2OutNum     : 0",
+        "ETH send error statistics:",
+        "MbufRelayNum    : 0              NullMbuf     : 0",
+        "ErrAdjFwd       : 0              ErrPrepend   : 0",
+        "ErrHdrLen       : 0              ErrPad       : 0",
+        "ErrQoSTrs      \n: 0              ErrVLANTrs   : 0",
+        "ErrEncap        : 0              ErrTagVLAN   : 0",
+        "IfShut          : 0              IfErr        : 0"
+      ],
+      "example_comments": [
+        "#显示以太网软件模块关于2号单板收发报文的统计信息。（独立运行模式）",
+        "#显示以太网软件模块关于成员设备1上1号单板收发报文的统计信息。（IRF模式）",
+        "表1-3 display ethernet statistics命令显示信息描述表",
+        "字段 描述 ETH receive packet statistics 以太网软件模块接收到的以太网报文的统计信息 Totalnum 接收报文的总个数 ETHIINum 接收的ETHII封装格式报文个数 SNAPNum 接收的SNAP封装格式报文个数 RAWNum 接收的RAW封装格式报文个数 ISISNum 接收的ISIS封装格式报文个数 LLCNum 接收的LLC封装格式报文个数 UnknowNum 接收的未知封装格式报文个数 ForwardNum 二层转发或上送CPU的报文个数 ARP 接收的ARP报文个数 MPLS 接收的MPLS报文个数 ISIS 接收的ISIS报文个数 ISIS2 接收的ISIS2报文个数 IP 接收的IP报文个数 ETH recieve error statistics 以太网软件模块接收错误的以太网报文的统计信息（可能是包本身包含错误或者是接收动作出错了） NullPoint 接收报文时指针为空的报文的个数 ErrIfindex 接收报文时接口索引错误的报文个数 ErrIfcb 接收报文时接口控制块错误的报文个数 IfShut 接收报文时接口shutdown的报文个数 ErrAnalyse 接收报文时报文解析错误的报文个数 ErrSrcMAC 接收的包含源MAC地址错误的报文个数 ErrHdrLen 接收的包含报文头长度错误的报文个数 ETH send packet statistics 以太网软件模块发送的以太网报文的统计信息 L3OutNum 通过三层以太网接口发送的报文总个数 VLANOutNum 通过VLAN接口发送的报文总个数 FastOutNum 快速发送的报文总个数 L2OutNum 通过二层以太网接口发送的报文总个数 MbufRelayNum 透传发送的报文总个数 ETH send error statistics 以太网软件模块发送的错误以太网报文的统计信息 NullMbuf 发送报文时空指针错误的报文个数 ErrAdjFwd 发送报文时邻接表错误的报文个数 ErrPrepend 发送报文时扩展错误的报文个数 ErrHdrLen 发送的包含报文头长度错误的报文个数 ErrPad 发送报文时填充错误的报文个数 ErrQoSTrs 发送报文时QoS发送失败的报文个数 ErrVLANTrs 发送报文时VLAN发送失败的报文个数 ErrEncap 发送报文时封装链路头失败的报文个数 ErrTagVLAN 发送报文时封装VLAN TAG失败的报文个数 IfShut 发送报文时端口shutdown的报文个数 IfErr 发送报文时出接口错误的报文个数"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.6",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [
+        "查看",
+        "查询"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.6-display_ethernet_statistics",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.6",
+      "command_name": "display vlan",
+      "command_template": "display vlan [ vlan-id1 [ to vlan-id2 ] | all | dynamic | reserved | static ]",
+      "undo_command": null,
+      "context": "任意视图",
+      "description": "display vlan 命令用来显示VLAN的相关信息。",
+      "default_value": "",
+      "placeholders": [
+        {
+          "name": "vlan-id1",
+          "description": "显示指定VLAN的信息。 vlan-id1 为VLAN的编号，取值范围为1～4094。",
+          "range": [
+            1,
+            4094
+          ]
+        },
+        {
+          "name": "vlan-id1 to vlan-id2",
+          "description": "显示ID在指定范围内的VLAN的信息。 vlan-id1 和 vlan-id2 为指定VLAN的编号，取值范围为1～4094。 vlan - id2 的值要大于或等于 vlan - id1 的值。",
+          "range": [
+            1,
+            4094
+          ]
+        },
+        {
+          "name": "all",
+          "description": "显示除保留VLAN外的其他VLAN的信息。"
+        },
+        {
+          "name": "dynamic",
+          "description": "显示系统动态创建的VLAN的数量和编号。"
+        },
+        {
+          "name": "reserved",
+          "description": "显示系统保留VLAN的信息。保留VLAN是设备根据功能实现的需要预留的VLAN。保留VLAN由协议模块来指定，为协议模块服务，用户不能对保留VLAN进行任何操作。"
+        },
+        {
+          "name": "static",
+          "description": "显示系统静态创建的VLAN的数量和VLAN编号。静态VLAN是指通过命令行手工创建的VLAN。"
+        }
+      ],
+      "usage_guide": "",
+      "examples": [
+        "<Sysname> display vlan 2",
+        "VLAN ID: 2",
+        "VLAN type: Static",
+        "Route interface: Not configured",
+        "Description: VLAN 0002",
+        "Name: VLAN 0002",
+        "Tagged ports:   None",
+        "Untagged ports:",
+        "FortyGigE1/0/1  FortyGigE1/0/2  FortyGigE1/0/3",
+        "<Sysname> display vlan 3",
+        "VLAN ID: 3",
+        "VLAN type: static",
+        "Route interface: Configured",
+        "IPv4 address: 1.1.1.1",
+        "IPv4 Subnet mask: 255.255.255.0",
+        "Description: VLAN 0003",
+        "Name: VLAN 0003",
+        "Tagged ports:   None",
+        "Untagged ports: None"
+      ],
+      "example_comments": [
+        "# 显示VLAN 2的信息。",
+        "# 显示VLAN 3的信息。",
+        "表1-2 display vlan命令显示信息描述表",
+        "字段 解释 VLAN ID VLAN的编号 VLAN type VLAN的类型： · Static：静态VLAN · Dynamic：动态VLAN Route interface 设备上是否创建了对应的VLAN接口： · Not configured：未创建 · Configured：已创建 Description VLAN的描述信息 Name VLAN的名称 IP address VLAN接口的主用IP地址（如果VLAN接口没有配置IP地址，则不显示该字段），如果VLAN接口上还配置了从IP地址，可以使用 display interface vlan-interface 或者在VLAN接口视图下使用 display this 命令查看 Subnet mask VLAN接口的主用IP地址的子网掩码（如果VLAN接口没有配置IP地址，则不显示该字段） Tagged ports 该VLAN报文从哪些端口发送时需要携带Tag标记 Untagged ports 该VLAN报文从哪些端口发送时不需要携带Tag标记"
+      ],
+      "validation": [
+        {
+          "type": "range_check",
+          "param": "vlan-id1",
+          "min": 1,
+          "max": 4094,
+          "message": "vlan-id1 取值范围 1～4094"
+        },
+        {
+          "type": "range_check",
+          "param": "vlan-id1 to vlan-id2",
+          "min": 1,
+          "max": 4094,
+          "message": "vlan-id1 to vlan-id2 取值范围 1～4094"
+        }
+      ],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.1.6",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [
+        "查看VLAN",
+        "查看",
+        "查询"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.6-display_vlan",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.7",
+      "command_name": "display interface",
+      "command_template": "display interface [ interface-type ] [ brief [ down ] ]",
+      "undo_command": null,
+      "context": "任意视图",
+      "description": "display interface 命令用来显示指定接口当前的运行状态和相关信息。",
+      "default_value": "",
+      "placeholders": [
+        {
+          "name": "interface-type",
+          "description": "指定接口类型。"
+        },
+        {
+          "name": "interface-number",
+          "description": "指定接口编号。"
+        },
+        {
+          "name": "interface-number.subnumber",
+          "description": "指定子接口编号。其中 interface-number 为主接口编号， subnumber 为子接口编号，取值范围为1～4094。",
+          "range": [
+            1,
+            4094
+          ]
+        },
+        {
+          "name": "brief",
+          "description": "显示接口的概要信息。不指定该参数时，将显示接口的详细信息。"
+        },
+        {
+          "name": "down",
+          "description": "显示当前物理状态为down的接口的信息以及down的原因。不指定该参数时，将不会根据接口物理状态来过滤显示信息。"
+        },
+        {
+          "name": "description",
+          "description": "用来显示用户配置的接口的全部描述信息。如果某接口的描述信息超过27个字符，不指定该参数时，只显示描述信息中的前27个字符，超出部分不显示；指定该参数时，可以显示全部描述信息。"
+        }
+      ],
+      "usage_guide": "· 如果不指定接口类型和接口编号，则显示所有接口的信息；\n· 如果仅指定接口类型，则显示所有该类型接口的信息；\n· 如果同时指定接口类型和接口编号，则显示指定接口的信息。",
+      "examples": [
+        "<Sysname> display interface fortygige 1/0/1",
+        "FortyGigE1/0/1",
+        "Current state: DOWN",
+        "Line protocol state: DOWN",
+        "Description: FortyGigE1/0/1 Interface",
+        "Bandwidth: 40000000kbps",
+        "Maximum Transmit Unit: 1500",
+        "Internet protocol processing: disabled",
+        "IP Packet Frame Type:PKTFMT_ETHNT_2,\nHardware Address: 000c-2963-b75d",
+        "IPv6 Packet Frame Type:PKTFMT_ETHNT_2,\nHardware Address: 000c-2963-b75d",
+        "Media type is not sure,Port hardware type is No connector",
+        "Port priority: 0",
+        "Unknown-speed mode, unknown-duplex mode",
+        "Link speed type is autonegotiation,\nlink duplex type is autonegotiation",
+        "Flow-control is not enabled",
+        "The Maximum Frame Length is 12288",
+        "Last clearing of counters: Never",
+        "Peak value of input: 0 bytes/sec, at 2013-06-26 14:03:36",
+        "Peak value of output: 0 bytes/sec, at 2013-06-26 14:03:36",
+        "Last 300 seconds input:  0 packets/sec 0 bytes/sec -%",
+        "Last 300 seconds output:  0 packets/sec 0 bytes/sec -%",
+        "Input (total):  0 packets, 0 bytes",
+        "0 unicasts, 0 broadcasts,  0 multicasts, 0 pauses",
+        "Input (normal):  0 packets, -\nbytes",
+        "0 unicasts, 0 broadcasts, 0 multicasts, 0 pauses",
+        "Input:  0 input errors, 0 runts,\n0 giants, 0 throttles",
+        "0 CRC,  0 frame, - overruns, 0 aborts",
+        "- ignored, - parity errors",
+        "Output (total):  0 packets, 0 bytes",
+        "0 unicasts, 0 broadcasts,  0 multicasts, 0 pauses",
+        "Output (normal):  0 packets, -\nbytes",
+        "0 unicasts, 0 broadcasts, 0 multicasts, 0 pauses",
+        "Output:  0 output errors, \n- underruns, - buffer failures",
+        "0 aborts,  0 deferred, 0 collisions, 0 late collisions",
+        "0 lost carrier, - no carrier",
+        "<Sysname> display interface fortygige 1/0/1",
+        "FortyGigE1/0/1",
+        "Current state: DOWN",
+        "Line protocol state: DOWN",
+        "IP Packet Frame Type: PKTFMT_ETHNT_2,\nHardware Address: 000c-2963-b767",
+        "Description: FortyGigE1/0/1 Interface",
+        "Bandwidth: 40000000kbps",
+        "Loopback is not set",
+        "Media type is not sure,Port hardware type is No connector",
+        "Unknown-speed mode, unknown-duplex mode",
+        "Link speed type is autonegotiation,\nlink duplex type is autonegotiation",
+        "The Maximum Frame Length is 12288",
+        "Allow jumbo frame to pass",
+        "Broadcast MAX-ratio: 100%",
+        "Multicast MAX-ratio: 100%",
+        "Unicast MAX-ratio: 100%",
+        "PVID: 1",
+        "Mdi type: automdix",
+        "Port link-type: access",
+        "Tagged Vlan:   none",
+        "UnTagged Vlan: 1",
+        "Port priority: 2",
+        "Last clearing of counters: Never",
+        "Peak value of input: 0 bytes/sec, at 00-00-00 00:00:00",
+        "Peak value of output: 0 bytes/sec, at 00-00-00 00:00:00",
+        "Last 300 seconds input:  0 packets/sec 0 bytes/sec -%",
+        "Last 300 seconds output:  0 packets/sec 0 bytes/sec -%",
+        "Input (total):  0 packets,\n0 bytes",
+        "0 unicasts, 0 broadcasts, 0 multicasts, 0 pauses",
+        "Input (normal):  0 packets, - bytes",
+        "0 unicasts, 0 broadcasts, 0 multicasts, 0 pauses",
+        "Input:  0 input errors, 0 runts, 0 giants, 0 throttles",
+        "0 CRC, 0 frame, - overruns, 0 aborts",
+        "- ignored, - parity errors",
+        "Output (total): 0 packets, 0 bytes",
+        "0 unicasts, 0 broadcasts, 0 multicasts, 0 pauses",
+        "Output (normal): 0 packets, -\nbytes",
+        "0 unicasts, 0 broadcasts, 0 multicasts, 0 pauses",
+        "Output: 0 output errors, -\nunderruns, - buffer failures",
+        "0 aborts, 0 deferred, 0 collisions, 0 late collisions",
+        "0 lost carrier, - no carrier",
+        "<Sysname> display interface brief",
+        "Brief information on interface(s)\nunder route mode:",
+        "Link: ADM - administratively down; Stby - standby",
+        "Protocol: (s) – spoofing",
+        "Interface         \n  Link Protocol Main IP         Description",
+        "FGE1/0/11            DOWN DOWN     --",
+        "InLoop0          \n   UP   UP(s)    --",
+        "M-GE0/0/0            UP   UP       192.168.0.98",
+        "NULL0           \n    UP   UP(s)    --",
+        "REG0             \n   DOWN --       --",
+        "",
+        "Brief information on interface(s)\nunder bridge mode:",
+        "Link: ADM - administratively down; Stby - standby",
+        "Speed or Duplex: (a)/A - auto; H -\nhalf; F - full",
+        "Type: A - access; T - trunk; H -\nhybrid",
+        "Interface            Link Speed   Duplex Type PVID Description",
+        "FGE1/0/1             DOWN auto    A      A    1",
+        "FGE1/0/2             DOWN auto    A      A    10",
+        "FGE1/0/3             DOWN auto    A      A    1    aaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "FGE1/0/4             DOWN auto    A      A    1",
+        "FGE1/0/5             DOWN auto    A      A    1",
+        "FGE1/0/6             DOWN auto    A      A    1",
+        "FGE1/0/7             DOWN auto    A      A    1",
+        "FGE1/0/8             DOWN auto    A      A    1",
+        "FGE1/0/9             DOWN auto    A      A    1",
+        "<Sysname> display interface fortygige 1/0/3 brief description",
+        "Brief information on interface(s) under bridge mode:",
+        "Link: ADM - administratively down; Stby - standby",
+        "Speed or Duplex: (a)/A - auto; H -\nhalf; F - full",
+        "Type: A - access; T - trunk; H -\nhybrid",
+        "Interface            Link Speed   Duplex Type PVID Description",
+        "FGE1/0/3             DOWN auto    A      A    1    aaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "<Sysname> display interface brief down",
+        "Brief information on interface(s)\nunder route mode:",
+        "Link: ADM - administratively down; Stby - standby",
+        "Interface        \n     Link Cause",
+        "FGE1/0/11            DOWN Not connected",
+        "REG0                 DOWN Not connected",
+        "",
+        "Brief information on interface(s)\nunder bridge mode:",
+        "Link: ADM - administratively down; Stby - standby",
+        "Interface       \n      Link Cause",
+        "FGE1/0/1             DOWN Not connected",
+        "FGE1/0/2             DOWN Not connected",
+        "FGE1/0/3             DOWN Not connected"
+      ],
+      "example_comments": [
+        "# 查看三层以太网接口FortyGigE1/0/1的运行状态和相关信息。",
+        "表1-4 display interface（三层以太网接口）命令显示信息描述表",
+        "字段 描述 FortyGigE1/0/1 接口FortyGigE1/0/1的相关信息 Current state 接口的物理状态，状态可能为： · Administratively DOWN：表示该接口已经通过 shutdown 命令被关闭，即管理状态为关闭 · DOWN：表示该接口的管理状态为开启，但物理状态为关闭（可能因为没有物理连线或者线路故障） · UP：该端口的管理状态和物理状态均为开启 Line protocol state 接口的链路层协议状态。其值由链路层经过参数协商决定，取值为： · UP：表示数据链路层协议状态为开启 · UP (spoofing)：表示该接口的数据链路层协议状态为开启，但实际可能没有对应的链路，或者所对应的链路不是永久存在而是按需建立。通常NULL、LoopBack等接口会具有该属性 · DOWN：表示数据链路层协议状态为关闭 · DOWN (DLDP DOWN)：表示由于DLDP模块检测到单通而关闭接口的数据链路层 · DOWN (LAGG DOWN)：表示聚合接口中没有选中的成员端口 · DOWN (OAM DOWN)：表示由于以太网OAM模块检测到远端链路故障而关闭接口的数据链路层 · DOWN (DLDP and LAGG DOWN)：表示接口的数据链路层被DLDP和LAGG模块关闭 · DOWN (DLDP and OAM DOWN)：表示接口的数据链路层被DLDP和OAM模块关闭 · DOWN (OAM and LAGG DOWN)：表示接口的数据链路层被OAM和LAGG模块关闭 · DOWN (DLDP, OAM and LAGG DOWN)：表示接口的数据链路层被DLDP、OAM和LAGG模块关闭 Description 接口的描述信息 Bandwidth 接口的期望带宽 Maximum Transmit Unit 接口的MTU Internet protocol processing: disabled 接口当前不能处理IP报文 Internet Address is 192.168.1.200/24 Primary 接口的主IP地址 IP Packet Frame Type，Hardware Address IP报文发送帧格式，硬件地址 IPv6 Packet Frame Type，Hardware Address IPv6报文发送帧格式，硬件地址 Last clearing of counters 最近一次使用 reset counters interface 命令清除接口下的统计信息的时间。如果从设备启动一直没有执行 reset counters interface 命令清除过该接口下的统计信息，则显示Nerver Last 300 seconds input 最近300秒钟的平均输入速率：bytes/sec表示平均每秒输入的字节数，bits/sec表示平均每秒输入的比特数，packets/sec表示平均每秒输入的包数 Last 300 seconds output 最近300秒钟的平均输出速率：bytes/sec表示平均每秒输出的字节数，bits/sec表示平均每秒输出的比特数，packets/sec表示平均每秒输出的包数",
+        "# 查看二层以太网接口FortyGigE1/0/1的运行状态和相关信息。",
+        "表1-5 display interface（二层以太网接口）命令显示信息描述表",
+        "字段 描述 FortyGigE1/0/1 接口FortyGigE1/0/1的相关信息 Current state 接口的物理状态，状态可能为： · Administratively DOWN：表示该接口已经通过 shutdown 命令被关闭，即管理状态为关闭 · DOWN：表示该接口的管理状态为开启，但物理状态为关闭（可能因为没有物理连线或者线路故障） · UP：该端口的管理状态和物理状态均为开启 Line protocol state 接口的链路层协议状态。其值由链路层经过参数协商决定，取值为： · UP：表示数据链路层协议状态为开启 · UP (spoofing)：表示该接口的数据链路层协议状态为开启，但实际可能没有对应的链路，或者所对应的链路不是永久存在而是按需建立。通常NULL、LoopBack等接口会具有该属性 · DOWN：表示数据链路层协议状态为关闭 · DOWN (DLDP DOWN)：表示由于DLDP模块检测到单通而关闭接口的数据链路层 · DOWN (LAGG DOWN)：表示聚合接口中没有选中的成员端口 · DOWN (OAM DOWN)：表示由于以太网OAM模块检测到远端链路故障而关闭接口的数据链路层 · DOWN (DLDP and LAGG DOWN)：表示接口的数据链路层被DLDP和LAGG模块关闭 · DOWN (DLDP and OAM DOWN)：表示接口的数据链路层被DLDP和OAM模块关闭 · DOWN (OAM and LAGG DOWN)：表示接口的数据链路层被OAM和LAGG模块关闭 · DOWN (DLDP, OAM and LAGG DOWN)：表示接口的数据链路层被DLDP、OAM和LAGG模块关闭 IP Packet Frame Type 以太网帧格式，取值为PKTFMT_ETHNT_2表示报文以Ethernet II型帧格式封装 Hardware address 接口的MAC地址 Description 接口的描述信息 Bandwidth 接口的期望带宽 Loopback is set internal 以太网接口正在进行对内环回测试 Loopback is set external 对以太网接口进行对外环回测试 Loopback is not set 接口环回没有设置 40Gbps-speed mode 接口速率为40Gbps Unknown-speed mode 速率未知，可能因为速率协商失败或者接口物理未连通 full-duplex mode 接口工作在全双工模式 unknown-duplex mode 未知双工模式，可能因为双工模式协商失败或者接口物理未连通 Link speed type is autonegotiation 当用户配置了 speed auto 时显示该信息 Link speed type is force link 当用户使用 speed 命令配置了具体的速率时显示该信息，例如10M或者100M等 link duplex type is autonegotiation 当用户配置了 duplex auto 时显示该信息 link duplex type is force link 当用户使用 duplex 命令配置了具体的双工模式时显示该信息，例如half或者full The Maximum Frame Length 接口允许通过的最大以太网帧长度 Allow jumbo frame to pass 允许长帧通过 Broadcast MAX- 广播风暴抑制阈值，可能为ratio（百分比）、pps或者kbps，与用户的配置有关 Multicast MAX- 组播风暴抑制阈值，可能为ratio（百分比）、pps或者kbps，与用户的配置有关 Unicast MAX- 未知单播风暴抑制阈值，可能为ratio（百分比）、pps或者kbps，与用户的配置有关 PVID 接口所在的缺省 VLAN ID Mdi type 网线类型，取值为automidx、mdi或mdix，与用户的配置有关 Port link-type 链路类型，取值为access、trunk或hybrid，与用户的配置有关 Tagged Vlan 通过该接口后携带Tag的VLAN UnTagged Vlan 通过该接口后不再携带Tag的VLAN Port priority 接口优先级 Last clearing of counters 最近一次使用 reset counters interface 命令清除接口下的统计信息的时间。如果从设备启动一直没有执行 reset counters interface 命令清除过该接口下的统计信息，则显示Nerver Peak value of input 接口输入流量的峰值速率大小（单位为bytes/sec）以及峰值产生的时间 Peak value of output 接口输出流量的峰值速率大小（单位为bytes/sec）以及峰值产生的时间 Last 300 seconds input:  0 packets/sec 0 bytes/sec -% Last 300 seconds output:  0 packets/sec 0 bytes/sec -% 端口在最近300秒接收和转发报文的平均速率，单位分别为数据包/秒和字节/秒，以及实际速率和接口最大速率的百分比 如果值显示为“-”，则表示不支持该统计项 Input(total):  0 packets, 0 bytes 0 unicasts,\n  0 broadcasts, 0 multicasts, 0 pauses 端口接收报文的统计值，包括正常报文、异常报文和正常PAUSE帧的报文数、字节数 端口接收的单播报文、广播报文、组播报文和PAUSE帧的数量 如果值显示为“-”，则表示不支持该统计项 Input(normal):  0 packets, - bytes 0 unicasts,\n  0 broadcasts, 0 multicasts, 0 pauses 端口接收的正常报文的统计值，包括正常报文和正常PAUSE帧的报文数、字节数 端口接收的正常单播报文、广播报文、组播报文和PAUSE帧的数量 如果值显示为“-”，则表示不支持该统计项 input errors 端口接收的错误报文的统计值 runts 接收到的超小帧的数量 超小帧是指长度小于64字节、格式正确且包含有效的CRC字段的帧 giants 接收到的超大帧的数量 超大帧是指有效长度大于端口允许通过最大报文长度的帧： · 对于禁止长帧通过的以太网端口，超大帧是指有效长度大于1518字节（不带VLAN Tag）或大于1522字节（带VLAN Tag报文）的帧 · 对于允许长帧通过的以太网端口，超大帧是指有效长度大于指定最大长帧长度的帧 throttles 端口出现throttles的次数 当缓存或CPU过载时，设备将端口关闭情况称为throttle CRC 接收到的CRC校验错误、长度正常的帧的数量 frame 接收到的CRC校验错误、且长度不是整字节数的帧的数量 overruns 当端口的接收速率超过接收队列的处理能力时，导致报文被丢弃 aborts 接收到的非法报文总数，非法报文包括： · 报文碎片：长度小于64字节（长度可以为整数或非整数）且CRC校验错误的帧 · jabber帧：有效长度大于端口允许通过的最大报文长度，且CRC校验错误的帧（长度可以为整字节数或非整字节数）。如对于禁止长帧通过的以太网端口，jabber帧是指大于1518（不带VLAN Tag）或1522（带VLAN Tag）字节，且CRC校验错误的帧；对于允许长帧通过的以太网端口，jabber帧是指有效长度大于指定最大长帧长度，且CRC校验错误的帧 · 符号错误帧：报文中至少包含1个错误的符号 · 操作码未知帧：报文是MAC控制帧，但不是Pause帧 · 长度错误帧：报文中802.3长度字段与报文实际长度（46～1500字节）不匹配 ignored 由于端口接收缓冲区不足等原因而丢弃的报文数量 parity errors 接收到的奇偶校验错误的帧的数量 Output(total): 0 packets, 0 bytes 0 unicasts,\n  0 broadcasts, 0 multicasts, 0 pauses 端口发送报文的统计值，包括正常报文、异常报文和正常PAUSE帧的报文数、字节数 端口发送的单播报文、广播报文、组播报文和PAUSE帧的数量 如果值显示为“-”，则表示不支持该统计项 Output(normal): 0 packets, - bytes 0 unicasts,\n  0 broadcasts, 0 multicasts, 0 pauses 端口发送的正常报文的统计值，包括正常报文和正常PAUSE帧的报文数、字节数 端口发送的正常单播报文、广播报文、组播报文和PAUSE帧的数量 如果值显示为“-”，则表示不支持该统计项 output errors 各种发送错误的报文总数 underruns 当端口的发送速率超过了发送队列的处理能力，导致报文被丢弃，是一种非常少见的硬件异常 buffer failures 由于端口发送缓冲区不足而丢弃的报文数量 aborts 发送失败的报文总数，即报文已经开始发送，但由于各种原因（如冲突）而导致发送失败 deferred 延迟报文的数量，延迟报文是指发送前检测到冲突而被延迟发送的报文 collisions 冲突帧的数量，冲突帧是指在发送过程中检测到冲突的而停止发送的报文 late collisions 延迟冲突帧的数量，延迟冲突帧是指帧的前512 bits已经被发送，由于检测到冲突，该帧被延迟发送 lost carrier 载波丢失，一般适用于串行WAN接口，发送过程中，每丢失一个载波，此计数器加一 no carrier 无载波，一般适用于串行WAN接口，当试图发送帧时，如果没有载波出现，此计数器加一",
+        "# 显示所有接口的概要信息。",
+        "# 显示接口FortyGigE 1/0/3的概要信息，包括用户配置的全部描述信息。",
+        "# 显示当前物理状态为down的接口的信息以及down的原因。",
+        "表1-6 display interface brief命令显示信息描述表",
+        "字段 描述 Brief information on interface(s) under route mode: 三层模式下（route）接口的概要信息，即三层接口的概要信息 Link: ADM - administratively down; Stby - standby · 如果某接口的Link属性值为ADM，则表示该接口被管理员手工关闭了，需要在该接口下执行 undo shutdown 命令才能恢复端口本身的物理状态 · 如果某接口的Link属性值为Stby，则表示该接口为备份接口 Protocol: (s) - spoofing 如果某接口的Protocol属性值中带有“(s)”，则表示该接口的数据链路层协议状态显示为UP，但实际可能没有对应的链路，或者所对应的链路不是永久存在而是按需建立。通常NULL、LoopBack等接口会具有该属性 Interface 接口名称缩写 Link 接口物理连接状态，取值为： · UP：表示本链路物理上是连通的 · DOWN：表示本链路物理上不通的 · ADM：表示本链路被手工关闭了，需要执行 undo shutdown 命令才能恢复真实的物理状态 · Stby：表示该接口是一个备份接口 Protocol 接口数据链路层协议状态，可以为up或down（Spoofing：接口的欺骗属性，即接口的数据链路层协议状态显示为UP，但实际可能没有对应的链路，或者所对应的链路不是永久存在而是按需建立） Main IP 接口主IP地址 Description 用户通过 description 命令给接口配置的描述信息。使用 display interface brief 命令，不指定 description 参数时，该字段最多显示27个字符；指定 description 参数时，可显示配置的全部描述信息 The brief information of interface(s) under bridge mode: 二层模式下（bridge）的接口概要信息，即二层接口的概要信息 Speed or Duplex: (a)/A - auto; H - half; F - full 如果某接口的Speed属性值为“(a)”，则表示该接口的速率是通过自动协商获取的 如果某接口的Duplex属性值为“(a)”或者“A”，则表示该接口的Duplex属性是通过自动协商获取的；取值为“H”则表示为半双工；取值为“F”则表示为全双工 Type: A - access; T - trunk; H - hybrid 接口的链路类型， · A：表示Access链路类型 · H：表示Hybrid链路类型 · T：表示Trunk链路类型 Speed 接口的速率，单位为bps Duplex 接口的双工模式，取值为： · A：表示双工模式由自动协商结果决定 · F：表示全双工 · F(a)：表示自由协商的结果为全双工 · H：表示半双工 · H(a)：表示自由协商的结果为半双工 Type 链路类型，取值为： · A：表示Access链路类型 · H：表示Hybrid链路类型 · T：表示Trunk链路类型 PVID 接口所在的缺省 VLAN ID Cause 接口物理连接状态为down的原因，取值为： · Administratively：表示本链路被手工关闭了（配置了 shutdown 命令），需要执行 undo shutdown 命令才能恢复真实的物理状态 · DOWN ( Link-Aggregation interface down )：聚合接口被关闭后，该聚合接口的所有成员端口的状态会显示为DOWN，down的原因会显示为DOWN ( Link-Aggregation interface down ) · DOWN (Loopback detection down)：由于环路检测模块检测到环路而自动关闭接口 · IRF-link-down：当IRF链路检测功能检测到某成员设备上某MDC中的IRF链路状态为DOWN时，会将该成员设备上这个MDC中除了保留接口外的所有物理接口状态设置为DOWN，down的原因会显示为IRF-link-down · MAD ShutDown：当IRF分裂后，处于Recovery状态的IRF会将除了保留接口外的所有接口状态设置为DOWN，down的原因会显示为MAD ShutDown · Not connected：表示没有物理连接（可能没有插网线或者网线故障） · Storm-Constrain：表示端口上因为未知单播、组播或广播报文中某类报文的流量大于其上限阈值而被关闭 · STP DOWN：由于触发了STP BPDU保护而自动关闭接口 · Port Security Disabled：因检测到端口收到非法报文，端口安全的入侵检测机制将端口关闭 · Standby：表示接口处于备份状态"
+      ],
+      "validation": [
+        {
+          "type": "range_check",
+          "param": "interface-number.subnumber",
+          "min": 1,
+          "max": 4094,
+          "message": "interface-number.subnumber 取值范围 1～4094"
+        }
+      ],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.7",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [
+        "查看接口",
+        "查询接口状态",
+        "查看",
+        "查询"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.7-display_interface",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.7",
+      "command_name": "display vlan brief",
+      "command_template": "display vlan brief",
+      "undo_command": null,
+      "context": "任意视图",
+      "description": "display vlan brief 命令用来显示设备上所有已创建VLAN的概要信息。",
+      "default_value": "",
+      "placeholders": [],
+      "usage_guide": "",
+      "examples": [
+        "<Sysname> display vlan brief",
+        "Brief information about all VLANs:",
+        "Supported Minimum VLAN ID: 1",
+        "Supported Maximum VLAN ID: 4094",
+        "Default VLAN ID: 1",
+        "VLAN ID   Name                             Port",
+        "1         VLAN 0001                        XGE1/0/1  XGE1/0/2  XGE1/0/3  XGE1/0/4",
+        "XGE1/0/5  XGE1/0/6  XGE1/0/7  XGE1/0/8",
+        "XGE1/0/9  XGE1/0/10  XGE1/0/11",
+        "XGE1/0/12  XGE1/0/13  XGE1/0/14",
+        "XGE1/0/15  XGE1/0/16  XGE1/0/17",
+        "XGE1/0/18  XGE1/0/19  XGE1/0/20",
+        "XGE1/0/21  XGE1/0/22  XGE1/0/23",
+        "XGE1/0/24  XGE1/0/25  XGE1/0/26",
+        "XGE1/0/27  XGE1/0/28  XGE1/0/29",
+        "XGE1/0/30  XGE1/0/31  XGE1/0/32",
+        "XGE1/0/33  XGE1/0/34  XGE1/0/35",
+        "XGE1/0/36  XGE1/0/37  XGE1/0/38",
+        "XGE1/0/39  XGE1/0/40  XGE1/0/41",
+        "XGE1/0/42  XGE1/0/43  XGE1/0/44",
+        "XGE1/0/45  XGE1/0/46  XGE1/0/47",
+        "XGE1/0/48",
+        "2         VLAN 0002"
+      ],
+      "example_comments": [
+        "# 显示设备上所有已创建VLAN的概要信息。",
+        "表1-3 display vlan brief 命令显示信息描述表",
+        "字段 解释 Brief information about all VLANs: 所有VLAN 的概要信息 Supported Minimum VLAN ID 系统支持的最小VLAN ID Supported Maximum VLAN ID 系统支持的最大VLAN ID Default VLAN ID 缺省VLAN ID VLAN ID VLAN 的编号 Name VLAN 的名称 Port 允许该VLAN 报文通过的端口"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.1.7",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [
+        "VLAN摘要",
+        "查看",
+        "查询"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.7-display_vlan_brief",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.8",
+      "command_name": "display packet-drop",
+      "command_template": "display packet-drop { interface [ interface-type [ interface-number ]\n] | summary }",
+      "undo_command": null,
+      "context": "任意视图",
+      "description": "display packet-drop 命令用来显示接口丢弃的报文的信息。",
+      "default_value": "",
+      "placeholders": [
+        {
+          "name": "interface-type",
+          "description": "显示指定类型接口丢弃的报文的信息。不指定该参数时，显示所有接口丢弃的报文的信息。"
+        },
+        {
+          "name": "interface-number",
+          "description": "显示指定编号接口丢弃的报文的信息。不指定该参数时，显示该类型所有接口丢弃的报文的信息。"
+        },
+        {
+          "name": "summary",
+          "description": "将所有接口丢弃报文的统计信息累计后再显示。"
+        }
+      ],
+      "usage_guide": "",
+      "examples": [
+        "<Sysname> display packet-drop interface fortygige 1/0/1",
+        "FortyGigE1/0/1:",
+        "Packets dropped due to STP non-forwarding state: 321",
+        "Packets dropped due to TM: 0",
+        "<Sysname> display packet-drop summary",
+        "All interfaces:",
+        "Packets dropped due to STP non-forwarding state: 0",
+        "Packets dropped due to TM: 0"
+      ],
+      "example_comments": [
+        "# 显示接口FortyGigE1/0/1丢弃报文的信息。",
+        "# 将所有接口丢弃报文的统计信息累计后再显示。",
+        "表1-7 display packet-drop命令显示信息描述表",
+        "字段 描述 Packets dropped due to STP non-forwarding state 由于STP协议状态为discarding导致的丢包数 Packets dropped due to TM 由于芯片TM带宽不足导致的丢包数"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.8",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [
+        "查看",
+        "查询"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.8-display_packet-drop",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.8",
+      "command_name": "interface vlan-interface",
+      "command_template": "interface vlan-interface vlan-interface-id",
+      "undo_command": "undo interface vlan-interface vlan-interface-id",
+      "context": "系统视图",
+      "description": "interface vlan-interface 命令用来创建VLAN接口并进入VLAN接口视图。如果该VLAN接口已经存在，则直接进入VLAN接口视图。",
+      "default_value": "未创建VLAN接口。",
+      "placeholders": [
+        {
+          "name": "vlan-interface-id",
+          "description": "VLAN接口的编号，取值范围为1～4094。",
+          "range": [
+            1,
+            4094
+          ]
+        }
+      ],
+      "usage_guide": "在创建VLAN接口之前，对应的VLAN必须已经存在，否则将不能创建指定的VLAN接口。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] vlan 2",
+        "[Sysname-vlan2] quit",
+        "[Sysname] interface vlan-interface 2",
+        "[Sysname-Vlan-interface2]"
+      ],
+      "example_comments": [
+        "# 创建VLAN接口2并进入视图。"
+      ],
+      "validation": [
+        {
+          "type": "range_check",
+          "param": "vlan-interface-id",
+          "min": 1,
+          "max": 4094,
+          "message": "vlan-interface-id 取值范围 1～4094"
+        }
+      ],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.1.8",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [
+        "创建VLAN接口"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.8-interface_vlan-interface",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.9",
+      "command_name": "duplex",
+      "command_template": "duplex { auto | full }",
+      "undo_command": "undo duplex",
+      "context": "以太网接口视图",
+      "description": "duplex 命令用来设置以太网接口的双工模式。",
+      "default_value": "以太网接口的双工模式为 auto （自协商）状态。",
+      "placeholders": [
+        {
+          "name": "auto",
+          "description": "接口与对端接口自动协商双工状态。"
+        },
+        {
+          "name": "full",
+          "description": "全双工状态，接口在发送数据包的同时可以接收数据包。"
+        }
+      ],
+      "usage_guide": "",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] duplex full"
+      ],
+      "example_comments": [
+        "# 将以太网接口FortyGigE1/0/1接口设置为全双工状态。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.1.9",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [
+        "双工模式",
+        "全双工",
+        "半双工"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.9-duplex",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.1.9",
+      "command_name": "mtu",
+      "command_template": "mtu size",
+      "undo_command": "undo mtu",
+      "context": "VLAN 接口视图",
+      "description": "mtu 命令用来配置VLAN接口的MTU值。",
+      "default_value": "VLAN 接口的MTU值为1500字节。",
+      "placeholders": [
+        {
+          "name": "size",
+          "description": "表示接口允许通过的MTU（Maximum Transmission Unit，最大传输单元）值的大小，单位为字节。在Release 2138P01以前版本上取值范围为46～1500字节。在Release 2138P01及以后版本上取值范围为46～9008字节。",
+          "range": [
+            46,
+            1500
+          ]
+        }
+      ],
+      "usage_guide": "在当前接口配置的 ip mtu 值或 mtu 值仅对接口上报CPU进行软件转发的报文生效（如以本接口为源端或目的端的报文）。\n如果当前接口同时配置 mtu 和 ip mtu 命令，则设备会以 ip mtu 命令配置的接口MTU值对报文进行分片，不会再按照 mtu 命令配置的MTU值对报文进行分片。请合理配置网络中的MTU值，尽量避免报文分片。有关 ip mtu 命令的详细介绍，请参见“三层技术-IP业务命令参考”中的“IP性能优化”。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface vlan-interface 1",
+        "[Sysname-Vlan-interface1] mtu 1492"
+      ],
+      "example_comments": [
+        "# 配置VLAN接口1的MTU值为1492字节。"
+      ],
+      "validation": [
+        {
+          "type": "range_check",
+          "param": "size",
+          "min": 46,
+          "max": 1500,
+          "message": "size 取值范围 46～1500"
+        }
+      ],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.1.9",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [
+        "MTU配置",
+        "最大传输单元"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.1.9-mtu",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.2.1",
+      "command_name": "broadcast-suppression",
+      "command_template": "broadcast-suppression { ratio | pps max-pps | kbps max-kbps }",
+      "undo_command": "undo broadcast-suppression",
+      "context": "二层以太网接口视图",
+      "description": "broadcast-suppression 命令用来开启端口广播风暴抑制功能，并设置广播风暴抑制阈值。",
+      "default_value": "所有接口不对广播流量进行抑制。",
+      "placeholders": [
+        {
+          "name": "ratio",
+          "description": "指定以太网接口允许通过的最大广播流量占该接口最大速率的百分比，取值范围为0～100。数值越小，允许通过的广播流量也越小。 pps max-pps ：指定以太网接口每秒允许转发的最大广播包数，单位为pps（packets per second，每秒转发的报文数），取值范围为0～1.4881×接口最大速率（如40GE口为0～59524000）。 kbps max-kbps ：指定以太网接口每秒允许转发的最大广播流量，单位为kbps（kilobits per second，每秒转发的千比特数），取值范围为0～接口最大速率。",
+          "range": [
+            0,
+            100
+          ]
+        }
+      ],
+      "usage_guide": "本命令设置的是接口允许通过的最大广播报文流量。当接口上的广播流量超过用户设置的值后，系统将丢弃超出广播流量限制的报文，从而使接口广播流量所占的比例控制在限定的范围内，以便保证业务的正常运行。\n执行 broadcast-suppression 或 storm-constrain 命令都能开启端口的广播风暴抑制功能， storm-constrain 命令通过软件对广播报文进行抑制，对设备性能有一定影响， broadcast-suppression 通过芯片物理上对广播报文进行抑制，相对 storm-constrain 来说，对设备性能影响较小。请不要同时配置 broadcast-suppression 和 storm-constrain 命令，以免配置冲突，导致抑制效果不确定。\n当风暴抑制阈值配置为 kbps 时，若配置值小于64，则实际生效的数值为64；若配置值大于64但不是64的整数倍，则实际生效的数值为大于且最接近于配置值的64的整数倍。请注意查看设备的提示信息。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] broadcast-suppression kbps 10000",
+        "The actual value is 10048 on port FortyGigE1/0/1 currently."
+      ],
+      "example_comments": [
+        "# 在以太网接口FortyGigE1/0/1上，每秒最多允许10000kbps广播报文通过，对超出该范围的广播报文进行抑制。",
+        "以上信息表示：用户配置的值为10000kbps，因为芯片支持的步长为64，所以实际生效的值为10048kbps（64的157倍）。"
+      ],
+      "validation": [
+        {
+          "type": "range_check",
+          "param": "ratio",
+          "min": 0,
+          "max": 100,
+          "message": "ratio 取值范围 0～100"
+        }
+      ],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.2.1",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.2.1-broadcast-suppression",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.2.1",
+      "command_name": "display port",
+      "command_template": "display port { hybrid | trunk }",
+      "undo_command": null,
+      "context": "任意视图",
+      "description": "display port 命令用来显示设备上当前存在的Hybrid或Trunk端口。显示的信息包括端口对应的端口名、缺省VLAN ID和允许通过的VLAN ID。",
+      "default_value": "",
+      "placeholders": [
+        {
+          "name": "hybrid",
+          "description": "显示系统当前存在的Hybrid端口。"
+        },
+        {
+          "name": "trunk",
+          "description": "显示系统当前存在的Trunk端口。"
+        }
+      ],
+      "usage_guide": "",
+      "examples": [
+        "<Sysname> display port hybrid",
+        "Interface            PVID  VLAN Passing",
+        "FGE1/0/4          \n  100   Tagged:  1000, 1002, 1500, 1600-1611, 2000,",
+        "2555-2558, 3000, 4000",
+        "Untagged:1, 10, 15, 18, 20-30, 44, 55, 67, 100,",
+        "150-160, 200, 255, 286, 300-302",
+        "<Sysname> display port trunk",
+        "Interface            PVID  VLAN Passing",
+        "FGE1/0/8         \n   2     1-4, 6-100, 145, 177, 189-200, 244,\n289, 400,",
+        "555, 600-611, 1000, 2006-2008"
+      ],
+      "example_comments": [
+        "# 显示当前系统存在的Hybrid端口。",
+        "# 显示当前系统存在的Trunk端口。",
+        "表1-4 display port命令显示信息描述表",
+        "字段 描述 Interface 接口名称 PVID 该端口的缺省VLAN ID VLAN Passing 表示该端口实际通过的VLAN（该VLAN已经创建，并且接口允许其通过） Tagged 表示哪些VLAN的报文通过该端口时必须携带VLAN Tag Untagged 表示哪些VLAN的报文通过该端口时必须去掉VLAN Tag"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.2.1",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [
+        "查看",
+        "查询"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.2.1-display_port",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.2.2",
+      "command_name": "display storm-constrain",
+      "command_template": "display storm-constrain [ broadcast | multicast | unicast ] [ interface interface-type interface-number ]",
+      "undo_command": null,
+      "context": "任意视图",
+      "description": "display storm-constrain 命令用来显示接口流量控制信息。",
+      "default_value": "",
+      "placeholders": [
+        {
+          "name": "broadcast",
+          "description": "只显示广播报文流量控制信息。"
+        },
+        {
+          "name": "multicast",
+          "description": "只显示组播报文流量控制信息。"
+        },
+        {
+          "name": "unicast",
+          "description": "只显示未知单播报文流量控制信息。 interface interface-type interface-number ： 显示指定接口的报文流量控制信息。 interface-type interface-number 指定接口类型和接口编号。不指定该参数时，显示所有接口报文的流量控制信息。"
+        }
+      ],
+      "usage_guide": "不指定 broadcast 、 multicast 和 unicast 参数时，则显示所有类型报文的流量控制信息。",
+      "examples": [
+        "<Sysname> display storm-constrain",
+        "FW - forwarding",
+        "Flow Statistic Interval: 5 (in seconds)",
+        "Port          Type\n  Lower      Upper       Unit   CtrlMode     Status       Trap\n  Log  SwitchNum",
+        "---------------------------------------------------------------------------------------",
+        "FGE1/0/1    BC    12345      23456      pps    block      FW       \n  on   off   0",
+        "FGE1/0/2    MC    43 \n       100        ratio  block      block       on \n off   1",
+        "FGE1/0/4    UC    200  \n     300        kbps   shutdown   normal      off  on  \n 33",
+        "FGE1/0/5    BC    500    \n   1500       pps    N/A      \n normal      on   on    0"
+      ],
+      "example_comments": [
+        "# 显示系统当前所有接口的流量控制信息。",
+        "Abbreviation: BC - broadcast; MC - multicast; UC - unicast",
+        "表1-10 display storm-constrain命令显示信息描述表",
+        "字段 描述 Flow Statistic Interval 流量统计的时间间隔，单位为秒 Port 接口名称缩写 Type 进行流量阈值控制的报文类型： · BC：broadcast，表示广播报文 · MC：multicast，表示组播报文 · UC：unicast，表示未知单播报文 Lower 用户配置的流量控制下限阈值或百分比 Upper 用户配置的流量控制上限阈值或百分比 Unit 用户配置的流量阀值的单位，为pps、kbps或百分比 CtrlMode 用户配置的流量阈值超过上限的控制动作： · block表示阻塞方式 · shutdown表示关闭方式 · N/A表示未配置控制动作 Status 接口报文转发状态，取值为： · FW：forwarding表示该端口处于正常转发状态 · shutdown表示端口已被关闭 · block表示该端口对该类报文直接丢弃 Trap Trap信息输出开关： · on表示打开 · off表示关闭 Log Log信息输出开关： · on表示打开 · off表示关闭 StatechNum 接口报文转发状态切换次数 当StatechNum达到65535次时，会自动跳转到0，重新计数"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.2.2",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [
+        "查看",
+        "查询"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.2.2-display_storm-constrain",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.2.2",
+      "command_name": "port",
+      "command_template": "port interface-list",
+      "undo_command": "undo port interface-list",
+      "context": "VLAN视图",
+      "description": "port 命令用来向当前VLAN中添加一个或一组Access端口。",
+      "default_value": "系统将所有端口都加入到VLAN 1。",
+      "placeholders": [
+        {
+          "name": "interface-list",
+          "description": "以太网接口列表，表示方式为 interface-list = { interface-type interface-number [ to interface-type interface-number ] }&<1-10>。其中 interface-type interface-number 为端口类型和端口编号。&<1-10>表示前面的参数最多可以输入10次。"
+        }
+      ],
+      "usage_guide": "· 通过本命令只能将Access端口加入到VLAN中，不能将Trunk和Hybrid端口加入到VLAN中。\n· 设备上的所有端口的缺省链路类型都是Access类型，但用户可以自行切换端口类型，具体配置可参考命令 port link-type 。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] vlan 2",
+        "[Sysname-vlan2] port fortygige 1/0/1 to fortygige 1/0/3"
+      ],
+      "example_comments": [
+        "# 向VLAN2中加入从FortyGigE1/0/1到FortyGigE1/0/3的以太网端口。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.2.2",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.2.2-port",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.2.3",
+      "command_name": "multicast-suppression",
+      "command_template": "multicast-suppression { ratio | pps max-pps | kbps max-kbps }",
+      "undo_command": "undo multicast-suppression",
+      "context": "二层以太网接口视图",
+      "description": "multicast-suppression 命令用来开启端口组播风暴抑制功能，并设置组播风暴抑制阈值。",
+      "default_value": "所有接口不对组播流量进行抑制。",
+      "placeholders": [
+        {
+          "name": "ratio",
+          "description": "指定以太网接口允许通过的最大组播流量占该接口最大速率的百分比。取值范围为0～100。数值越小，则允许通过的组播流量也越小。 pps max-pps ：指定以太网接口每秒最多通过的组播包包数，取值范围为0～1.4881×接口最大速率（如40GE口为0～59524000）。 kbps max-kbps ：指定以太网接口每秒最多通过的组播流量，单位为kbps，取值范围为0～接口最大速率。",
+          "range": [
+            0,
+            100
+          ]
+        }
+      ],
+      "usage_guide": "本命令设置的是接口允许通过的最大组播报文流量。当接口上的组播流量超过用户设置的值后，系统将丢弃超出组播流量限制的报文，从而使接口组播流量所占的比例控制在限定的范围内，以便保证业务的正常运行。\n执行 multicast-suppression 或 storm-constrain 命令都能开启端口的组播风暴抑制功能， storm-constrain 命令通过软件对组播报文进行抑制，对设备性能有一定影响， multicast-suppression 通过芯片物理上对组播报文进行抑制，相对 storm-constrain 来说，对设备性能影响较小。请不要同时配置 multicast-suppression 和 storm-constrain 命令，以免配置冲突，导致抑制效果不确定。\n当风暴抑制阈值配置为 kbps 时，若配置值小于64，则实际生效的数值为64；若配置值大于64但不是64的整数倍，则实际生效的数值为大于且最接近于配置值的64的整数倍。请注意查看设备的提示信息。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] multicast-suppression kbps 10000",
+        "The actual value is 10048 on port FortyGigE1/0/1 currently."
+      ],
+      "example_comments": [
+        "# 在以太网接口FortyGigE1/0/1上，每秒最多允许10000kbps组播报文通过，对超出该范围的组播报文进行抑制。",
+        "以上信息表示：用户配置的值为10000kbps，因为芯片支持的步长为64，所以实际生效的值为10048kbps（64的157倍）。"
+      ],
+      "validation": [
+        {
+          "type": "range_check",
+          "param": "ratio",
+          "min": 0,
+          "max": 100,
+          "message": "ratio 取值范围 0～100"
+        }
+      ],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.2.3",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.2.3-multicast-suppression",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.2.3",
+      "command_name": "port access vlan",
+      "command_template": "port access vlan vlan-id",
+      "undo_command": "undo port access vlan",
+      "context": "二层以太网接口视图/二层聚合接口视图",
+      "description": "port access vlan 命令用来将当前Access端口加入到指定的VLAN中。",
+      "default_value": "所有Access端口都属于VLAN 1。",
+      "placeholders": [
+        {
+          "name": "vlan-id",
+          "description": "指定的VLAN编号，取值范围为1～4094。该VLAN必须是设备上已创建的VLAN，否则，该命令执行失败。",
+          "range": [
+            1,
+            4094
+          ]
+        }
+      ],
+      "usage_guide": "· 在将Access端口加入到指定VLAN之前，该VLAN必须已经存在。\n· 在二层以太网接口视图下执行该命令，则该配置只在当前接口下生效。\n· 在二层聚合接口视图下执行该命令，则该配置将在二层聚合接口以及相应的所有成员端口下生效。在配置过程中，如果某个成员端口配置失败，系统会自动跳过该成员端口继续配置其他成员端口；如果二层聚合接口配置失败，则不会再配置成员端口。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] vlan 3",
+        "[Sysname-vlan3] quit",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] port access vlan 3"
+      ],
+      "example_comments": [
+        "# 将FortyGigE1/0/1端口加入到VLAN 3中。"
+      ],
+      "validation": [
+        {
+          "type": "range_check",
+          "param": "vlan-id",
+          "min": 1,
+          "max": 4094,
+          "message": "vlan-id 取值范围 1～4094"
+        }
+      ],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.2.3",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [
+        "access接口",
+        "接入端口加入VLAN",
+        "Access模式",
+        "端口VLAN配置"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.2.3-port_access_vlan",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.2.4",
+      "command_name": "storm-constrain",
+      "command_template": "storm-constrain { broadcast | multicast | unicast } { pps | kbps | ratio } upperlimit lowerlimit",
+      "undo_command": "undo storm-constrain { all | broadcast | multicast | unicast }",
+      "context": "二层以太网接口视图",
+      "description": "storm-constrain 命令用来开启端口流量阈值控制功能，并设置上限阈值与下限阈值。",
+      "default_value": "没有设置端口的流量阈值，即不对端口的报文流量进行抑制。",
+      "placeholders": [
+        {
+          "name": "all",
+          "description": "取消端口所有类型（未知单播、组播和广播）报文流量阈值配置。"
+        },
+        {
+          "name": "broadcast",
+          "description": "设置端口广播报文流量阈值。"
+        },
+        {
+          "name": "multicast",
+          "description": "设置端口组播报文流量阈值。"
+        },
+        {
+          "name": "unicast",
+          "description": "设置端口未知单播报文流量阈值。"
+        },
+        {
+          "name": "pps",
+          "description": "以包每秒为单位统计流量。"
+        },
+        {
+          "name": "kbps",
+          "description": "以千比特每秒为单位统计流量。"
+        },
+        {
+          "name": "ratio",
+          "description": "以每秒钟报文所占接口物理带宽的百分比来统计流量。"
+        },
+        {
+          "name": "upperlimit",
+          "description": "端口报文流量的上限阈值。"
+        },
+        {
+          "name": "lowerlimit",
+          "description": "端口报文流量的下限阈值。"
+        }
+      ],
+      "usage_guide": "执行本命令后，设备就会周期性地对接口收到的指定类型的报文进行统计，如果流量超过上限阈值，则采取一定的措施。其中，通过 storm-constrain interval 命令可以配置统计周期，通过 storm-constrain control 命令可以配置流量超过上限阈值时采取的控制方式。\n执行 storm-constrain 与 broadcast-suppression 、 multicast-suppression 、 unitcast-suppression 命令都能开启端口的风暴抑制功能。 storm-constrain 命令通过软件对报文流量进行抑制，对设备性能有一定影响， broadcast-suppression 、 multicast-suppression 、 unitcast-suppression 通过芯片物理上对报文流量进行抑制，相对 storm-constrain 来说，对设备性能影响较小。对于某种类型的报文流量，请不要同时配置这两种方式，以免配置冲突，导致抑制效果不确定。\n配置时， upperlimit 值必须大于 lowerlimit 值，建议不要配成相等值。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] storm-constrain unicast pps 200 150",
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/2",
+        "[Sysname-FortyGigE1/0/2] storm-constrain broadcast kbps 2000 1500",
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/3",
+        "[Sysname-FortyGigE1/0/3] storm-constrain multicast ratio 80 15"
+      ],
+      "example_comments": [
+        "# 对FortyGigE1/0/1端口配置未知单播流量阈值，上限阈值为200pps、下限阈值为150pps。",
+        "# 对FortyGigE1/0/2端口配置广播流量阈值，上限阈值为2000kbps、下限阈值为1500kbps。",
+        "# 对FortyGigE1/0/3端口配置组播流量百分比阈值，上限为80%、下限为15%。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.2.4",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.2.4-storm-constrain",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.2.4",
+      "command_name": "port hybrid pvid",
+      "command_template": "port hybrid pvid vlan vlan-id",
+      "undo_command": "undo port hybrid pvid",
+      "context": "二层以太网接口视图/二层聚合接口视图",
+      "description": "port hybrid pvid 命令用来配置Hybrid端口的缺省VLAN。",
+      "default_value": "Hybrid端口的缺省VLAN为该端口在链路类型为Access时的所属VLAN。",
+      "placeholders": [
+        {
+          "name": "vlan-id",
+          "description": "指定接口的缺省的VLAN ID，取值范围为1～4094。",
+          "range": [
+            1,
+            4094
+          ]
+        }
+      ],
+      "usage_guide": "· 对Hybrid端口，执行 undo vlan 命令删除端口的缺省VLAN后，端口的缺省VLAN配置不会改变，即可以使用已经不存在的VLAN作为缺省VLAN。\n· 建议本机Hybrid端口的缺省VLAN和相连的对端交换机的Hybrid端口的缺省VLAN保持一致。\n· 配置缺省VLAN后，必须使用 port hybrid vlan 命令配置允许缺省VLAN的报文通过，出接口才能转发缺省VLAN的报文。\n· 在二层以太网接口视图下执行该命令，则该配置只在当前接口下生效。\n· 在二层聚合接口视图下执行该命令，则该配置将在二层聚合接口以及相应的所有成员端口下生效。在配置过程中，如果某个成员端口配置失败，系统会自动跳过该成员端口继续配置其他成员端口；如果二层聚合接口配置失败，则不会再配置成员端口。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] vlan 100",
+        "[Sysname-vlan100] quit",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] port link-type hybrid",
+        "[Sysname-FortyGigE1/0/1] port hybrid pvid vlan 100",
+        "[Sysname-FortyGigE1/0/1] port hybrid vlan 100 untagged"
+      ],
+      "example_comments": [
+        "# 配置端口FortyGigE1/0/1（Hybrid类型）的缺省VLAN为100，并允许VLAN 100通过。"
+      ],
+      "validation": [
+        {
+          "type": "range_check",
+          "param": "vlan-id",
+          "min": 1,
+          "max": 4094,
+          "message": "vlan-id 取值范围 1～4094"
+        }
+      ],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.2.4",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [
+        "hybrid缺省VLAN"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.2.4-port_hybrid_pvid",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.2.5",
+      "command_name": "storm-constrain control",
+      "command_template": "storm-constrain control { block | shutdown }",
+      "undo_command": "undo storm-constrain control",
+      "context": "二层以太网接口视图",
+      "description": "storm-constrain control 命令用来设置端口未知单播、组播或者广播流量超过上限阈值时采取的控制方式。",
+      "default_value": "不对端口流量进行任何控制。",
+      "placeholders": [
+        {
+          "name": "block",
+          "description": "block方式，即：当端口上未知单播、组播或广播报文中某类报文的流量大于其上限阈值时，端口将暂停转发该类报文（其它类型报文照常转发），端口处于阻塞状态，但仍会统计该类报文的流量。当该类报文的流量小于其下限阈值时，端口将自动恢复对此类报文的转发。"
+        },
+        {
+          "name": "shutdown",
+          "description": "shutdown方式，即：当端口上未知单播、组播或广播报文中某类报文的流量大于其上限阈值时，端口将被关闭，系统停止转发所有报文。当该类报文的流量小于其下限阈值时，端口状态不会自动恢复，此时可通过执行 undo shutdown 命令或取消端口上流量阈值的配置来恢复。"
+        }
+      ],
+      "usage_guide": "",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] storm-constrain control block"
+      ],
+      "example_comments": [
+        "# 配置FortyGigE1/0/1端口，当流量超过上限阈值时，采用block方式控制。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.2.5",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.2.5-storm-constrain_control",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.2.5",
+      "command_name": "port hybrid vlan",
+      "command_template": "port hybrid vlan vlan-id-list { tagged | untagged }",
+      "undo_command": "undo port hybrid vlan vlan-id-list",
+      "context": "二层以太网接口视图/二层聚合接口视图",
+      "description": "port hybrid vlan 命令用来允许指定的VLAN通过当前Hybrid端口。",
+      "default_value": "Hybrid端口只允许该端口在链路类型为Access时的所属VLAN的报文以Untagged方式通过。",
+      "placeholders": [
+        {
+          "name": "vlan-id-list",
+          "description": "VLAN列表，Hybrid端口允许通过的VLAN范围。表示方式为 vlan-id-list = { vlan-id1 [ to vlan-id2 ]\n}&<1-10>， vlan-id 取值范围为1～4094， vlan - id2 的值要大于或等于 vlan - id1 的值，&<1-10>表示前面的参数最多可以重复输入10次。该VLAN必须是设备上已创建的VLAN，否则，该命令执行失败。",
+          "range": [
+            1,
+            4094
+          ]
+        },
+        {
+          "name": "tagged",
+          "description": "该端口在转发指定的VLAN报文时将携带VLAN Tag。"
+        },
+        {
+          "name": "untagged",
+          "description": "该端口在转发指定的VLAN报文时将去掉VLAN Tag。"
+        }
+      ],
+      "usage_guide": "· Hybrid端口允许多个VLAN通过。如果多次使用 port hybrid vlan 命令，那么Hybrid端口上允许通过的VLAN是这些 vlan- id-list 的合集。\n· 在二层以太网接口视图下执行该命令，则该配置只在当前接口下生效。\n· 在二层聚合接口视图下执行该命令，则该配置将在二层聚合接口以及相应的所有成员端口下生效。在配置过程中，如果某个成员端口配置失败，系统会自动跳过该成员端口继续配置其他成员端口；如果二层聚合接口配置失败，则不会再配置成员端口。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] port link-type hybrid",
+        "[Sysname-FortyGigE1/0/1] port hybrid vlan 2 4 50 to 100 tagged"
+      ],
+      "example_comments": [
+        "# 配置端口FortyGigE1/0/1（Hybrid类型）允许VLAN 2、VLAN 4、VLAN 50～VLAN 100通过（假设指定的VLAN都已经创建），并且发送这些VLAN的报文时携带VLAN Tag。"
+      ],
+      "validation": [
+        {
+          "type": "range_check",
+          "param": "vlan-id-list",
+          "min": 1,
+          "max": 4094,
+          "message": "vlan-id-list 取值范围 1～4094"
+        }
+      ],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.2.5",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [
+        "hybrid配置",
+        "Hybrid加入VLAN",
+        "端口VLAN配置"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.2.5-port_hybrid_vlan",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.2.6",
+      "command_name": "storm-constrain enable log",
+      "command_template": "storm-constrain enable log",
+      "undo_command": "undo storm-constrain enable log",
+      "context": "二层以太网接口视图",
+      "description": "storm-constrain enable log 命令用来配置端口流量大于上限阈值或者小于下限阈值时输出Log信息。",
+      "default_value": "端口流量大于上限阈值或者小于下限阈值时输出Log信息。",
+      "placeholders": [],
+      "usage_guide": "",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] storm-constrain enable log"
+      ],
+      "example_comments": [
+        "# 当FortyGigE1/0/1端口流量大于上限阈值或者小于下限阈值时输出Log信息。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.2.6",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.2.6-storm-constrain_enable_log",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.2.6",
+      "command_name": "port link-type",
+      "command_template": "port link-type { access | hybrid | trunk }",
+      "undo_command": "undo port link-type",
+      "context": "二层以太网接口视图/二层聚合接口视图",
+      "description": "port link-type 命令用来设置当前端口的链路类型。",
+      "default_value": "所有端口的链路类型均为Access类型。",
+      "placeholders": [
+        {
+          "name": "access",
+          "description": "设置端口的链路类型为Access类型。"
+        },
+        {
+          "name": "hybrid",
+          "description": "设置端口的链路类型为Hybrid类型。"
+        },
+        {
+          "name": "trunk",
+          "description": "设置端口的链路类型为Trunk类型。"
+        }
+      ],
+      "usage_guide": "· Trunk端口和Hybrid端口之间不能直接切换，只能先设为Access端口，再设置为其他类型端口。\n· 在二层以太网接口视图下执行该命令，则该配置只在当前接口下生效。\n· 在二层聚合接口视图下执行该命令，则该配置将在二层聚合接口以及相应的所有成员端口下生效。在配置过程中，如果某个成员端口配置失败，系统会自动跳过该成员端口继续配置其他成员端口；如果二层聚合接口配置失败，则不会再配置成员端口。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] port link-type trunk"
+      ],
+      "example_comments": [
+        "# 将以太网端口FortyGigE1/0/1设置为Trunk类型端口。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.2.6",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [
+        "设置接口类型",
+        "access trunk hybrid 切换"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.2.6-port_link-type",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.2.7",
+      "command_name": "storm-constrain enable trap",
+      "command_template": "storm-constrain enable trap",
+      "undo_command": "undo storm-constrain enable trap",
+      "context": "二层以太网接口视图",
+      "description": "storm-constrain enable trap 命令用来配置端口流量大于上限阈值或者小于下限阈值时输出Trap信息。",
+      "default_value": "端口流量大于上限阈值或者小于下限阈值时输出Trap信息。",
+      "placeholders": [],
+      "usage_guide": "",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] storm-constrain enable trap"
+      ],
+      "example_comments": [
+        "# 当FortyGigE1/0/1端口流量大于上限阈值或者小于下限阈值时输出Trap信息。"
+      ],
+      "validation": [],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.2.7",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.2.7-storm-constrain_enable_trap",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.2.7",
+      "command_name": "port trunk permit vlan",
+      "command_template": "port trunk permit vlan { vlan-id-list | all }",
+      "undo_command": "undo port trunk permit vlan { vlan-id-list | all }",
+      "context": "二层以太网接口视图/二层聚合接口视图",
+      "description": "port trunk permit vlan 命令用来允许指定的VLAN通过当前Trunk端口。",
+      "default_value": "Trunk端口只允许VLAN 1的报文通过。",
+      "placeholders": [
+        {
+          "name": "vlan-id-list",
+          "description": "VLAN列表，Trunk端口允许通过的VLAN范围。表示方式为 vlan-id-list = { vlan-id1 [ to vlan-id2 ] }&<1-10>， vlan-id 取值范围为1～4094， vlan - id2 的值要大于或等于 vlan - id1 的值，&<1-10>表示前面的参数最多可以重复输入10次。",
+          "range": [
+            1,
+            4094
+          ]
+        },
+        {
+          "name": "all",
+          "description": "表示允许所有VLAN通过该Trunk端口。建议用户谨慎使用 port trunk permit vlan all 命令，以防止未授权VLAN的用户通过该端口访问受限资源。"
+        }
+      ],
+      "usage_guide": "· Trunk端口可以允许多个VLAN通过。如果多次执行 port trunk permit vlan 命令，那么Trunk端口上允许通过的VLAN是这些 vlan- id-list 的集合。\n· Trunk端口发送出去的报文，只有缺省VLAN的报文不带VLAN Tag，其他VLAN的报文均会保留VLAN Tag。\n· 在二层以太网接口视图下执行该命令，则该配置只在当前接口下生效。\n· 在二层聚合接口视图下执行该命令，则该配置将在二层聚合接口以及相应的所有成员端口下生效。在配置过程中，如果某个成员端口配置失败，系统会自动跳过该成员端口继续配置其他成员端口；如果二层聚合接口配置失败，则不会再配置成员端口。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] port link-type trunk",
+        "[Sysname-FortyGigE1/0/1] port trunk permit vlan 2 4 50 to 100"
+      ],
+      "example_comments": [
+        "# 配置端口FortyGigE1/0/1（Trunk类型）允许VLAN 2、4、50～100通过。"
+      ],
+      "validation": [
+        {
+          "type": "range_check",
+          "param": "vlan-id-list",
+          "min": 1,
+          "max": 4094,
+          "message": "vlan-id-list 取值范围 1～4094"
+        }
+      ],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.2.7",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [
+        "trunk放行VLAN",
+        "trunk配置",
+        "干道允许VLAN",
+        "端口VLAN配置"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.2.7-port_trunk_permit_vlan",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.2.8",
+      "command_name": "storm-constrain interval",
+      "command_template": "storm-constrain interval seconds",
+      "undo_command": "undo storm-constrain interval",
+      "context": "系统视图",
+      "description": "storm-constrain interval 命令用来配置端口流量阈值控制模块流量统计的时间间隔。",
+      "default_value": "端口流量统计的时间间隔为10秒。",
+      "placeholders": [
+        {
+          "name": "seconds",
+          "description": "端口流量统计的时间间隔，取值范围为1～300，单位为秒。为了保持网络状态的稳定，建议设置的时间间隔不低于10秒。",
+          "range": [
+            1,
+            300
+          ]
+        }
+      ],
+      "usage_guide": "本命令设置的时间间隔专门为 storm-constrain 命令服务的，不同于 flow-interval 命令设置的时间间隔。虽然同样是统计端口流量，但是功能是分开的。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] storm-constrain interval 60"
+      ],
+      "example_comments": [
+        "# 配置端口流量统计时间间隔为60秒。"
+      ],
+      "validation": [
+        {
+          "type": "range_check",
+          "param": "seconds",
+          "min": 1,
+          "max": 300,
+          "message": "seconds 取值范围 1～300"
+        }
+      ],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.2.8",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.2.8-storm-constrain_interval",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.2.8",
+      "command_name": "port trunk pvid",
+      "command_template": "port trunk pvid vlan vlan-id",
+      "undo_command": "undo port trunk pvid",
+      "context": "二层以太网接口视图/二层聚合接口视图",
+      "description": "port trunk pvid 命令用来设置Trunk端口的缺省VLAN。",
+      "default_value": "Trunk端口的缺省VLAN为VLAN 1。",
+      "placeholders": [
+        {
+          "name": "vlan-id",
+          "description": "指定接口的缺省VLAN ID，取值范围为1～4094。",
+          "range": [
+            1,
+            4094
+          ]
+        }
+      ],
+      "usage_guide": "· 对Trunk端口，执行 undo vlan 命令删除端口的缺省VLAN后，端口的缺省VLAN配置不会改变，即使用已经不存在的VLAN作为缺省VLAN。\n· 本端设备Trunk端口的缺省VLAN ID和相连的对端设备的Trunk端口的缺省VLAN ID必须一致，否则报文将不能正确传输。\n· 配置缺省VLAN后，必须使用 port trunk permit vlan 命令配置允许缺省VLAN的报文通过，出接口才能转发缺省VLAN的报文。\n· 在二层以太网接口视图下执行该命令，则该配置只在当前接口下生效。\n· 在二层聚合接口视图下执行该命令，则该配置将在二层聚合接口以及相应的所有成员端口下生效。在配置过程中，如果某个成员端口配置失败，系统会自动跳过该成员端口继续配置其他成员端口；如果二层聚合接口配置失败，则不会再配置成员端口。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] port link-type trunk",
+        "[Sysname-FortyGigE1/0/1] port trunk pvid vlan 100",
+        "[Sysname-FortyGigE1/0/1] port trunk permit vlan 100"
+      ],
+      "example_comments": [
+        "# 配置端口FortyGigE1/0/1（Trunk类型）的缺省VLAN为VLAN 100，并允许VLAN 100通过。"
+      ],
+      "validation": [
+        {
+          "type": "range_check",
+          "param": "vlan-id",
+          "min": 1,
+          "max": 4094,
+          "message": "vlan-id 取值范围 1～4094"
+        }
+      ],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+        "section_title": "09-VLAN命令",
+        "command_no": "1.2.8",
+        "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+      },
+      "subsystem": "VLAN",
+      "intent_tags": [
+        "trunk缺省VLAN",
+        "PVID配置"
+      ],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.2.8-port_trunk_pvid",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    },
+    {
+      "chapter_no": "1.2.9",
+      "command_name": "unicast-suppression",
+      "command_template": "unicast-suppression { ratio | pps max-pps | kbps max-kbps }",
+      "undo_command": "undo unicast-suppression",
+      "context": "二层以太网接口视图",
+      "description": "unicast-suppression 命令用来开启端口未知单播风暴抑制功能，并设置未知单播风暴抑制阈值。",
+      "default_value": "所有接口不对未知单播流量进行抑制。",
+      "placeholders": [
+        {
+          "name": "ratio",
+          "description": "指定以太网接口最大未知单播流量占该接口最大速率的百分比。取值范围为0～100。数值越小，则允许通过的未知单播流量也越小。 pps max-pps ：指定以太网接口每秒最多通过的未知单播包包数，取值范围为0～1.4881×接口最大速率（如40GE口为0～59524000）。 kbps max-kbps ：指定以太网接口每秒通过的未知单播流量，单位为kbps，取值范围为0～接口最大速率。",
+          "range": [
+            0,
+            100
+          ]
+        }
+      ],
+      "usage_guide": "本命令设置的是接口允许通过的最大未知单播报文流量。当接口上的未知单播流量超过用户设置的值后，系统将丢弃超出未知单播流量限制的报文，从而使接口未知单播流量所占的比例降低到限定的范围，保证网络业务的正常运行。\n执行 unicast-suppression 或 storm-constrain 命令都能开启端口的未知单播风暴抑制功能， storm-constrain 命令通过软件对未知单播报文进行抑制，对设备性能有一定影响， unitcast-suppression 通过芯片物理上对未知单播报文进行抑制，相对 storm-constrain 来说，对设备性能影响较小。请不要同时配置 unitcast-suppression 和 storm-constrain 命令，以免配置冲突，导致抑制效果不确定。\n当风暴抑制阈值配置为 kbps 时，若配置值小于64，则实际生效的数值为64；若配置值大于64但不是64的整数倍，则实际生效的数值为大于且最接近于配置值的64的整数倍。请注意查看设备的提示信息。",
+      "examples": [
+        "<Sysname> system-view",
+        "[Sysname] interface fortygige 1/0/1",
+        "[Sysname-FortyGigE1/0/1] unicast-suppression kbps 10000",
+        "The actual value is 10048 on port FortyGigE1/0/1 currently."
+      ],
+      "example_comments": [
+        "# 在以太网接口FortyGigE1/0/1上，每秒最多允许10000kbps未知单播报文通过，对超出该范围的未知单播报文进行抑制。",
+        "以上信息表示：用户配置的值为10000kbps，因为芯片支持的步长为64，所以实际生效的值为10048kbps（64的157倍）。"
+      ],
+      "validation": [
+        {
+          "type": "range_check",
+          "param": "ratio",
+          "min": 0,
+          "max": 100,
+          "message": "ratio 取值范围 0～100"
+        }
+      ],
+      "doc_anchor": {
+        "source_file": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+        "section_title": "01-以太网接口命令",
+        "command_no": "1.2.9",
+        "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+      },
+      "subsystem": "Interface",
+      "intent_tags": [],
+      "id": "H3C-S6520X-EI_S5560X-EI-R6636-1.2.9-unicast-suppression",
+      "vendor": "H3C",
+      "model": [
+        "S6520X-EI",
+        "S5560X-EI",
+        "S6520-SI",
+        "S5560X-HI",
+        "S5000-EI",
+        "MS4600"
+      ],
+      "version": "R6636"
+    }
+  ],
+  "unparsed": []
+}

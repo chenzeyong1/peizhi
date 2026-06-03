@@ -1,0 +1,2408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport">
+    <!-- 上述4个meta标签*必须*放在最前面，任何其他内容都*必须*跟随其后！ -->
+    <meta name="keywords" content="01-基础配置指导" />
+    <meta name="description" content="" />
+    <meta name="author" content="Enlighten Designs_支持" />
+    <meta name="PageRank" content="12" />
+    <meta name="CNDoc" content="文档中心" />
+    <meta name="SSFL" content="文档中心" />
+    <meta name="Document" content="https://www.h3c.com/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/" />
+    <meta name="Software" content="" />
+    <meta name="ProductHome" content="" />
+    <meta name="ChannelRank" content="700" />
+    <title>05-文件系统管理配置-新华三集团-H3C</title>
+    <script type="text/javascript"> var base_url = '/cn/tres';</script>
+    <link type="text/css" rel="stylesheet" href="https://resource.h3c.com/cn/tres/WebUI/styles/header.css" />
+    <link type="text/css" rel="stylesheet" href="https://resource.h3c.com/cn/tres/WebUI/styles/lesst.css" />
+    <link type="text/css" rel="stylesheet" href="https://resource.h3c.com/cn/tres/WebUI/styles/bootstrap.css" />
+    <link type="text/css" rel="stylesheet" href="https://resource.h3c.com/cn/tres/WebUI/styles/bootstrap-theme.css" />
+    <link type="text/css" rel="stylesheet" href="https://resource.h3c.com/cn/tres/WebUI/styles/jquery-ui.min.css" />
+    <link type="text/css" rel="stylesheet" href="https://resource.h3c.com/cn/tres/WebUI/styles/base.css" />
+    <link type="text/css" rel="stylesheet" href="https://resource.h3c.com/cn/tres/WebUI/styles/common.css" />
+    <link type="text/css" rel="stylesheet" href="https://resource.h3c.com/cn/tres/WebUI/styles/index.css" />
+    <link type="text/css" rel="stylesheet" href="https://resource.h3c.com/cn/tres/WebUI/styles/style.css" />
+    <script type="text/javascript" src="/cn/tres/WebUI/scripts/jquery-1.12.4.min.js"></script>
+    <script type="text/javascript" src="/cn/tres/WebUI/scripts/bootstrap.min.js"></script>
+    <script type="text/javascript" src="/cn/tres/WebUI/scripts/slide.js"></script>
+    <script type="text/javascript" src="/cn/tres/WebUI/scripts/h5.js"></script>
+    <script type="text/javascript" src="/cn/tres/WebUI/scripts/util.js?v=7.2"></script>
+    <script type="text/javascript" src="/cn/tres/WebUI/scripts/ratio-img.js"></script>
+    <link type="text/css" rel="stylesheet" href="https://resource.h3c.com/cn/tres/WebUI/styles/young.css?v=0418" />
+    <link type="text/css" rel="stylesheet" href="https://resource.h3c.com/cn/tres/WebUI/styles/product.css" />
+    <link type="text/css" rel="stylesheet" href="https://resource.h3c.com/cn/tres/WebUI/styles/model.css" />
+    <link type="text/css" rel="stylesheet" href="https://resource.h3c.com/cn/tres/WebUI/styles/media.css" />
+    <script type="text/javascript" src="/cn/tres/WebUI/scripts/public.js"></script>
+    <link rel="icon" type="image/x-icon" href="https://resource.h3c.com/cn/tres/NewWebUI/images/favicon.ico" />
+    <!--重置css 包含了normalize.css/main.css-->
+    <link rel="stylesheet" type="text/css" href="https://resource.h3c.com/cn/tres/NewWebUI/styles/vender/reset.css" />
+    <!--公共css 包含了头部，底部以及一些公有的样式-->
+    <link rel="stylesheet" type="text/css" href="https://resource.h3c.com/cn/tres/NewWebUI/2019/styles/vender/common.css" />
+    <!--首页css-->
+    <link rel="stylesheet" type="text/css" href="https://resource.h3c.com/cn/tres/NewWebUI/styles/onestyle.css" />
+    <link rel="stylesheet" type="text/css" href="https://resource.h3c.com/cn/tres/NewWebUI/styles/secondstyle.css?v=0418" />
+    <link rel="stylesheet" type="text/css" href="https://resource.h3c.com/cn/tres/NewWebUI/styles/classutility.css" />
+    <link rel="stylesheet" type="text/css" href="https://resource.h3c.com/cn/tres/NewWebUI/2020/styles/swiper.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://resource.h3c.com/cn/tres/NewWebUI/2020/styles/main2020.css" />
+    <link rel="stylesheet" type="text/css" href="https://resource.h3c.com/cn/tres/NewWebUI/2022/styles/header-footer.css" />
+    <link rel="stylesheet" type="text/css" href="https://resource.h3c.com/cn/tres/NewWebUI/2022/styles/menu.css" />
+    <link rel="stylesheet" type="text/css" href="https://resource.h3c.com/cn/tres/NewWebUI/2020/styles/iconfont.css" />
+    <link rel="stylesheet" type="text/css" href="https://resource.h3c.com/cn/tres/NewWebUI/2020/styles/css.css" />
+    <link rel="stylesheet" type="text/css" href="https://resource.h3c.com/cn/tres/NewWebUI/2020/styles/ZYB_css.css" />
+    <link rel="stylesheet" type="text/css" href="https://resource.h3c.com/cn/tres/NewWebUI/styles/vender/swiper.min.css" />
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+      <script src="http://api.html5media.info/1.1.4/html5media.min.js"></script>
+      <script src="/cn/tres/NewWebUI/scripts/vender/html5shiv.min.js"></script>
+      <script src="/cn/tres/NewWebUI/scripts/vender/respond.min.js"></script>
+      <script type="text/javascript" src="/cn/tres/NewWebUI/scripts/vender/selectivizr.js"></script>
+      <script type="text/javascript" src="/cn/tres/WebUI/scripts/html5.js"></script>
+      <script type="text/javascript" src="/cn/tres/WebUI/scripts/respond.min.js"></script>
+    <![endif]-->
+    <link rel="stylesheet" href="https://resource.h3c.com/cn/tres/NewWebUI/pdfjs/pc/viewer.css">
+    <link rel="resource" type="application/l10n" href="https://resource.h3c.com/cn/tres/NewWebUI/pdfjs/web/locale/locale.properties">
+    <script src="/cn/tres/NewWebUI/pdfjs/build/pdf.js"></script>
+    <script type="text/javascript">$(function () { $('.headPc .navBox .nav').eq(3).find('a').addClass('acthover');})</script>
+    <link href="https://resource.h3c.com/cn/tres/NewWebUI/styles/video-js.css" rel="stylesheet" />
+    <script src="/cn/tres/NewWebUI/scripts/video.js"></script> 
+</head>
+<!-- Extra white-space below is just to make it easier to read. :-) -->
+<!--[if lt IE 7 ]>   <body class="ie6">          <![endif]-->
+<!--[if IE 7 ]>      <body class="ie7">          <![endif]-->
+<!--[if IE 8 ]>      <body class="ie8">          <![endif]-->
+<!--[if IE 9 ]>      <body class="ie9">          <![endif]-->
+<!--[if (gt IE 9) ]> <body class="modern">       <![endif]-->
+<!--[!(IE)]><!-->
+<body>
+    <!--主导航开始  -->
+    <header>
+        <div id="ns-header-utilities">
+            <div class="ns-header-link ns-header-user">
+                <p class="ns-user-nologin ns-header-link-text">登录</p>
+                <p class="ns-user-text">欢迎<span>user</span><a href="#">新华三</a><a href="#">退出</a></p>
+                <!-- <i class="icon iconfont iconziyuan2"></i> -->
+                <ul>
+                    <li>
+                        <ol class="ns-login-details">
+                            <li>已有账号<a href="/cn/Home/Login/">登录</a></li>
+                            <li>还没有账号？<a href="/cn/Home/Registration/">注册</a></li>
+                        </ol>
+                    </li>
+                </ul>
+            </div>
+            <div class="ns-header-link ns-header-global">
+                <!-- <i class="icon iconfont iconziyuan3"></i> -->
+                <p class="ns-language-text ns-header-link-text">简体中文</p>
+                <ul>
+                    <li><a class="active" href="#">简体中文</a></li>
+                    <li><a href="/en/">English</a></li>
+                    <li><a href="/ru/">Русский</a></li>
+                    <li><a href="/jp/">日本語</a></li>
+                    <li><a href="/es/">Español</a></li>
+                </ul>
+            </div>
+        </div>
+        <div id="ns-header-main">
+            <div id="ns-header-menu">
+                <a href="/cn/" target="_blank"><img class="ns-logo" src="https://resource.h3c.com/cn/tres/NewWebUI/2020/images/logo.png?v=0711" alt="H3C数字化及AI解决方案领导者" /></a>
+                <button data-menuName="all">
+                    <div>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    导航
+                </button>
+                <div class="ns-header-menu-mb">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul>
+                    <li data-menuName="products">产品与解决方案</li>
+                    <li data-menuName="solutions">行业解决方案</li>
+                    <li data-menuName="services">服务</li>
+                    <li data-menuName="support">支持</li>
+                    <li data-menuName="partner">合作伙伴</li>
+                    <li data-menuName="about">关于我们</li>
+                </ul>
+            </div>
+            <div id="ns-header-links">
+                <a class="ns-header-mall" href="https://www.h3cmall.com/" target="_blank">新华三商城</a>
+                <a class="ns-header-search" href="javascript:void(0);"><i class="icon iconfont iconziyuan4"></i></a>
+            </div>
+        </div>
+    </header>
+    <div id="wide-menu">
+        <ul class="firstClass">
+            <li class="hasChild" data-menuItem="products">
+                <label>产品与解决方案</label>
+                <ul class="secondClass">
+                    <span>&lt; 返回</span>
+                    <!--云与智能-->
+                    <li>
+                        <label>云与智能</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a href="/cn/Products_And_Solution/CloudComputing/">云与智能</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+<li><a href="/cn/Products_And_Solution/CloudComputing/CloudOS/" target="_blank" data-rec="">云操作系统</a></li>
+<li><a href="/cn/Products_And_Solution/CloudComputing/Computing_Virtualization/" target="_blank" data-rec="">虚拟化</a></li>
+<li><a href="/cn/Products_And_Solution/CloudComputing/Fusion-Architecture/" target="_blank" data-rec="">超融合</a></li>
+<li><a href="/cn/Products_And_Solution/CloudComputing/Cloud_Desktop/" target="_blank" data-rec="">桌面云</a></li>
+<li><a href="/cn/Products_And_Solution/CloudComputing/Big_Data/" target="_blank" data-rec="">大数据</a></li>
+<li><a href="/cn/Products_And_Solution/CloudComputing/SeaSQL/" target="_blank" data-rec="">数据库</a></li>
+<li><a href="/cn/Products_And_Solution/CloudComputing/AI/" target="_blank" data-rec="">人工智能</a></li>
+<li><a href="/cn/Products_And_Solution/CloudComputing/Smart_City/" target="_blank" data-rec="">智慧城市</a></li>
+<li><a href="/cn/Products_And_Solution/CloudComputing/Industrial_Internet/" target="_blank" data-rec="">工业互联网</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+                                    </ul>
+                                    <dl class="promotions">
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!--智能联接-->
+                    <li>
+                        <label>智能联接</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Products_And_Solution/InterConnect/Intelligent_connection/">智能联接</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+<li><a href="/cn/Products_And_Solution/InterConnect/Solutions/Data_Center/" target="_blank" data-rec="">数据中心网络</a></li>
+<li><a href="/cn/Products_And_Solution/InterConnect/Solutions/WAN/" target="_blank" data-rec="">广域网络</a></li>
+<li><a href="/cn/Products_And_Solution/InterConnect/Solutions/Campus_Network/" target="_blank" data-rec="">园区网络</a></li>
+<li><a href="/cn/Products_And_Solution/InterConnect/Solutions/Cloudnet/" target="_blank" data-rec="">Cloudnet云管网络</a></li>
+                                    </ul>
+                                    <hr />
+                                    <ul>
+<li><a href="/cn/Products_And_Solution/InterConnect/Products/Routers/" target="_blank" data-rec="">路由器</a></li>
+<li><a href="/cn/Products_And_Solution/InterConnect/Products/Switches/" target="_blank" data-rec="">交换机</a></li>
+<li><a href="/cn/Products_And_Solution/InterConnect/Products/IP_Wlan/" target="_blank" data-rec="">无线局域网</a></li>
+<li><a href="/cn/Products_And_Solution/InterConnect/Products/Manage_And_Maintenance/" target="_blank" data-rec="">智能管理与运维</a></li>
+<li><a href="/cn/Products_And_Solution/InterConnect/Products/Comware/" target="_blank" data-rec="">操作系统</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+                                    </ul>
+                                    <dl class="promotions">
+<dt>
+    <a href="https://www.h3c.com/cn/Products_And_Solution/InterConnect/Solutions/Intelligent_network/">
+        <img src="https://resource.h3c.com/cn/202411/28/20241128_12464030_zs1_hot_2304972_473262_0.jpg" alt="zs1_hot.jpg" />
+        <label>智算网络解决方案</label>
+    </a>
+</dt>
+<dd>新华三智算网络解决方案通过灵活多样的组网方式与全场景网络调优技术，满足不同规模与场景下日益严苛的智算中心算力互联需求，兼具创新的DDC架构与经典以太架构，全面提升对多元异构算力的网络承载能力。</dd>
+<dt>
+    <a href="https://www.h3c.com/cn/Products_And_Solution/InterConnect/Solutions/h3c-pol/">
+        <img src="https://resource.h3c.com/cn/202505/26/20250526_13767650_hot-h3c-pol_2484383_473262_0.jpg" alt="hot-h3c-pol.jpg" />
+        <label>新华三全光网络5.0解决方案</label>
+    </a>
+</dt>
+<dd>坚持“以太光+PON”融合发展路线，创新引入多通道技术，率先实现以太光与PON在无源架构层的一体化融合。</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!--智慧计算-->
+                    <li>
+                        <label>智慧计算</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Products_And_Solution/Server/">智慧计算</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <h4>H3C服务器</h4>
+                                    <ul>
+<li><a href="/cn/Products_And_Solution/Server/H3C/Products/RackServer/" target="_blank" data-rec="">通用计算</a></li>
+<li><a href="/cn/Products_And_Solution/Server/H3C/Products/GPU_Server/" target="_blank" data-rec="">人工智能计算</a></li>
+<li><a href="/cn/Products_And_Solution/Server/H3C/Products/Edgeline/" target="_blank" data-rec="">边缘计算</a></li>
+<li><a href="/cn/Products_And_Solution/Server/H3C/Products/BladeServer/" target="_blank" data-rec="">弹性塑合计算</a></li>
+<li><a href="/cn/Products_And_Solution/Server/H3C/Products/MCS/" target="_blank" data-rec="">关键业务计算</a></li>
+<li><a href="/cn/Products_And_Solution/Server/H3C/Products/Server_Management/" target="_blank" data-rec="">服务器智能管理平台</a></li>
+                                    </ul>
+                                    <hr />
+                                    <h4>HPE服务器</h4>
+                                    <ul>
+<li><a href="/cn/Products_And_Solution/Server/HPE/Products/RackServer/" target="_blank" data-rec="">通用计算</a></li>
+<li><a href="/cn/Products_And_Solution/Server/HPE/Products/GPU_Server/" target="_blank" data-rec="">人工智能计算</a></li>
+<li><a href="/cn/Products_And_Solution/Server/HPE/Products/Edgeline/" target="_blank" data-rec="">边缘计算</a></li>
+<li><a href="/cn/Products_And_Solution/Server/HPE/Products/MCS/" target="_blank" data-rec="">关键业务计算</a></li>
+<li><a href="/cn/Products_And_Solution/Server/HPE/Products/BladeServer/" target="_blank" data-rec="">弹性塑合计算</a></li>
+<li><a href="/cn/Products_And_Solution/Server/HPE/Products/Server_Management/" target="_blank" data-rec="">服务器智能管理平台</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+                                    </ul>
+                                    <dl class="promotions">
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!--智能存储-->
+                    <li>
+                        <label>智慧存储</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Products_And_Solution/Storage/">智慧存储</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <h4>H3C存储</h4>
+                                    <ul>
+<li><a href="/cn/Products_And_Solution/Storage/H3C/Products/All-flash_Storage_Array/" target="_blank" data-rec="">企业级智能全闪存存储</a></li>
+<li><a href="/cn/Products_And_Solution/Storage/H3C/Products/Hybrid_Storage_Array/" target="_blank" data-rec="">企业级智能混合闪存存储</a></li>
+<li><a href="/cn/Products_And_Solution/Storage/H3C/Products/Mass_Storage_Device/" target="_blank" data-rec="">分布式存储</a></li>
+<li><a href="/cn/Products_And_Solution/Storage/H3C/Products/Superfusion_System/" target="_blank" data-rec="">超融合系统</a></li>
+<li><a href="/cn/Products_And_Solution/Storage/H3C/Products/Entry_Level_Storage/" target="_blank" data-rec="">入门级智能存储</a></li>
+<li><a href="/cn/Products_And_Solution/Storage/H3C/Products/Data_Backup/" target="_blank" data-rec="">数据备份与保护</a></li>
+<li><a href="/cn/Products_And_Solution/Storage/H3C/Products/Storage_Network_Equipment/" target="_blank" data-rec="">存储网络设备</a></li>
+<li><a href="/cn/Products_And_Solution/Storage/H3C/Products/AIDP/" target="_blank" data-rec="">AI数据平台</a></li>
+                                    </ul>
+                                    <hr />
+                                    <h4>HPE存储</h4>
+                                    <ul>
+<li><a href="/cn/Products_And_Solution/Storage/HPE/Products/All-flash_Storage_Array/" target="_blank" data-rec="">企业级智能全闪存存储</a></li>
+<li><a href="/cn/Products_And_Solution/Storage/HPE/Products/Hybrid_Storage_Array/" target="_blank" data-rec="">企业级智能混合闪存存储</a></li>
+<li><a href="/cn/Products_And_Solution/Storage/HPE/Products/Superfusion_System/" target="_blank" data-rec="">超融合系统</a></li>
+<li><a href="/cn/Products_And_Solution/Storage/HPE/Products/Entry_Level_Sorage/" target="_blank" data-rec="">入门级智能存储</a></li>
+<li><a href="/cn/Products_And_Solution/Storage/HPE/Products/Data_Backup/" target="_blank" data-rec="">数据备份与保护</a></li>
+<li><a href="/cn/Products_And_Solution/Storage/HPE/Products/High_Density/" target="_blank" data-rec="">高密度存储型服务器</a></li>
+<li><a href="/cn/Products_And_Solution/Storage/HPE/Products/Network_Equipment/" target="_blank" data-rec="">存储网络设备</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+                                    </ul>
+                                    <dl class="promotions">
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!--商用终端-->
+                    <li>
+                        <label>商用PC</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Products_And_Solution/CommercialClientsProduct/">商用PC</a></h2>
+                            <div class="wide-menu-expend wide-menu-expend-horizontal">
+                                <div class="wide-menu-content-center">
+                                    <div class="wide-menu-content-center-block">
+                                        <h4>商用台式机</h4>
+                                        <ul>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialDesktops/X700s-G2/" target="_blank" data-rec="">H3CDesk X700s G2</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialDesktops/X700t-G2/" target="_blank" data-rec="">H3CDesk X700t G2</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialDesktops/X500s-G2/" target="_blank" data-rec="">H3CDesk X500s G2</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialDesktops/X500t-G2/" target="_blank" data-rec="">H3CDesk X500t G2</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialDesktops/D500s-G2/" target="_blank" data-rec="">H3CDesk D500s G2</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialDesktops/D500t-G2/" target="_blank" data-rec="">H3CDesk D500t G2</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialDesktops/X700s/" target="_blank" data-rec="">H3CDesk X700s</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialDesktops/X700t/" target="_blank" data-rec="">H3CDesk X700t</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialDesktops/X500s/" target="_blank" data-rec="">H3CDesk X500s</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialDesktops/X500t/" target="_blank" data-rec="">H3CDesk X500t</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialDesktops/H3CDesk_D500s/" target="_blank" data-rec="">H3CDesk D500s</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialDesktops/H3CDesk_D500t/" target="_blank" data-rec="">H3CDesk D500t</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialDesktops/D5-030s/" target="_blank" data-rec="">H3C D5-030s</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialDesktops/D5-030t/" target="_blank" data-rec="">H3C D5-030t</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialDesktops/X5-030s/" target="_blank" data-rec="">H3C X5-030s</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialDesktops/X5-030t/" target="_blank" data-rec="">H3C X5-030t</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialDesktops/X5-020t/" target="_blank" data-rec="">H3C X5-020t</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialDesktops/X7-030s/" target="_blank" data-rec="">H3C X7-030s</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="wide-menu-content-center-block">
+                                        <h4>商用笔记本</h4>
+                                        <ul>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialLaptops/Ultra14T-G3/" target="_blank" data-rec="">H3CBook Ultra 14T G3</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialLaptops/H3CBook_Pro_14/" target="_blank" data-rec="">H3CBook Pro 14</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialLaptops/H3CBook_Pro_14_G2/" target="_blank" data-rec="">H3CBook Pro 14 G2</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialLaptops/H3CBook_Ultra_14/" target="_blank" data-rec="">H3CBook Ultra 14</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialLaptops/Ultra_14T/" target="_blank" data-rec="">H3CBook Ultra 14T</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialLaptops/H3CBook_14/" target="_blank" data-rec="">H3CBook 14</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialLaptops/Z6-410/" target="_blank" data-rec="">H3C Z6-410</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="wide-menu-content-center-block">
+                                        <h4>商用显示器</h4>
+                                        <ul>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialMonitors/M8-271U/" target="_blank" data-rec="">H3C M8-271U</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialMonitors/M4-271Q/" target="_blank" data-rec="">H3C M4-271Q</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialMonitors/M4-271F/" target="_blank" data-rec="">H3C M4-271F</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialMonitors/M4-221F/" target="_blank" data-rec="">H3C M4-221F</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialMonitors/M4-245F/" target="_blank" data-rec="">H3C M4-245F</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/CommercialMonitors/M4-242FD/" target="_blank" data-rec="">H3C M4-242FD</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="wide-menu-content-center-block">
+                                        <h4>配件</h4>
+                                        <ul>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/Accessories/H3C_D732/" target="_blank" data-rec="">H3CSound D732多功能会议终端</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/Accessories/H71P/" target="_blank" data-rec="">H71P USB-C多功能扩展坞</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/Accessories/M521W/" target="_blank" data-rec="">H3C M521W无线双模鼠标</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/Accessories/M721W/" target="_blank" data-rec="">H3C M721W轻音无线双模鼠标</a></li>
+<li><a href="/cn/Products_And_Solution/CommercialClientsProduct/Accessories/100W_MAX/" target="_blank" data-rec="">H3C 100W快速充电器</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!--主动安全-->
+                    <li>
+                        <label>主动安全</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Products_And_Solution/Proactive_Security/">主动安全</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+<li><a href="https://www.h3c.com/cn/Products_And_Solution/InterConnect/Solutions/WAN/" target="_blank" data-rec="">AD-WAN安全解决方案</a></li>
+<li><a href="https://www.h3c.com/cn/Products_And_Solution/Proactive_Security/Solutions/H3C_Trust/" target="_blank" data-rec="">零信任安全解决方案</a></li>
+<li><a href="/cn/Products_And_Solution/Proactive_Security/Solutions/H3C_Cloud_Security/" target="_blank" data-rec="">云安全解决方案</a></li>
+<li><a href="/cn/Products_And_Solution/Proactive_Security/Solutions/H3C_Cryptographic_Application/" target="_blank" data-rec="">商用密码应用安全性评估解决方案</a></li>
+<li><a href="/cn/Products_And_Solution/Proactive_Security/Solutions/H3C_Cyberspace_range/" target="_blank" data-rec="">数字安全仿真平台</a></li>
+<li><a href="https://www.h3c.com/cn/Products_And_Solution/Proactive_Security/Solutions/H3C_Data_Security/" target="_blank" data-rec="">数据安全解决方案</a></li>
+<li><a href="https://www.h3c.com/cn/Products_And_Solution/Proactive_Security/Solutions/H3C_Situation_Awareness/" target="_blank" data-rec="">监管行业态势感知解决方案</a></li>
+<li><a href="https://www.h3c.com/cn/Products_And_Solution/Proactive_Security/Solutions/Security_Brain/" target="_blank" data-rec="">安全大脑解决方案</a></li>
+<li><a href="https://www.h3c.com/cn/Products_And_Solution/Proactive_Security/Solutions/Video_Security/" target="_blank" data-rec="">视频物联安全解决方案</a></li>
+                                    </ul>
+                                    <hr />
+                                    <ul>
+<li><a href="/cn/Products_And_Solution/Proactive_Security/?tab=473296" target="_blank" data-rec="">边界安全</a></li>
+<li><a href="/cn/Products_And_Solution/Proactive_Security/?tab=473297" target="_blank" data-rec="">应用安全</a></li>
+<li><a href="/cn/Products_And_Solution/Proactive_Security/?tab=473298" target="_blank" data-rec="">数据安全</a></li>
+<li><a href="/cn/Products_And_Solution/Proactive_Security/?tab=711540" target="_blank" data-rec="">密码安全</a></li>
+<li><a href="/cn/Products_And_Solution/Proactive_Security/?tab=473299" target="_blank" data-rec="">工控安全</a></li>
+<li><a href="/cn/Products_And_Solution/Proactive_Security/?tab=473300" target="_blank" data-rec="">终端安全</a></li>
+<li><a href="/cn/Products_And_Solution/Proactive_Security/?tab=473302" target="_blank" data-rec="">安全管理</a></li>
+<li><a href="/cn/Products_And_Solution/Proactive_Security/?tab=473303" target="_blank" data-rec="">安全检测与审计</a></li>
+<li><a href="/cn/Products_And_Solution/Proactive_Security/?tab=473301" target="_blank" data-rec="">云安全</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+                                    </ul>
+                                    <dl class="promotions">
+<dt>
+    <a href="http://www.h3c.com/cn/Products_And_Solution/Proactive_Security/Solutions/H3C_Cryptographic_Application/">
+        <img src="https://resource.h3c.com/cn/202208/16/20220816_7651361_hot_1418399_473262_0.jpg" alt="hot.jpg" />
+        <label>商用密码应用安全性评估解决方案</label>
+    </a>
+</dt>
+<dd>新华三密码应用安全性评估解决方案针对密码应用相关标准规范，基于物理和环境安全、网络和通信安全、设备和计算安全、应用和数据安全、密钥管理安全角度进行统一规划设计。</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!--SMB-->
+                    <li>
+                        <label>Aolynk产品</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Products_And_Solution/SMB/">Aolynk产品</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!--统一运维-->
+                    <li>
+                        <label>统一运维</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Products_And_Solution/Operation/">统一运维</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+<li><a href="/cn/Products_And_Solution/Operation/Service/IT_Service/" target="_blank" data-rec="">IT服务管理咨询</a></li>
+<li><a href="/cn/Products_And_Solution/Operation/Service/AIO/" target="_blank" data-rec="">AIO一站式运维管理服务</a></li>
+<li><a href="/cn/Products_And_Solution/Operation/Service/SDService_NSD/" target="_blank" data-rec="">SDService-NSD网络自服务解决方案</a></li>
+<li><a href="/cn/Products_And_Solution/Operation/Service/U_Center_Intelligence/" target="_blank" data-rec="">U-Center统一运维平台</a></li>
+<li><a href="/cn/Products_And_Solution/Operation/Service/Business_Operation/" target="_blank" data-rec="">业务运维服务</a></li>
+                                        <li><a target="_blank" href="http://anops.h3c.com/home.html">安仔远程运维服务</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+<li><a href="https://www.h3c.com/cn/Service_New/Technical_Solution/Solution/Data_Center/" target="_blank" data-rec="">数据中心绿色节能</a></li>
+<li><a href="https://www.h3c.com/cn/Service_New/Technical_Solution/Solution/Transformation_And_Testing/Service/TMMi/" target="_blank" data-rec="">TMMi咨询认证服务</a></li>
+<li><a href="https://www.h3c.com/cn/Service_New/Products_Service/Basic_Services/" target="_blank" data-rec="">维保服务</a></li>
+<li><a href="https://www.h3c.com/cn/Technical_Service/Architecture_Consulting/Continuity_Disaster_Tolerance/" target="_blank" data-rec="">业务连续性和容灾</a></li>
+<li><a href="https://www.h3c.com/cn/Technical_Service/Architecture_Consulting/Data_Center_Migration/" target="_blank" data-rec="">数据中心迁移服务</a></li>
+                                    </ul>
+                                    <dl class="promotions">
+<dt>
+    <a href="https://www.h3c.com/cn/Products_And_Solution/Operation/Service/AIO/">
+        <img src="https://resource.h3c.com/cn/202101/14/20210114_5505574_menu-server-aio_1375074_473262_0.jpg" alt="menu-server-aio.jpg" />
+        <label>AIO一站式运维管理服务</label>
+    </a>
+</dt>
+<dd>面向异构ICT基础架构提供一站式运维管理服务，为客户承担对应的IT服务质量和管理绩效，带动客户全面提升IT的整体服务管理水平。</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!--智能终端-->
+                    <li>
+                        <label>智能终端</label>
+                        <div class="wide-menu-item-content">
+                            <h2>智能终端</h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+                                        <li><a target="_blank" href="/cn/Products_And_Solution/IntelligentTerminalProducts/Star_Products/">明星产品</a></li>
+                                        <!--明星产品-->
+                                        <li><a target="_blank" href="/cn/Products_And_Solution/IntelligentTerminalProducts/Star_Products/MagicHub/">新华三云屏</a></li>
+                                        <!--云屏-->
+                                        <li><a target="_blank" href="/cn/Products_And_Solution/IntelligentTerminalProducts/Star_Products/Home_Network/">Magic家用网络</a></li>
+                                        <!--Magic家用网络-->
+                                        <li><a target="_blank" href="/cn/Products_And_Solution/IntelligentTerminalProducts/Star_Products/Home_Security/">Magic家用摄像机</a></li>
+                                        <!--Magic家用摄像机-->
+                                        <li><a target="_blank" href="/cn/Products_And_Solution/IntelligentTerminalProducts/Star_Products/Magic/">Magic全屋网络</a></li>
+                                        <!--Magic商用网络-->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!--百业灵犀私域大模型-->
+                    <li>
+                        <label>灵犀智算</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a href="/cn/Products_And_Solution/LinSeer/">灵犀智算</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+<li><a href="/cn/Products_And_Solution/LinSeer/Linseercube/" target="_blank" data-rec="">LinSeer Cube一体机</a></li>
+<li><a href="/cn/Products_And_Solution/LinSeer/Linseer/" target="_blank" data-rec="">百业灵犀私域大模型</a></li>
+<li><a href="/cn/Products_And_Solution/LinSeer/LinSeer_Hub/" target="_blank" data-rec="">灵犀使能平台</a></li>
+<li><a href="/cn/Products_And_Solution/LinSeer/LinSeer_ICT/" target="_blank" data-rec="">LinSeer ICT智能体</a></li>
+<li><a href="/cn/Products_And_Solution/LinSeer/LinSeer_Copilot/" target="_blank" data-rec="">灵犀AI助手</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!--技术解决方案-->
+                    <li>
+                        <label>技术解决方案</label>
+                        <div class="wide-menu-item-content">
+                            <h2>技术解决方案</h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+<li><a href="/cn/Products_And_Solution/tec_solution/SeerFabric/" target="_blank" data-rec="">SeerFabric智能无损数据中心解决方案</a></li>
+<li><a href="/cn/Products_And_Solution/tec_solution/Field_Edge_Computing/" target="_blank" data-rec="">场站边缘解决方案</a></li>
+<li><a href="/cn/Products_And_Solution/tec_solution/store_server_smb/?&utm_content=DM22Q2002-WBD91 " target="_blank" data-rec="">计算存储企业级解决方案</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="viewAll"><label><a target="_blank" href="/cn/Products_And_Solution/">查看所有</a></label></li>
+                </ul>
+            </li>
+            <li class="hasChild js-menu-wide" data-menuItem="solutions">
+                <label>行业解决方案</label>
+                <ul class="secondClass">
+                    <span>&lt; 返回</span>
+                    <li>
+                        <label>行业解决方案</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a href="/cn/IndustrySolution/">行业解决方案</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul class="two-column">
+<li>
+  <a href="/cn/IndustrySolution/Operational/" data-rec="">运营商</a>
+</li>
+<li>
+  <a href="/cn/IndustrySolution/Smart_Campus/" data-rec="">零碳智慧园区</a>
+</li>
+<li>
+  <a href="/cn/IndustrySolution/Enterprise/" data-rec="">企业</a>
+</li>
+<li>
+  <a href="/cn/IndustrySolution/Government/" data-rec="">政府</a>
+</li>
+<li>
+  <a href="/cn/IndustrySolution/Finance/" data-rec="">金融</a>
+</li>
+<li>
+  <a href="/cn/IndustrySolution/Medical/" data-rec="">医疗</a>
+</li>
+<li>
+  <a href="/cn/IndustrySolution/Traffic/" data-rec="">交通</a>
+</li>
+<li>
+  <a href="/cn/IndustrySolution/Internet_enterprise/" data-rec="">互联网</a>
+</li>
+<li>
+  <a href="/cn/IndustrySolution/Higher_Education/" data-rec="">教育</a>
+</li>
+<li>
+  <a href="/cn/IndustrySolution/Electricity_Energy/" data-rec="">电力能源</a>
+</li>
+<li>
+  <a href="/cn/IndustrySolution/TV_Solution/" data-rec="">广电</a>
+</li>
+<li>
+  <a href="/cn/IndustrySolution/SmallCompanies/" data-rec="">中小企业</a>
+</li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <dl class="promotions">
+<dt>
+    <a href="https://www.h3c.com/medical_care/">
+        <img src="https://resource.h3c.com/cn/202209/06/20220906_7762475_hot-med_1680376_473305_0.jpg" alt="hot-med.jpg" />
+        <label>如何快速有效提升县域医疗水平?</label>
+    </a>
+</dt>
+<dd>从县域医院数字化转型需求出发，新华三推出与实际应用场景紧密结合的智慧医院解决方案，提升县医院综合能力，助力县域内医疗资源整合共享。</dd>
+<dt>
+    <a href="https://www.h3c.com/cn/BizPortal/ChannelPartner/MarketMaterials/ResourceCenter.aspx">
+        <img src="https://resource.h3c.com/cn/202210/20/20221020_7974237_shangye_hot_1585626_473305_0.jpg" alt="shangye_hot.jpg" />
+        <label>合作伙伴营销资料平台上线</label>
+    </a>
+</dt>
+<dd>最新最全的营销资料，千份营销资料，快速获取！</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+            <li class="hasChild" data-menuItem="services">
+                <label>服务</label>
+                <ul class="secondClass">
+                    <span>&lt; 返回</span>
+                    <li class="active">
+                        <label><b>技术服务解决方案</b></label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Service_New/Technical_Solution/">技术服务解决方案</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+<li><a href="https://www.h3c.com/cn/Service_New/Technical_Solution/Solution/Data_Center/" target="_blank" data-rec="">数据中心绿色节能</a></li>
+<li><a href="https://www.h3c.com/cn/Service_New/Products_Service/Basic_Services/" target="_blank" data-rec="">维保服务</a></li>
+<li><a href="/cn/Products_And_Solution/Operation/Service/AIO/" target="_blank" data-rec="">AIO一站式运维管理服务</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/CloudComputing/" target="_blank" data-rec="">云与智能服务</a></li>
+                                    </ul>
+                                    <dl class="promotions">
+<dt>
+    <a href="/cn/Service_New/Technical_Solution/Solution/Data_Center/Service/IC_Solution/">
+        <img src="https://resource.h3c.com/cn/202503/17/20250317_13048405_导航栏_1843208_480236_0.jpg" alt="导航栏.jpg" />
+        <label>微模块解决方案</label>
+    </a>
+</dt>
+<dd>面向ICT基础设施提供的一款采用通道封闭，包含工程预制的机柜、配电、制冷、监控等功能单元的独立的小型数据中心，为客户提供数据中心整体产品及交付，全面提升客户IT服务管理水平。</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <label>架构咨询</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Service_New/Technical_Solution/Solution/Architecture_Consulting/">架构咨询</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+<li><a href="https://www.h3c.com/cn/Service_New/Technical_Solution/Solution/Architecture_Consulting/?jgzx=0" target="_blank" data-rec="">IT基础架构咨询</a></li>
+<li><a href="https://www.h3c.com/cn/Service_New/Technical_Solution/Solution/Architecture_Consulting/?jgzx=1" target="_blank" data-rec="">网络架构咨询</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/Architecture_Consulting/Service/Data/" target="_blank" data-rec="">数据中心迁移</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/Architecture_Consulting/Service/Tolerance/" target="_blank" data-rec="">业务连续性/容灾咨询</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/Architecture_Consulting/Service/System/" target="_blank" data-rec="">容灾管理系统</a></li>
+<li><a href="https://www.h3c.com/cn/Service_New/Technical_Solution/Solution/Architecture_Consulting/?jgzx=5" target="_blank" data-rec="">轻量化服务</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+<li><a href="https://www.h3c.com/cn/Service_New/Technical_Solution/Solution/Data_Center/" target="_blank" data-rec="">数据中心绿色节能</a></li>
+<li><a href="https://www.h3c.com/cn/Service_New/Products_Service/Basic_Services/" target="_blank" data-rec="">维保服务</a></li>
+<li><a href="/cn/Products_And_Solution/Operation/Service/AIO/" target="_blank" data-rec="">AIO一站式运维管理服务</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/CloudComputing/" target="_blank" data-rec="">云与智能服务</a></li>
+                                    </ul>
+                                    <dl class="promotions">
+<dt>
+    <a href="/cn/Service_New/Technical_Solution/Solution/Data_Center/Service/IC_Solution/">
+        <img src="https://resource.h3c.com/cn/202503/17/20250317_13048405_导航栏_1843208_480236_0.jpg" alt="导航栏.jpg" />
+        <label>微模块解决方案</label>
+    </a>
+</dt>
+<dd>面向ICT基础设施提供的一款采用通道封闭，包含工程预制的机柜、配电、制冷、监控等功能单元的独立的小型数据中心，为客户提供数据中心整体产品及交付，全面提升客户IT服务管理水平。</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><label>H3C TaaS服务</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Service_New/Technical_Solution/Solution/Transformation_And_Testing/">H3C TaaS服务</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/Transformation_And_Testing/Service/Testing_system/" target="_blank" data-rec="">测试体系咨询</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/Transformation_And_Testing/Service/Test_platform/" target="_blank" data-rec="">测试平台建设</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/Transformation_And_Testing/Service/Professional_testing/" target="_blank" data-rec="">专业测试服务</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+<li><a href="https://www.h3c.com/cn/Service_New/Technical_Solution/Solution/Data_Center/" target="_blank" data-rec="">数据中心绿色节能</a></li>
+<li><a href="https://www.h3c.com/cn/Service_New/Products_Service/Basic_Services/" target="_blank" data-rec="">维保服务</a></li>
+<li><a href="/cn/Products_And_Solution/Operation/Service/AIO/" target="_blank" data-rec="">AIO一站式运维管理服务</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/CloudComputing/" target="_blank" data-rec="">云与智能服务</a></li>
+                                    </ul>
+                                    <dl class="promotions">
+<dt>
+    <a href="/cn/Service_New/Technical_Solution/Solution/Data_Center/Service/IC_Solution/">
+        <img src="https://resource.h3c.com/cn/202503/17/20250317_13048405_导航栏_1843208_480236_0.jpg" alt="导航栏.jpg" />
+        <label>微模块解决方案</label>
+    </a>
+</dt>
+<dd>面向ICT基础设施提供的一款采用通道封闭，包含工程预制的机柜、配电、制冷、监控等功能单元的独立的小型数据中心，为客户提供数据中心整体产品及交付，全面提升客户IT服务管理水平。</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><label>统一运维</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Products_And_Solution/Operation/">统一运维</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+<li><a href="/cn/Products_And_Solution/Operation/Service/IT_Service/" target="_blank" data-rec="">IT服务管理咨询</a></li>
+<li><a href="/cn/Products_And_Solution/Operation/Service/AIO/" target="_blank" data-rec="">AIO一站式运维管理服务</a></li>
+<li><a href="/cn/Products_And_Solution/Operation/Service/SDService_NSD/" target="_blank" data-rec="">SDService-NSD网络自服务解决方案</a></li>
+<li><a href="/cn/Products_And_Solution/Operation/Service/U_Center_Intelligence/" target="_blank" data-rec="">U-Center统一运维平台</a></li>
+<li><a href="/cn/Products_And_Solution/Operation/Service/Business_Operation/" target="_blank" data-rec="">业务运维服务</a></li>
+                                        <li><a target="_blank" href="http://anops.h3c.com/home.html">安仔远程运维服务</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+<li><a href="https://www.h3c.com/cn/Service_New/Technical_Solution/Solution/Data_Center/" target="_blank" data-rec="">数据中心绿色节能</a></li>
+<li><a href="https://www.h3c.com/cn/Service_New/Products_Service/Basic_Services/" target="_blank" data-rec="">维保服务</a></li>
+<li><a href="/cn/Products_And_Solution/Operation/Service/AIO/" target="_blank" data-rec="">AIO一站式运维管理服务</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/CloudComputing/" target="_blank" data-rec="">云与智能服务</a></li>
+                                    </ul>
+                                    <dl class="promotions">
+<dt>
+    <a href="/cn/Service_New/Technical_Solution/Solution/Data_Center/Service/IC_Solution/">
+        <img src="https://resource.h3c.com/cn/202503/17/20250317_13048405_导航栏_1843208_480236_0.jpg" alt="导航栏.jpg" />
+        <label>微模块解决方案</label>
+    </a>
+</dt>
+<dd>面向ICT基础设施提供的一款采用通道封闭，包含工程预制的机柜、配电、制冷、监控等功能单元的独立的小型数据中心，为客户提供数据中心整体产品及交付，全面提升客户IT服务管理水平。</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><label>数据中心</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Service_New/Technical_Solution/Solution/Data_Center/">数据中心</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/Data_Center/Service/IC_Solution/" target="_blank" data-rec="">微模块解决方案</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/Data_Center/Service/Digital_Transformation(BIM)/" target="_blank" data-rec="">数字化数据中心（BIM）</a></li>
+<li><a href="https://www.h3c.com/cn/Technical_Service/DataCenter/Consultation/" target="_blank" data-rec="">咨询</a></li>
+<li><a href="https://www.h3c.com/cn/Technical_Service/DataCenter/Design/" target="_blank" data-rec="">设计</a></li>
+<li><a href="https://www.h3c.com/cn/Technical_Service/DataCenter/Implementation/" target="_blank" data-rec="">实施</a></li>
+<li><a href="https://www.h3c.com/cn/Technical_Service/DataCenter/Verification_and_maintenance/" target="_blank" data-rec="">验证及运维</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+<li><a href="https://www.h3c.com/cn/Service_New/Technical_Solution/Solution/Data_Center/" target="_blank" data-rec="">数据中心绿色节能</a></li>
+<li><a href="https://www.h3c.com/cn/Service_New/Products_Service/Basic_Services/" target="_blank" data-rec="">维保服务</a></li>
+<li><a href="/cn/Products_And_Solution/Operation/Service/AIO/" target="_blank" data-rec="">AIO一站式运维管理服务</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/CloudComputing/" target="_blank" data-rec="">云与智能服务</a></li>
+                                    </ul>
+                                    <dl class="promotions">
+<dt>
+    <a href="/cn/Service_New/Technical_Solution/Solution/Data_Center/Service/IC_Solution/">
+        <img src="https://resource.h3c.com/cn/202503/17/20250317_13048405_导航栏_1843208_480236_0.jpg" alt="导航栏.jpg" />
+        <label>微模块解决方案</label>
+    </a>
+</dt>
+<dd>面向ICT基础设施提供的一款采用通道封闭，包含工程预制的机柜、配电、制冷、监控等功能单元的独立的小型数据中心，为客户提供数据中心整体产品及交付，全面提升客户IT服务管理水平。</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><label>云与智能服务</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Service_New/Technical_Solution/Solution/CloudComputing/">云与智能服务</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/CloudComputing/Service/Integration/" target="_blank" data-rec="">云集成服务</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/CloudComputing/Service/Migration/" target="_blank" data-rec="">云迁移服务</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/CloudComputing/Service/Operation/" target="_blank" data-rec="">云运维服务</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/CloudComputing/Service/Maintenance/" target="_blank" data-rec="">云运营服务</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/CloudComputing/Service/Big_Data/" target="_blank" data-rec="">大数据服务</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+<li><a href="https://www.h3c.com/cn/Service_New/Technical_Solution/Solution/Data_Center/" target="_blank" data-rec="">数据中心绿色节能</a></li>
+<li><a href="https://www.h3c.com/cn/Service_New/Products_Service/Basic_Services/" target="_blank" data-rec="">维保服务</a></li>
+<li><a href="/cn/Products_And_Solution/Operation/Service/AIO/" target="_blank" data-rec="">AIO一站式运维管理服务</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/CloudComputing/" target="_blank" data-rec="">云与智能服务</a></li>
+                                    </ul>
+                                    <dl class="promotions">
+<dt>
+    <a href="/cn/Service_New/Technical_Solution/Solution/Data_Center/Service/IC_Solution/">
+        <img src="https://resource.h3c.com/cn/202503/17/20250317_13048405_导航栏_1843208_480236_0.jpg" alt="导航栏.jpg" />
+        <label>微模块解决方案</label>
+    </a>
+</dt>
+<dd>面向ICT基础设施提供的一款采用通道封闭，包含工程预制的机柜、配电、制冷、监控等功能单元的独立的小型数据中心，为客户提供数据中心整体产品及交付，全面提升客户IT服务管理水平。</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!--安全服务与运营-->
+                    <li>
+                        <label>安全服务与运营</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Service_New/Technical_Solution/Solution/Security_Service/">安全服务与运营</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <h4>专业安全服务</h4>
+                                    <ul>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/Security_Service/?safety=4" target="_blank" data-rec="">教育培训</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/Security_Service/?safety=3" target="_blank" data-rec="">攻防对抗</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/Security_Service/?safety=2" target="_blank" data-rec="">工程实施</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/Security_Service/?safety=1" target="_blank" data-rec="">咨询规划</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/Security_Service/?safety=0" target="_blank" data-rec="">风险评估</a></li>
+                                    </ul>
+                                    <hr />
+                                    <h4>安全运营服务</h4>
+                                    <ul>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/Security_Service/?serve=2" target="_blank" data-rec="">威胁检测与响应服务MDR</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/Security_Service/?serve=1" target="_blank" data-rec="">安全托管服务MSS</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/Security_Service/?serve=0" target="_blank" data-rec="">安全SaaS服务</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+<li><a href="https://www.h3c.com/cn/Service_New/Technical_Solution/Solution/Data_Center/" target="_blank" data-rec="">数据中心绿色节能</a></li>
+<li><a href="https://www.h3c.com/cn/Service_New/Products_Service/Basic_Services/" target="_blank" data-rec="">维保服务</a></li>
+<li><a href="/cn/Products_And_Solution/Operation/Service/AIO/" target="_blank" data-rec="">AIO一站式运维管理服务</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/CloudComputing/" target="_blank" data-rec="">云与智能服务</a></li>
+                                    </ul>
+                                    <dl class="promotions">
+<dt>
+    <a href="/cn/Service_New/Technical_Solution/Solution/Data_Center/Service/IC_Solution/">
+        <img src="https://resource.h3c.com/cn/202503/17/20250317_13048405_导航栏_1843208_480236_0.jpg" alt="导航栏.jpg" />
+        <label>微模块解决方案</label>
+    </a>
+</dt>
+<dd>面向ICT基础设施提供的一款采用通道封闭，包含工程预制的机柜、配电、制冷、监控等功能单元的独立的小型数据中心，为客户提供数据中心整体产品及交付，全面提升客户IT服务管理水平。</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="ns-no-children">
+                        <label><b>产品支持服务</b></label>
+                    </li>
+                    <li><label>技术维护服务</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Service_New/Products_Service/Basic_Services/">技术维护服务</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+<li><a href="/cn/Service_New/Products_Service/Basic_Services/?target=481082" target="_blank" data-rec="">基础技术维护服务</a></li>
+<li><a href="/cn/Service_New/Products_Service/Basic_Services/?target=481082" target="_blank" data-rec="">主动式技术维护服务</a></li>
+<li><a href="/cn/Service_New/Products_Service/Basic_Services/?target=481082" target="_blank" data-rec="">ICT专业技术运维服务</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+<li><a href="https://www.h3c.com/cn/Service_New/Technical_Solution/Solution/Data_Center/" target="_blank" data-rec="">数据中心绿色节能</a></li>
+<li><a href="https://www.h3c.com/cn/Service_New/Products_Service/Basic_Services/" target="_blank" data-rec="">维保服务</a></li>
+<li><a href="/cn/Products_And_Solution/Operation/Service/AIO/" target="_blank" data-rec="">AIO一站式运维管理服务</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/CloudComputing/" target="_blank" data-rec="">云与智能服务</a></li>
+                                    </ul>
+                                    <dl class="promotions">
+<dt>
+    <a href="/cn/Service_New/Technical_Solution/Solution/Data_Center/Service/IC_Solution/">
+        <img src="https://resource.h3c.com/cn/202503/17/20250317_13048405_导航栏_1843208_480236_0.jpg" alt="导航栏.jpg" />
+        <label>微模块解决方案</label>
+    </a>
+</dt>
+<dd>面向ICT基础设施提供的一款采用通道封闭，包含工程预制的机柜、配电、制冷、监控等功能单元的独立的小型数据中心，为客户提供数据中心整体产品及交付，全面提升客户IT服务管理水平。</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><label>云软件技术支持服务</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Service_New/Products_Service/Cloud_Software/">云软件技术支持服务</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+<li><a href="/cn/Service_New/Products_Service/Cloud_Software/Special_Service/Software_support/" target="_blank" data-rec="">大数据软件技术支持服务</a></li>
+<li><a href="/cn/Service_New/Products_Service/Cloud_Software/Special_Service/Cloud_software/" target="_blank" data-rec="">云计算软件技术支持服务</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+<li><a href="https://www.h3c.com/cn/Service_New/Technical_Solution/Solution/Data_Center/" target="_blank" data-rec="">数据中心绿色节能</a></li>
+<li><a href="https://www.h3c.com/cn/Service_New/Products_Service/Basic_Services/" target="_blank" data-rec="">维保服务</a></li>
+<li><a href="/cn/Products_And_Solution/Operation/Service/AIO/" target="_blank" data-rec="">AIO一站式运维管理服务</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/CloudComputing/" target="_blank" data-rec="">云与智能服务</a></li>
+                                    </ul>
+                                    <dl class="promotions">
+<dt>
+    <a href="/cn/Service_New/Technical_Solution/Solution/Data_Center/Service/IC_Solution/">
+        <img src="https://resource.h3c.com/cn/202503/17/20250317_13048405_导航栏_1843208_480236_0.jpg" alt="导航栏.jpg" />
+        <label>微模块解决方案</label>
+    </a>
+</dt>
+<dd>面向ICT基础设施提供的一款采用通道封闭，包含工程预制的机柜、配电、制冷、监控等功能单元的独立的小型数据中心，为客户提供数据中心整体产品及交付，全面提升客户IT服务管理水平。</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><label>智能终端服务</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Service_New/Products_Service/Intelligent_Terminal/">智能终端服务</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+<li><a href="/cn/Service_New/Products_Service/Intelligent_Terminal/Special_Service/MegaBook/" target="_blank" data-rec="">MegaBook等计算机平板服务</a></li>
+<li><a href="/cn/Service_New/Products_Service/Intelligent_Terminal/Special_Service/Magic/" target="_blank" data-rec="">全屋网络、家庭路由器等网络类产品服务</a></li>
+<li><a href="/cn/Service_New/Products_Service/Intelligent_Terminal/Special_Service/MagicHub/" target="_blank" data-rec="">云屏产品服务</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+<li><a href="https://www.h3c.com/cn/Service_New/Technical_Solution/Solution/Data_Center/" target="_blank" data-rec="">数据中心绿色节能</a></li>
+<li><a href="https://www.h3c.com/cn/Service_New/Products_Service/Basic_Services/" target="_blank" data-rec="">维保服务</a></li>
+<li><a href="/cn/Products_And_Solution/Operation/Service/AIO/" target="_blank" data-rec="">AIO一站式运维管理服务</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/CloudComputing/" target="_blank" data-rec="">云与智能服务</a></li>
+                                    </ul>
+                                    <dl class="promotions">
+<dt>
+    <a href="/cn/Service_New/Technical_Solution/Solution/Data_Center/Service/IC_Solution/">
+        <img src="https://resource.h3c.com/cn/202503/17/20250317_13048405_导航栏_1843208_480236_0.jpg" alt="导航栏.jpg" />
+        <label>微模块解决方案</label>
+    </a>
+</dt>
+<dd>面向ICT基础设施提供的一款采用通道封闭，包含工程预制的机柜、配电、制冷、监控等功能单元的独立的小型数据中心，为客户提供数据中心整体产品及交付，全面提升客户IT服务管理水平。</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><label>商用终端服务<br /><span style="font-size: .8em;">（台式机 笔记本 显示器）</span></label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Service_New/Products_Service/CommercialClients_Service/">商用终端服务<br /><span style="font-size: .8em;">（台式机 笔记本 显示器）</span></a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+<li><a href="https://www.h3c.com/cn/home/right_float/contact_us/" target="_blank" data-rec="">更多服务支持</a></li>
+<li><a href="https://www.h3c.com/cn/Service/Document_Software/Document_Center/Commercial_terminal/" target="_blank" data-rec="">产品资料下载</a></li>
+<li><a href="https://www.h3c.com/cn/Service/Document_Software/Software_Download/Commercial_terminal/" target="_blank" data-rec="">驱动程序下载</a></li>
+<li><a href="https://www.h3c.com/cn/home/right_float/contact_us/pc_service/default.htm?page=3" target="_blank" data-rec="">服务政策查询</a></li>
+<li><a href="https://www.h3c.com/cn/home/right_float/contact_us/pc_service/default.htm?page=2" target="_blank" data-rec="">服务产品查询</a></li>
+<li><a href="https://www.h3c.com/cn/home/right_float/contact_us/pc_service/default.htm?page=1" target="_blank" data-rec="">服务网点查询</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+<li><a href="https://www.h3c.com/cn/Service_New/Technical_Solution/Solution/Data_Center/" target="_blank" data-rec="">数据中心绿色节能</a></li>
+<li><a href="https://www.h3c.com/cn/Service_New/Products_Service/Basic_Services/" target="_blank" data-rec="">维保服务</a></li>
+<li><a href="/cn/Products_And_Solution/Operation/Service/AIO/" target="_blank" data-rec="">AIO一站式运维管理服务</a></li>
+<li><a href="/cn/Service_New/Technical_Solution/Solution/CloudComputing/" target="_blank" data-rec="">云与智能服务</a></li>
+                                    </ul>
+                                    <dl class="promotions">
+<dt>
+    <a href="/cn/Service_New/Technical_Solution/Solution/Data_Center/Service/IC_Solution/">
+        <img src="https://resource.h3c.com/cn/202503/17/20250317_13048405_导航栏_1843208_480236_0.jpg" alt="导航栏.jpg" />
+        <label>微模块解决方案</label>
+    </a>
+</dt>
+<dd>面向ICT基础设施提供的一款采用通道封闭，包含工程预制的机柜、配电、制冷、监控等功能单元的独立的小型数据中心，为客户提供数据中心整体产品及交付，全面提升客户IT服务管理水平。</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <label><a href="/cn/BizPortal/ChannelPartner/AuthAgent/SPRegisterDealer.aspx">服务商认证</a></label>
+                    </li>
+                </ul>
+            </li>
+            <li class="hasChild" data-menuItem="support">
+                <label>支持</label>
+                <ul class="secondClass">
+                    <span>&lt; 返回</span>
+                    <li><label>服务支持中心</label></a>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Service/Online_Help/">服务支持中心</a></h2>
+                            <div class="wide-menu-expend wide-menu-expend-horizontal">
+                                <div class="wide-menu-content-center">
+                                    <div class="wide-menu-content-center-block">
+                                        <h4>技术支持</h4>
+                                        <ul>
+                                            <li><a target="_blank" href="/cn/Service/Online_Help/iService/">iService</a></li>
+                                            <li><a target="_blank" href="/cn/BizPortal/ServiceSupport/TechnicalSupport/OnlineSupport.aspx">在线技术支持<br /><span style="font-size: .8em;">(服务器及存储)</span></a></li>
+                                            <li><a target="_blank" href=" https://h3c.soboten.com/chat/pc/v6/index.html?sysnum=75fecb6f76a140b29eeb7ba8cf9b0e81&channelid=2">商用终端在线客服<br /><span style="font-size: .8em;">（台式机及笔记本）</span></a></li>
+                                            <li><a target="_blank" href="/cn/home/qr/default.htm?id=479">智能终端在线客服</a></li>
+                                            <li><a target="_blank" href="/cn/Service/Online_Help/H3CService/">新华三服务APP</a></li>
+                                            <li><a target="_blank" href="https://support.hpe.com/hpsc/wc/public/viewDetails?index=0">HPE产品支持中心</a></li>
+                                            <li><a target="_blank" href="https://zhiliao.h3c.com/">知了社区</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="wide-menu-content-center-block">
+                                        <h4>自助服务</h4>
+                                        <ul>
+                                            <li><a target="_blank" href="https://es.h3c.com/">保修期查询</a></li>
+                                            <li><a target="_blank" href="https://channel.h3c.com/channel/system/VerifyBarcode.jsp">条码防伪查询</a></li>
+                                            <li><a target="_blank" href="https://new-licensing.h3c.com/website/anonymous/navIndex/zh-CN/activate/input-license">授权业务</a></li>
+                                            <li><a target="_blank" href="/cn/Service/Policy_Trends/Product_Periods/">产品生命周期</a></li>
+                                            <li><a target="_blank" href="/cn/Service/Online_Help/psirt/">安全通告</a></li>
+                                            <li><a target="_blank" href="/cn/Service/Document_Software/Search_Problem/">已知问题查询</a></li>
+                                            <li><a target="_blank" href="/cn/BizPortal/Software/SoftwareMaintenance.aspx">软件授权有效期文件</a></li>
+                                            <li><a target="_blank" href="/cn/BizPortal/OnlineSurvey/DeviceUpCodeSearch.aspx">设备升级码查询</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!-- 技术培训与认证 -->
+                    <li>
+                        <label><a href="https://c.h3c.com/cn/">技术培训与认证</a></label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="https://c.h3c.com/cn/">技术培训与认证</h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+                                        <li>&nbsp; </li>
+                                        <li>&nbsp; </li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <dl class="promotions">
+<dt>
+    <a href="https://www.h3c.com/cn/pub/2024_Event/h3c_cup2024/">
+        <img src="https://resource.h3c.com/cn/202410/28/20241028_12344098_官网导航封面图_1825103_30006_0.png" alt="官网导航封面图.png" />
+        <label>2024-2025年“新华三杯”</label>
+    </a>
+</dt>
+<dd></dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!-- 文档中心 -->
+                    <li><label><a target="_blank" href="/cn/Service/Document_Software/Document_Center/">文档中心</a></label></a>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Service/Document_Software/Document_Center/">文档中心</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+                                        <li class="special"><a href="https://www.h3c.com/cn/BizPortal/BaseSearch/advanced-search.html?q0=" target="_blank">高级搜索</a></li>
+                                        <li class="special"><a href="https://wiki.h3c.com/cn/" target="_blank">ICT知识百科</a></li>
+                                        <li>
+                                            <ul>
+<li><a href="/cn/Service/Document_Software/Document_Center/H3Cloud/" target="_blank" data-rec="">云计算</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/Big_Data/" target="_blank" data-rec="">大数据</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/Routers/" target="_blank" data-rec="">路由器</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/Switches/" target="_blank" data-rec="">交换机</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/Wlan/" target="_blank" data-rec="">无线</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/IoT/" target="_blank" data-rec="">物联网</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/IP_Security/" target="_blank" data-rec="">安全</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/Transceiver_Modules/" target="_blank" data-rec="">光模块</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/SDN/" target="_blank" data-rec="">智能管理与运维</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/LTE/" target="_blank" data-rec="">移动通信</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/Server/" target="_blank" data-rec="">服务器</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/Storage/" target="_blank" data-rec="">存储</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/EPON/" target="_blank" data-rec="">PON</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/ICG/" target="_blank" data-rec="">ICG信息通信</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/EPCN/" target="_blank" data-rec="">EPCN网关</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/License_Server/" target="_blank" data-rec="">License Server</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/Other_Product/" target="_blank" data-rec="">其它产品</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/IntelligentTerminal/" target="_blank" data-rec="">智能终端</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/Transmission/" target="_blank" data-rec="">传输产品</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/Oasis/" target="_blank" data-rec="">云简网络</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/Commercial_terminal/" target="_blank" data-rec="">商用终端</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/AIGC/" target="_blank" data-rec="">AIGC</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/SMB/" target="_blank" data-rec="">Aolynk产品</a></li>
+<li><a href="/cn/Service/Document_Software/Document_Center/NingOS/" target="_blank" data-rec="">磐宁NingOS</a></li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!-- 软件下载 -->
+                    <li><label><a target="_blank" href="/cn/Service/Document_Software/Software_Download/">软件下载</a></label></a>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Service/Document_Software/Software_Download/">软件下载</a></h2>
+                        </div>
+                    </li>
+                    <!-- 工具专区 -->
+                    <li><label><a target="_blank" href="/cn/Service/Document_Software/Document_Center/Home/Switches/00-Public/Tool/">工具专区</a></label></a>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Service/Document_Software/Document_Center/Home/Switches/00-Public/Tool/">工具专区</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+                                        <li><a target="_blank" href="https://wiki.h3c.com/cn/">ICT知识百科</a></li>
+                                        <li><a href="https://www.h3c.com/cn/home/qr/default.htm?id=1171">H3C个人资料库</a></li>
+                                        <li><a href="/cn/Service/Document_Software/Document_Center/Home/Switches/00-Public/Tool/?anchor=part1">规划设计工具</a></li>
+                                        <li><a href="/cn/Service/Document_Software/Document_Center/Home/Switches/00-Public/Tool/?anchor=part2">安装工具</a></li>
+                                        <li><a href="/cn/Service/Document_Software/Document_Center/Home/Switches/00-Public/Tool/?anchor=part3">配置工具</a></li>
+                                        <li><a href="/cn/Service/Document_Software/Document_Center/Home/Switches/00-Public/Tool/?anchor=part4">维护工具</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!--政策动态-->
+                    <li><label>政策动态</label></a>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Service/Policy_Trends/">政策动态</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+                                        <li><a href="/cn/Service/Service_Notice/">服务公告</a></li>
+                                        <li><a href="/cn/Service/Policy_Trends/Service_Policy/">服务政策</a></li>
+                                        <li><a href="/cn/Service/Policy_Trends/Service_News/">服务新闻</a></li>
+                                        <li><a href="/cn/Service/Policy_Trends/Terms_of_service/">维保服务说明</a></li>
+                                        <li><a href="/cn/Service/Policy_Trends/Channel_Service/">合作伙伴服务标准</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!--技术博客-->
+                    <li><label>技术博客</label></a>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Service/Technical_Blogs/">技术博客</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+            <li class="hasChild" data-menuItem="partner">
+                <label>合作伙伴</label>
+                <ul class="secondClass">
+                    <span>&lt; 返回</span>
+                    <li>
+                        <label>成为合作伙伴</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Partner/Become_Partner/">成为合作伙伴</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+                                        <li><a href="/cn/Partner/Join_H3C/">加盟新华三</a></li>
+                                        <li><a target="_blank" href="/cn/Partner/Join_H3C/Technic_Service_Attestation/">星级服务资质认证标准</a></li>
+                                        <li><a target="_blank" href="/cn/Partner/Join_H3C/Partner_PreSales_Authentication/">售前资质认证标准</a></li>
+                                        <li><a target="_blank" href="/cn/Partner/Industry_Publication/Partner/">合作伙伴手册</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+                                    </ul>
+                                    <dl class="promotions">
+<dt>
+    <a href="https://learning.h3c.com/volbeacon/common/shareTransitVerify.do?transitType=2&transitId=aa8c1be6-84c9-4908-8d94-c0067d0e20e7&shareState=3&shareType=1">
+        <img src="https://resource.h3c.com/cn/202311/09/20231109_9915412_824x450hot_1960631_30007_0.jpg" alt="824x450hot.jpg" />
+        <label>知行合璧 五律规一 | 新华三渠道合规学习季</label>
+    </a>
+</dt>
+<dd>启新境 行方圆</dd>
+<dt>
+    <a href="https://www.h3c.com/cn/BizPortal/ChannelPartner/MarketMaterials/ResourceCenter.aspx">
+        <img src="https://resource.h3c.com/cn/202210/20/20221020_7974238_shangye_hot_1585627_30007_0.jpg" alt="shangye_hot.jpg" />
+        <label>合作伙伴营销资料平台上线</label>
+    </a>
+</dt>
+<dd>最新最全的营销资料，千份营销资料，快速获取！</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <label>已成为合作伙伴</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Partner/HasBecome_Partner/">已成为合作伙伴</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+                                        <li><a href="/cn/BizPortal/ChannelPartner/AuthAgent/PartnerAgentSearch.aspx">合作伙伴查询</a></li>
+                                        <li><a target="_blank" href="/cn/Partner/HasBecome_Partner/Policy___Notice/">政策与公告</a></li>
+                                        <li><a target="_blank" href="https://orderqry.h3c.com/">订单供货查询</a></li>
+                                        <li><a target="_blank" href="https://www.h3c.com/cn/tres/ezpass/">快易通</a></li>
+                                        <li><a target="_blank" href="/cn/bizportal/ChannelPartner/StarLevel/ChannelCheck.aspx">稽核反馈</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+                                    </ul>
+                                    <dl class="promotions">
+<dt>
+    <a href="https://learning.h3c.com/volbeacon/common/shareTransitVerify.do?transitType=2&transitId=aa8c1be6-84c9-4908-8d94-c0067d0e20e7&shareState=3&shareType=1">
+        <img src="https://resource.h3c.com/cn/202311/09/20231109_9915412_824x450hot_1960631_30007_0.jpg" alt="824x450hot.jpg" />
+        <label>知行合璧 五律规一 | 新华三渠道合规学习季</label>
+    </a>
+</dt>
+<dd>启新境 行方圆</dd>
+<dt>
+    <a href="https://www.h3c.com/cn/BizPortal/ChannelPartner/MarketMaterials/ResourceCenter.aspx">
+        <img src="https://resource.h3c.com/cn/202210/20/20221020_7974238_shangye_hot_1585627_30007_0.jpg" alt="shangye_hot.jpg" />
+        <label>合作伙伴营销资料平台上线</label>
+    </a>
+</dt>
+<dd>最新最全的营销资料，千份营销资料，快速获取！</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <label>合作伙伴资源中心</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Partner/Partner_Resource_Center/">合作伙伴资源中心</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+                                        <li><a target="_blank" href="/cn/BizPortal/ChannelPartner/MarketMaterials/SolutionCenter.aspx">产品与方案中心</a></li>
+                                        <li><a target="_blank" href="/cn/BizPortal/ChannelPartner/MarketMaterials/ResourceCenter.aspx">营销资料下载中心</a></li>
+                                        <li><a target="_blank" href="/cn/Partner/Partner_Resource_Center/BOM_Service/">技术服务BOM产品说明书</a></li>
+                                        <li><a target="_blank" href="/cn/Service/Document_Software/Document_Center/">技术资料查询</a></li>
+                                        <li><a target="_blank" href="https://iconfig-chl.h3c.com/iconfig/Channel">配置器(iConfig)</a></li>
+                                        <li><a target="_blank" href="https://ibox.h3c.com/">智能工具盒(iBox)</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+                                    </ul>
+                                    <dl class="promotions">
+<dt>
+    <a href="https://learning.h3c.com/volbeacon/common/shareTransitVerify.do?transitType=2&transitId=aa8c1be6-84c9-4908-8d94-c0067d0e20e7&shareState=3&shareType=1">
+        <img src="https://resource.h3c.com/cn/202311/09/20231109_9915412_824x450hot_1960631_30007_0.jpg" alt="824x450hot.jpg" />
+        <label>知行合璧 五律规一 | 新华三渠道合规学习季</label>
+    </a>
+</dt>
+<dd>启新境 行方圆</dd>
+<dt>
+    <a href="https://www.h3c.com/cn/BizPortal/ChannelPartner/MarketMaterials/ResourceCenter.aspx">
+        <img src="https://resource.h3c.com/cn/202210/20/20221020_7974238_shangye_hot_1585627_30007_0.jpg" alt="shangye_hot.jpg" />
+        <label>合作伙伴营销资料平台上线</label>
+    </a>
+</dt>
+<dd>最新最全的营销资料，千份营销资料，快速获取！</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <label>合作伙伴培训与认证</label>
+                        <div class="wide-menu-item-content">
+                            <h2>合作伙伴培训与认证</h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+                                        <li><a target="_blank" href="/cn/Partner/Partner_Training_Certification/Partner_Training_PreSales/">售前能力认证</a></li>
+                                        <li><a target="_blank" href="https://c.h3c.com/cn/">H3C技术认证</a></li>
+                                        <li><a target="_blank" href="http://learning.h3c.com/">新华三大讲堂</a></li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+                                    </ul>
+                                    <dl class="promotions">
+<dt>
+    <a href="https://learning.h3c.com/volbeacon/common/shareTransitVerify.do?transitType=2&transitId=aa8c1be6-84c9-4908-8d94-c0067d0e20e7&shareState=3&shareType=1">
+        <img src="https://resource.h3c.com/cn/202311/09/20231109_9915412_824x450hot_1960631_30007_0.jpg" alt="824x450hot.jpg" />
+        <label>知行合璧 五律规一 | 新华三渠道合规学习季</label>
+    </a>
+</dt>
+<dd>启新境 行方圆</dd>
+<dt>
+    <a href="https://www.h3c.com/cn/BizPortal/ChannelPartner/MarketMaterials/ResourceCenter.aspx">
+        <img src="https://resource.h3c.com/cn/202210/20/20221020_7974238_shangye_hot_1585627_30007_0.jpg" alt="shangye_hot.jpg" />
+        <label>合作伙伴营销资料平台上线</label>
+    </a>
+</dt>
+<dd>最新最全的营销资料，千份营销资料，快速获取！</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <label>解决方案联盟</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/Partner/Solution_Alliance/">解决方案联盟</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+                                        <li><a target="_blank" href="/cn/BizPortal/ISVPartner/AuthenticationApply.aspx">解决方案合作伙伴认证申请</a></li>
+                                        <li><a href="/cn/Partner/Solution_Alliance/Technical_Solutions/">技术方案联盟</a></li>                                       
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                    <h3>热门推荐</h3>
+                                    <ul class="hot">
+                                    </ul>
+                                    <dl class="promotions">
+<dt>
+    <a href="https://learning.h3c.com/volbeacon/common/shareTransitVerify.do?transitType=2&transitId=aa8c1be6-84c9-4908-8d94-c0067d0e20e7&shareState=3&shareType=1">
+        <img src="https://resource.h3c.com/cn/202311/09/20231109_9915412_824x450hot_1960631_30007_0.jpg" alt="824x450hot.jpg" />
+        <label>知行合璧 五律规一 | 新华三渠道合规学习季</label>
+    </a>
+</dt>
+<dd>启新境 行方圆</dd>
+<dt>
+    <a href="https://www.h3c.com/cn/BizPortal/ChannelPartner/MarketMaterials/ResourceCenter.aspx">
+        <img src="https://resource.h3c.com/cn/202210/20/20221020_7974238_shangye_hot_1585627_30007_0.jpg" alt="shangye_hot.jpg" />
+        <label>合作伙伴营销资料平台上线</label>
+    </a>
+</dt>
+<dd>最新最全的营销资料，千份营销资料，快速获取！</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="viewAll"><label><a href="/cn/Cooperative_Partner/" target="_blank">合作伙伴官网</a></label></li>
+                </ul>
+            </li>
+            <li class="hasChild" data-menuItem="about">
+                <label>关于我们</label>
+                <ul class="secondClass">
+                    <span>&lt; 返回</span>
+                    <li>
+                        <label>公司概况</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/About_H3C/Company_Information/">公司概况</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+                                        <li>
+                                            <a target="_blank" href="/cn/About_H3C/Company_Information/Company_Introduce/">公司简介</a>
+                                        </li>
+                                        <li>
+                                            <a target="_blank" href="/cn/About_H3C/Company_Information/Messagefrompresident/">总裁寄语</a>
+                                        </li>
+                                        <li>
+                                            <a target="_blank" href="/cn/About_H3C/Company_Information/Management/">管理团队</a>
+                                        </li>
+                                        <li>
+                                            <a target="_blank" href="/cn/About_H3C/Company_Information/Development_Course/">发展历史</a>
+                                        </li>
+                                        <li>
+                                            <a target="_blank" href="/cn/About_H3C/Company_Information/FocusMoment/">焦点时刻</a>
+                                        </li>
+                                        <li>
+                                            <a target="_blank" href="/cn/About_H3C/Company_Information/ESG/">ESG可持续发展</a>
+                                        </li>
+                                        <li>
+                                            <a target="_blank" href="/cn/About_H3C/Company_Information/Culture/">领航者文化</a>
+                                        </li>
+                                        <li>
+                                            <a target="_blank" href="/cn/About_H3C/Company_Information/CompanyVideo/">公司视频</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <label>公司动态</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/About_H3C/News_Media/">公司动态</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+                                        <li>
+                                            <a target="_blank" href="/cn/About_H3C/News_Media/Company_News/">公司新闻</a>
+                                        </li>
+                                        <li>
+                                            <a target="_blank" href="/cn/Home/SuccessStories/">案例中心</a>
+                                        </li>
+                                        <li>
+                                            <a target="_blank" href="/cn/About_H3C/News_Media/Media_Broadcast/">媒体播报</a>
+                                        </li>
+                                        <li>
+                                            <a target="_blank" href="/cn/About_H3C/News_Media/Company_Events/">品牌活动</a>
+                                        </li>
+                                        <li>
+                                            <a target="_blank" href="/cn/Webinar/">数字化领航直播间</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <label>公司刊物</label>
+                        <div class="wide-menu-item-content">
+                            <h2>公司刊物</h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+                                        <li>
+                                            <a target="_blank" href="/cn/NewITNavi/">《数字化领航》</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <label>联系我们</label>
+                        <div class="wide-menu-item-content">
+                            <h2><a target="_blank" href="/cn/About_H3C/Contact_Us/">联系我们</a></h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+                                        <li>
+                                            <a target="_blank" href="/cn/About_H3C/Contact_Us/Headquarters/">公司总部</a>
+                                        </li>
+                                        <li>
+                                            <a target="_blank" href="/cn/About_H3C/Contact_Us/Office/">集团代表处</a>
+                                        </li>
+                                        <li>
+                                            <a target="_blank" href="/cn/About_H3C/Contact_Us/Media_Contact/">媒体联络</a>
+                                        </li>
+                                        <li>
+                                            <a target="_blank" href="/cn/About_H3C/Contact_Us/Feedback/">意见反馈</a>
+                                        </li>
+                                        <li>
+                                            <a target="_blank" href="/cn/About_H3C/Contact_Us/ProAnn/">采购公告</a>
+                                        </li>
+                                        <li>
+                                            <a target="_blank" href="/cn/About_H3C/Contact_Us/Shopping/">如何购买</a>
+                                        </li>
+                                        <li>
+                                            <a href="/cn/Aspx/FeedBack/ComplianceForCN.aspx">在线举报</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <label>加入我们</label>
+                        <div class="wide-menu-item-content">
+                            <h2>加入我们</h2>
+                            <div class="wide-menu-expend">
+                                <div class="wide-menu-content-left">
+                                    <ul>
+                                        <li>
+                                            <a target="_blank" href="https://career.h3c.com">新华三集团招聘</a>
+                                        </li>
+                                        <li>
+                                            <a target="_blank" href="https://www.unigroup.com.cn/Join-Us/Vacancies-56.html?#tonav">新紫光集团招聘</a>
+                                        </li>
+                                        <li>
+                                            <a target="_blank" href="http://www.uniswdc.com/content/web/624cd88b-fa93-11e6-8576-00163e023386.htm">紫光西数招聘</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="wide-menu-content-right">
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="viewAll"><label><a target="_blank" href="/cn/About_H3C/">查看所有</a></label></li>
+                </ul>
+            </li>
+            <li class="separate"></li>
+            <li><a target="_blank" href="/cn/About_H3C/Contact_Us/Shopping/">如何购买</a></li>
+            <li><a target="_blank" href="/cn/Home/SuccessStories/">案例中心<sup style="color: #e60012;">New</sup></a></li>
+            <li><a target="_blank" href="/cn/webinar/">数字化领航直播间</a></li>
+            <li><a target="_blank" href="/cn/e-exhibition/">云上展厅</a></li>
+            <li class="tmphide"><a target="_blank" href="https://www.h3cmall.com">新华三商城 </a></li>
+            <li class="ns-mb-login ns-menu-mb">
+                <a target="_blank" href="/cn/home/login/" class="ns-mb-admin"><i class="icon iconfont iconziyuan2"></i>登录</a>
+                <div class="ns-user-text">
+                    <i class="icon iconfont iconziyuan2"></i>
+                    <p>欢迎<span>user</span></p>
+                </div>
+                <a href="#" class="ns-mb-layout"><i class="icon iconfont icontuichu"></i>退出</a>
+            </li>
+            <li class="ns-mb-language-region ns-menu-mb">
+                <ul>
+                    <li><a class="active" href="#">China - 简体中文</a></li>
+                    <li><a href="/en/">Global - English</a></li>
+                    <li><a href="/ru/">Russia - Русский</a></li>
+                    <li><a href="/jp/">Japan - 日本語</a></li>
+                </ul>
+                <h2><i class="icon iconfont iconziyuan3"></i>国家/地区</h2>
+            </li>
+        </ul>
+        <div class="wide-menu-content">
+        </div>
+    </div>
+    <div class="ns-search-layer">
+        <form action="https://www.h3c.com/cn/search/">
+            <div class="ns-search-box">
+                <div class="ns-search-keyword">
+                    <input type="text" name="q0" placeholder="请输入关键字">
+                </div>
+                <input type="submit" class="ns-search-submit" value="搜索">
+            </div>
+        </form>
+    </div>
+    <!-- 主导航结束-->
+    <div class="crumbs hidden-xs noindex">
+<ul class="container grayA">
+<div class="nowpage">
+<a class='nolink' href="#">01-基础配置指导</a>
+</div>
+<!--NavBar Begin-->
+<div class="koli"><a class="blue3" href="/cn/" >首页</a><img src="https://resource.h3c.com/cn/tres/images/arrow.gif" border="0" />支持<img src="https://resource.h3c.com/cn/tres/images/arrow.gif" border="0" />文档与软件<img src="https://resource.h3c.com/cn/tres/images/arrow.gif" border="0" /><a class="blue3" href="/cn/Service/Document_Software/Document_Center/" >文档中心</a><img src="https://resource.h3c.com/cn/tres/images/arrow.gif" border="0" /><a class="blue3" href="/cn/Service/Document_Software/Document_Center/Switches/" >交换机</a><img src="https://resource.h3c.com/cn/tres/images/arrow.gif" border="0" />S6500系列<img src="https://resource.h3c.com/cn/tres/images/arrow.gif" border="0" /><a class="blue3" href="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/" >S6520X-EI系列</a><img src="https://resource.h3c.com/cn/tres/images/arrow.gif" border="0" />配置调测<img src="https://resource.h3c.com/cn/tres/images/arrow.gif" border="0" />配置指导<img src="https://resource.h3c.com/cn/tres/images/arrow.gif" border="0" /><a class="blue3" href="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Configure/Operation_Manual/H3C_S6520X_MS4600_CG_R6636Pxx-12072/" >H3C S6520X&S6520-SI&S5560X-HI&S5000-EI&MS4600系列 配置指导-R6636Pxx-6W101</a><img src="https://resource.h3c.com/cn/tres/images/arrow.gif" border="0" />01-基础配置指导</div>
+<!--NavBar End-->
+</ul>
+</div>
+    <div id="wrapper">
+        <div id="">
+            <div class="document-detail-header">
+                <div class="ns-container">
+                    <h1>01-基础配置指导</h1>
+                    <div class="subNewsTitle">
+                        <div class="btn_list">
+                            <ul>
+                                <li class="collect"><a onclick="bookmark();" href="#">收藏</a></li>
+                                <li class="print"><a onclick="window.print()" href="#">打印</a></li>
+                                <li class="good"><a onclick="SendEmail('05-文件系统管理配置');" href="#">推荐</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="document-detail-container ns-container service-wrap">
+                <div class="catalogue">
+                   <h3 class="have-children">目录</h3>
+                <div class="catalogue-inner-new">
+                  <ul>
+<li>
+<a href="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Configure/Operation_Manual/H3C_S6520X_MS4600_CG_R6636Pxx-12072/00/">00-配置指导导读</a>
+<ul>
+ <li></li>
+</ul>
+  </li>
+<li>
+<a href="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Configure/Operation_Manual/H3C_S6520X_MS4600_CG_R6636Pxx-12072/01/">01-基础配置指导</a>
+<ul>
+ <li>
+<a href="/cn/d_202405/2124504_30005_0.htm">00-前言</a>
+<a href="/cn/d_202405/2124505_30005_0.htm">01-CLI配置</a>
+<a href="/cn/d_202405/2124506_30005_0.htm">02-RBAC配置</a>
+<a href="/cn/d_202405/2124507_30005_0.htm">03-登录设备配置</a>
+<a href="/cn/d_202405/2124508_30005_0.htm">04-FTP和TFTP配置</a>
+<a href="/cn/d_202405/2124509_30005_0.htm">05-文件系统管理配置</a>
+<a href="/cn/d_202405/2124510_30005_0.htm">06-配置文件管理</a>
+<a href="/cn/d_202405/2124511_30005_0.htm">07-软件升级配置</a>
+<a href="/cn/d_202405/2124512_30005_0.htm">08-ISSU配置</a>
+<a href="/cn/d_202405/2124513_30005_0.htm">09-自动配置</a>
+<a href="/cn/d_202405/2124514_30005_0.htm">10-设备管理配置</a>
+<a href="/cn/d_202405/2124515_30005_0.htm">11-Tcl配置</a>
+<a href="/cn/d_202405/2124516_30005_0.htm">12-Python配置</a>
+<a href="/cn/d_202405/2124517_30005_0.htm">13-License管理配置</a>
+</li>
+</ul>
+  </li>
+<li>
+<a href="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Configure/Operation_Manual/H3C_S6520X_MS4600_CG_R6636Pxx-12072/02/">02-虚拟化技术配置指导</a>
+<ul>
+ <li>
+<a href="/cn/d_202410/2286969_30005_0.htm">00-前言</a>
+<a href="/cn/d_202410/2286970_30005_0.htm">01-IRF配置</a>
+</li>
+</ul>
+  </li>
+<li>
+<a href="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Configure/Operation_Manual/H3C_S6520X_MS4600_CG_R6636Pxx-12072/03/">03-二层技术-以太网交换配置指导</a>
+<ul>
+ <li>
+<a href="/cn/d_202405/2124522_30005_0.htm">00-前言</a>
+<a href="/cn/d_202405/2124523_30005_0.htm">01-以太网接口配置</a>
+<a href="/cn/d_202405/2124524_30005_0.htm">02-LoopBack接口、NULL接口和InLoopBack接口配置</a>
+<a href="/cn/d_202405/2124525_30005_0.htm">03-接口批量配置</a>
+<a href="/cn/d_202405/2124526_30005_0.htm">04-MAC地址表配置</a>
+<a href="/cn/d_202405/2124527_30005_0.htm">05-以太网链路聚合配置</a>
+<a href="/cn/d_202405/2124528_30005_0.htm">06-M-LAG配置</a>
+<a href="/cn/d_202405/2124529_30005_0.htm">07-端口隔离配置</a>
+<a href="/cn/d_202405/2124530_30005_0.htm">08-VLAN配置</a>
+<a href="/cn/d_202405/2124531_30005_0.htm">09-MVRP配置</a>
+<a href="/cn/d_202405/2124532_30005_0.htm">10-QinQ配置</a>
+<a href="/cn/d_202405/2124533_30005_0.htm">11-VLAN映射配置</a>
+<a href="/cn/d_202405/2124534_30005_0.htm">12-环路检测配置</a>
+<a href="/cn/d_202405/2124535_30005_0.htm">13-生成树配置</a>
+<a href="/cn/d_202405/2124536_30005_0.htm">14-LLDP配置</a>
+<a href="/cn/d_202405/2124537_30005_0.htm">15-L2PT配置</a>
+<a href="/cn/d_202405/2124538_30005_0.htm">16-PPPoE Relay配置</a>
+<a href="/cn/d_202405/2124539_30005_0.htm">17-业务环回组配置</a>
+<a href="/cn/d_202405/2124540_30005_0.htm">18-PFC配置</a>
+</li>
+</ul>
+  </li>
+<li>
+<a href="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Configure/Operation_Manual/H3C_S6520X_MS4600_CG_R6636Pxx-12072/04/">04-三层技术-IP业务配置指导</a>
+<ul>
+ <li>
+<a href="/cn/d_202405/2124542_30005_0.htm">00-前言</a>
+<a href="/cn/d_202405/2124543_30005_0.htm">01-ARP配置</a>
+<a href="/cn/d_202405/2124544_30005_0.htm">02-IP地址配置</a>
+<a href="/cn/d_202405/2124545_30005_0.htm">03-DHCP配置</a>
+<a href="/cn/d_202405/2124546_30005_0.htm">04-域名解析配置</a>
+<a href="/cn/d_202405/2124547_30005_0.htm">05-mDNS中继配置</a>
+<a href="/cn/d_202405/2124548_30005_0.htm">06-mDNS网关配置</a>
+<a href="/cn/d_202405/2124549_30005_0.htm">07-IP转发基础配置</a>
+<a href="/cn/d_202405/2124550_30005_0.htm">08-快速转发配置</a>
+<a href="/cn/d_202405/2124551_30005_0.htm">09-邻接表配置</a>
+<a href="/cn/d_202405/2124552_30005_0.htm">10-IRDP配置</a>
+<a href="/cn/d_202405/2124553_30005_0.htm">11-IP性能优化配置</a>
+<a href="/cn/d_202405/2124554_30005_0.htm">12-UDP Helper配置</a>
+<a href="/cn/d_202405/2124555_30005_0.htm">13-IPv6基础配置</a>
+<a href="/cn/d_202405/2124556_30005_0.htm">14-DHCPv6配置</a>
+<a href="/cn/d_202405/2124557_30005_0.htm">15-IPv6快速转发配置</a>
+<a href="/cn/d_202405/2124558_30005_0.htm">16-隧道配置</a>
+<a href="/cn/d_202405/2124559_30005_0.htm">17-GRE配置</a>
+<a href="/cn/d_202405/2124560_30005_0.htm">18-HTTP重定向配置</a>
+</li>
+</ul>
+  </li>
+<li>
+<a href="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Configure/Operation_Manual/H3C_S6520X_MS4600_CG_R6636Pxx-12072/05/">05-三层技术-IP路由配置指导</a>
+<ul>
+ <li>
+<a href="/cn/d_202405/2124562_30005_0.htm">00-前言</a>
+<a href="/cn/d_202405/2124563_30005_0.htm">01-IP路由基础配置</a>
+<a href="/cn/d_202405/2124564_30005_0.htm">02-静态路由配置</a>
+<a href="/cn/d_202405/2124565_30005_0.htm">03-RIP配置</a>
+<a href="/cn/d_202405/2124566_30005_0.htm">04-OSPF配置</a>
+<a href="/cn/d_202405/2124567_30005_0.htm">05-IS-IS配置</a>
+<a href="/cn/d_202405/2124568_30005_0.htm">06-BGP配置</a>
+<a href="/cn/d_202405/2124569_30005_0.htm">07-策略路由配置</a>
+<a href="/cn/d_202405/2124570_30005_0.htm">08-IPv6静态路由配置</a>
+<a href="/cn/d_202405/2124571_30005_0.htm">09-RIPng配置</a>
+<a href="/cn/d_202405/2124572_30005_0.htm">10-OSPFv3配置</a>
+<a href="/cn/d_202405/2124573_30005_0.htm">11-IPv6策略路由配置</a>
+<a href="/cn/d_202405/2124574_30005_0.htm">12-路由策略配置</a>
+<a href="/cn/d_202405/2124575_30005_0.htm">13-DCN配置</a>
+</li>
+</ul>
+  </li>
+<li>
+<a href="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Configure/Operation_Manual/H3C_S6520X_MS4600_CG_R6636Pxx-12072/06/">06-IP组播配置指导</a>
+<ul>
+ <li>
+<a href="/cn/d_202405/2124577_30005_0.htm">00-前言</a>
+<a href="/cn/d_202405/2124578_30005_0.htm">01-组播概述</a>
+<a href="/cn/d_202405/2124579_30005_0.htm">02-IGMP Snooping配置</a>
+<a href="/cn/d_202405/2124580_30005_0.htm">03-PIM Snooping配置</a>
+<a href="/cn/d_202405/2124581_30005_0.htm">04-组播VLAN配置</a>
+<a href="/cn/d_202405/2124582_30005_0.htm">05-组播路由与转发配置</a>
+<a href="/cn/d_202405/2124583_30005_0.htm">06-IGMP配置</a>
+<a href="/cn/d_202405/2124584_30005_0.htm">07-PIM配置</a>
+<a href="/cn/d_202405/2124585_30005_0.htm">08-MSDP配置</a>
+<a href="/cn/d_202405/2124586_30005_0.htm">09-MLD Snooping配置</a>
+<a href="/cn/d_202405/2124587_30005_0.htm">10-IPv6 PIM Snooping配置</a>
+<a href="/cn/d_202405/2124588_30005_0.htm">11-IPv6组播VLAN配置</a>
+<a href="/cn/d_202405/2124589_30005_0.htm">12-IPv6组播路由与转发配置</a>
+<a href="/cn/d_202405/2124590_30005_0.htm">13-MLD配置</a>
+<a href="/cn/d_202405/2124591_30005_0.htm">14-IPv6 PIM配置</a>
+</li>
+</ul>
+  </li>
+<li>
+<a href="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Configure/Operation_Manual/H3C_S6520X_MS4600_CG_R6636Pxx-12072/07/">07-MPLS配置指导</a>
+<ul>
+ <li>
+<a href="/cn/d_202405/2124593_30005_0.htm">00-前言</a>
+<a href="/cn/d_202405/2124594_30005_0.htm">01-MPLS基础配置</a>
+<a href="/cn/d_202405/2124595_30005_0.htm">02-静态LSP配置</a>
+<a href="/cn/d_202405/2124596_30005_0.htm">03-LDP配置</a>
+<a href="/cn/d_202405/2124597_30005_0.htm">04-MPLS L3VPN配置</a>
+<a href="/cn/d_202405/2124598_30005_0.htm">05-MPLS L2VPN配置</a>
+<a href="/cn/d_202405/2124599_30005_0.htm">06-VPLS配置</a>
+<a href="/cn/d_202405/2124600_30005_0.htm">07-MPLS OAM配置</a>
+<a href="/cn/d_202405/2124601_30005_0.htm">08-MCE配置</a>
+</li>
+</ul>
+  </li>
+<li>
+<a href="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Configure/Operation_Manual/H3C_S6520X_MS4600_CG_R6636Pxx-12072/08/">08-ACL和QoS配置指导</a>
+<ul>
+ <li>
+<a href="/cn/d_202405/2124603_30005_0.htm">00-前言</a>
+<a href="/cn/d_202405/2124604_30005_0.htm">01-ACL配置</a>
+<a href="/cn/d_202405/2124605_30005_0.htm">02-QoS配置</a>
+<a href="/cn/d_202405/2124606_30005_0.htm">03-数据缓冲区配置</a>
+<a href="/cn/d_202405/2124607_30005_0.htm">04-时间段配置</a>
+</li>
+</ul>
+  </li>
+<li>
+<a href="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Configure/Operation_Manual/H3C_S6520X_MS4600_CG_R6636Pxx-12072/09/">09-安全配置指导</a>
+<ul>
+ <li>
+<a href="/cn/d_202405/2124609_30005_0.htm">00-前言</a>
+<a href="/cn/d_202405/2124610_30005_0.htm">01-AAA配置</a>
+<a href="/cn/d_202405/2124611_30005_0.htm">02-802.1X配置</a>
+<a href="/cn/d_202405/2124612_30005_0.htm">03-MAC地址认证配置</a>
+<a href="/cn/d_202405/2124613_30005_0.htm">04-Portal配置</a>
+<a href="/cn/d_202405/2124614_30005_0.htm">05-Web认证配置</a>
+<a href="/cn/d_202405/2124615_30005_0.htm">06-Triple认证配置</a>
+<a href="/cn/d_202405/2124616_30005_0.htm">07-端口安全配置</a>
+<a href="/cn/d_202405/2124617_30005_0.htm">08-User Profile配置</a>
+<a href="/cn/d_202405/2124618_30005_0.htm">09-Password Control配置</a>
+<a href="/cn/d_202405/2124619_30005_0.htm">10-keychain配置</a>
+<a href="/cn/d_202405/2124620_30005_0.htm">11-公钥管理配置</a>
+<a href="/cn/d_202405/2124621_30005_0.htm">12-PKI配置</a>
+<a href="/cn/d_202405/2124622_30005_0.htm">13-IPsec配置</a>
+<a href="/cn/d_202405/2124623_30005_0.htm">14-SSH配置</a>
+<a href="/cn/d_202405/2124624_30005_0.htm">15-SSL配置</a>
+<a href="/cn/d_202405/2124625_30005_0.htm">16-攻击检测与防范配置</a>
+<a href="/cn/d_202405/2124626_30005_0.htm">17-TCP攻击防御配置</a>
+<a href="/cn/d_202405/2124627_30005_0.htm">18-IP Source Guard配置</a>
+<a href="/cn/d_202405/2124628_30005_0.htm">19-ARP攻击防御配置</a>
+<a href="/cn/d_202405/2124629_30005_0.htm">20-ND攻击防御配置</a>
+<a href="/cn/d_202405/2124630_30005_0.htm">21-uRPF配置</a>
+<a href="/cn/d_202405/2124631_30005_0.htm">22-SAVI配置</a>
+<a href="/cn/d_202405/2124632_30005_0.htm">23-SAVA配置</a>
+<a href="/cn/d_202405/2124633_30005_0.htm">24-MFF配置</a>
+<a href="/cn/d_202405/2124634_30005_0.htm">25-加密引擎配置</a>
+<a href="/cn/d_202405/2124635_30005_0.htm">26-FIPS配置</a>
+<a href="/cn/d_202405/2124636_30005_0.htm">27-MACSec配置</a>
+<a href="/cn/d_202405/2124637_30005_0.htm">28-802.1X Client配置</a>
+<a href="/cn/d_202405/2124638_30005_0.htm">29-微分段配置</a>
+<a href="/cn/d_202405/2124639_30005_0.htm">30-IP-SGT策略随行配置</a>
+</li>
+</ul>
+  </li>
+<li>
+<a href="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Configure/Operation_Manual/H3C_S6520X_MS4600_CG_R6636Pxx-12072/10/">10-可靠性配置指导</a>
+<ul>
+ <li>
+<a href="/cn/d_202405/2124641_30005_0.htm">00-前言</a>
+<a href="/cn/d_202405/2124642_30005_0.htm">01-以太网OAM配置</a>
+<a href="/cn/d_202405/2124643_30005_0.htm">02-CFD配置</a>
+<a href="/cn/d_202405/2124644_30005_0.htm">03-DLDP配置</a>
+<a href="/cn/d_202405/2124645_30005_0.htm">04-RRPP配置</a>
+<a href="/cn/d_202405/2124646_30005_0.htm">05-ERPS配置</a>
+<a href="/cn/d_202405/2124647_30005_0.htm">06-Smart Link配置</a>
+<a href="/cn/d_202405/2124648_30005_0.htm">07-Monitor Link配置</a>
+<a href="/cn/d_202405/2124649_30005_0.htm">08-VRRP配置</a>
+<a href="/cn/d_202405/2124650_30005_0.htm">09-BFD配置</a>
+<a href="/cn/d_202405/2124651_30005_0.htm">10-Track配置</a>
+<a href="/cn/d_202405/2124652_30005_0.htm">11-进程分布优化配置</a>
+</li>
+</ul>
+  </li>
+<li>
+<a href="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Configure/Operation_Manual/H3C_S6520X_MS4600_CG_R6636Pxx-12072/11/">11-网络管理和监控配置指导</a>
+<ul>
+ <li>
+<a href="/cn/d_202405/2124654_30005_0.htm">00-前言</a>
+<a href="/cn/d_202405/2124655_30005_0.htm">01-系统维护与调试配置</a>
+<a href="/cn/d_202405/2124656_30005_0.htm">02-NQA配置</a>
+<a href="/cn/d_202405/2124657_30005_0.htm">03-iNQA配置</a>
+<a href="/cn/d_202405/2124658_30005_0.htm">04-NTP配置</a>
+<a href="/cn/d_202405/2124659_30005_0.htm">05-PTP配置</a>
+<a href="/cn/d_202405/2124660_30005_0.htm">06-PoE配置</a>
+<a href="/cn/d_202405/2124661_30005_0.htm">07-SNMP配置</a>
+<a href="/cn/d_202405/2124662_30005_0.htm">08-RMON配置</a>
+<a href="/cn/d_202405/2124663_30005_0.htm">09-Event MIB配置</a>
+<a href="/cn/d_202405/2124664_30005_0.htm">10-NETCONF配置</a>
+<a href="/cn/d_202405/2124665_30005_0.htm">11-Ansible配置</a>
+<a href="/cn/d_202405/2124666_30005_0.htm">12-Puppet配置</a>
+<a href="/cn/d_202405/2124667_30005_0.htm">13-Chef配置</a>
+<a href="/cn/d_202405/2124668_30005_0.htm">14-SmartMC配置</a>
+<a href="/cn/d_202405/2124669_30005_0.htm">15-EPA配置</a>
+<a href="/cn/d_202405/2124670_30005_0.htm">16-ONVIF配置</a>
+<a href="/cn/d_202405/2124671_30005_0.htm">17-CWMP配置</a>
+<a href="/cn/d_202405/2124672_30005_0.htm">18-EAA配置</a>
+<a href="/cn/d_202405/2124673_30005_0.htm">19-进程监控和维护配置</a>
+<a href="/cn/d_202405/2124674_30005_0.htm">20-镜像配置</a>
+<a href="/cn/d_202405/2124675_30005_0.htm">21-sFlow配置</a>
+<a href="/cn/d_202405/2124676_30005_0.htm">22-信息中心配置</a>
+<a href="/cn/d_202405/2124677_30005_0.htm">23-Packet Capture配置</a>
+<a href="/cn/d_202405/2124678_30005_0.htm">24-VCF Fabric配置</a>
+<a href="/cn/d_202405/2124679_30005_0.htm">25-云平台连接配置</a>
+<a href="/cn/d_202405/2124680_30005_0.htm">26-eMDI配置</a>
+<a href="/cn/d_202405/2124681_30005_0.htm">27-服务质量分析配置</a>
+</li>
+</ul>
+  </li>
+<li>
+<a href="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Configure/Operation_Manual/H3C_S6520X_MS4600_CG_R6636Pxx-12072/12/">12-Telemetry配置指导</a>
+<ul>
+ <li>
+<a href="/cn/d_202405/2124683_30005_0.htm">00-前言</a>
+<a href="/cn/d_202405/2124684_30005_0.htm">01-gRPC配置</a>
+</li>
+</ul>
+  </li>
+<li>
+<a href="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Configure/Operation_Manual/H3C_S6520X_MS4600_CG_R6636Pxx-12072/13/">13-OpenFlow配置指导</a>
+<ul>
+ <li>
+<a href="/cn/d_202405/2124686_30005_0.htm">00-前言</a>
+<a href="/cn/d_202405/2124687_30005_0.htm">01-OpenFlow配置</a>
+</li>
+</ul>
+  </li>
+<li>
+<a href="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Configure/Operation_Manual/H3C_S6520X_MS4600_CG_R6636Pxx-12072/14/">14-VXLAN配置指导</a>
+<ul>
+ <li>
+<a href="/cn/d_202405/2124689_30005_0.htm">00-前言</a>
+<a href="/cn/d_202405/2124690_30005_0.htm">01-VXLAN配置</a>
+</li>
+</ul>
+  </li>
+<li>
+<a href="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Configure/Operation_Manual/H3C_S6520X_MS4600_CG_R6636Pxx-12072/15/">15-EVPN配置指导</a>
+<ul>
+ <li>
+<a href="/cn/d_202405/2124692_30005_0.htm">00-前言</a>
+<a href="/cn/d_202405/2124693_30005_0.htm">01-EVPN概述</a>
+<a href="/cn/d_202405/2124694_30005_0.htm">02-EVPN VXLAN配置</a>
+<a href="/cn/d_202405/2124695_30005_0.htm">03-EVPN数据中心互联配置</a>
+<a href="/cn/d_202405/2124696_30005_0.htm">04-组播VXLAN配置</a>
+</li>
+</ul>
+  </li>
+<li>
+<a href="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Configure/Operation_Manual/H3C_S6520X_MS4600_CG_R6636Pxx-12072/16/">16-服务链配置指导</a>
+<ul>
+ <li>
+<a href="/cn/d_202405/2124698_30005_0.htm">00-前言</a>
+<a href="/cn/d_202405/2124699_30005_0.htm">01-服务链配置</a>
+</li>
+</ul>
+  </li>
+<li>
+<a href="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Configure/Operation_Manual/H3C_S6520X_MS4600_CG_R6636Pxx-12072/99/">17-缩略语</a>
+<ul>
+ <li></li>
+</ul>
+  </li>
+                  </ul>
+                   </div>
+                </div>
+                <div class="document-detail-body dc-default">
+                    <p class="pc" style="padding-bottom: 10px;">05-文件系统管理配置</p>
+                    <div class="jt-ul blueA row downloadsmall">
+                        <div class="col-sm-12">
+                            <p><a href="https://download.h3c.com/app/cn/download.do?id=11125892" class="track_download">本章节下载<span class="mb">：</span></a>&nbsp;<span class="mb">05-文件系统管理配置</span>&nbsp;&nbsp;(345.99 KB)</p>
+                        </div>
+                    </div>
+                    <div id="ScoreDiv"></div>
+                    <div class="wendangc wendangq">
+                        <DIV style="display: none" data-longurl="/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Configure/Operation_Manual/H3C_S6520X_MS4600_CG_R6636Pxx-12072/01/202405/2124509_30005_0.htm"></DIV>
+<DIV id=documentTitle>
+<H3 id=documentTitleH3>05-文件系统管理配置</H3></DIV>
+<DIV id=documentContent>
+<style>
+p.MsoNormal, li.MsoNormal, div.MsoNormal 	{margin-top:2.0pt; 	margin-right:0cm; 	margin-bottom:2.0pt; 	margin-left:31.2pt; 	text-align:justify; 	text-justify:inter-ideograph; 	font-size:10.5pt; 	}
+p.NotesTextList, li.NotesTextList, div.NotesTextList 	{mso-style-name:"Notes Text List"; 	mso-style-link:"Notes Text List Char Char"; 	margin-top:2.0pt; 	margin-right:0cm; 	margin-bottom:2.0pt; 	margin-left:51.05pt; 	text-indent:-19.85pt; 	page-break-after:avoid; 	border:none; 	padding:0cm; 	font-size:10.5pt; 	}
+p.NotesTextList1, li.NotesTextList1, div.NotesTextList1 	{mso-style-name:"Notes Text List_1"; 	margin-top:2.0pt; 	margin-right:0cm; 	margin-bottom:2.0pt; 	margin-left:76.55pt; 	text-indent:-19.85pt; 	page-break-after:avoid; 	border:none; 	padding:0cm; 	font-size:10.5pt; 	}
+p.TableHeading2, li.TableHeading2, div.TableHeading2 	{mso-style-name:"Table Heading_2"; 	margin-top:4.0pt; 	margin-right:0cm; 	margin-bottom:4.0pt; 	margin-left:0cm; 	text-align:center; 	page-break-after:avoid; 	font-size:9.0pt; 	}
+p.Figure, li.Figure, div.Figure 	{mso-style-name:Figure; 	mso-style-link:"Figure Char"; 	margin-top:2.0pt; 	margin-right:0cm; 	margin-bottom:2.0pt; 	margin-left:31.2pt; 	page-break-after:avoid; 	font-size:10.5pt; 	}
+p.FigureDescription, li.FigureDescription, div.FigureDescription 	{mso-style-name:"Figure Description"; 	mso-style-link:"Figure Description Char"; 	margin-top:4.0pt; 	margin-right:0cm; 	margin-bottom:4.0pt; 	margin-left:31.2pt; 	text-indent:0cm; 	page-break-after:avoid; 	font-size:10.5pt; 	}
+p.TableDescription, li.TableDescription, div.TableDescription 	{mso-style-name:"Table Description"; 	mso-style-link:"Table Description Char"; 	margin-top:4.0pt; 	margin-right:0cm; 	margin-bottom:4.0pt; 	margin-left:31.2pt; 	text-indent:0cm; 	page-break-after:avoid; 	font-size:10.5pt; 	}
+</style>
+<div class=WordSection1 style='layout-grid:15.85pt'>
+<p class=TOC><a name="_Toc98591605"></a><a name="_Ref20799219"></a><a name="_Ref20799214"></a><a name="_Toc133983382"></a><a name="_Toc133983830"></a><a name="_Toc133996265"></a><a name="_Toc133997562"></a><a name="_Toc134001500"></a><a name="_Toc134003385"></a><a name="_Toc217374110"></a><a name="_Toc217708269"></a><a name="_Toc217881881"></a><a name="_Toc217882103"></a>目  录</p>
+<p class=MsoToc1><a name="_Ref100300720"></a><a name="_Ref100300718"></a><a href="#_Toc162420541"><span lang=EN-US style='font-family:,"serif"'>1</span> 文件系统管理</a></p>
+<p class=MsoToc2><a href="#_Toc162420542">1.1 文件系统管理简介</a></p>
+<p class=MsoToc3><a href="#_Toc162420543">1.1.1 存储介质和文件系统</a></p>
+<p class=MsoToc3><a href="#_Toc162420544">1.1.2 目录</a></p>
+<p class=MsoToc3><a href="#_Toc162420545">1.1.3 文件</a></p>
+<p class=MsoToc3><a href="#_Toc162420546">1.1.4 文件夹和文件指定方法</a></p>
+<p class=MsoToc2><a href="#_Toc162420547">1.2 FIPS相关说明</a></p>
+<p class=MsoToc2><a href="#_Toc162420548">1.3 文件系统配置限制和指导</a></p>
+<p class=MsoToc2><a href="#_Toc162420549">1.4 存储介质和文件系统操作</a></p>
+<p class=MsoToc3><a href="#_Toc162420550">1.4.1 存储介质分区</a></p>
+<p class=MsoToc3><a href="#_Toc162420551">1.4.2 挂载和卸载文件系统</a></p>
+<p class=MsoToc3><a href="#_Toc162420552">1.4.3 格式化文件系统</a></p>
+<p class=MsoToc3><a href="#_Toc162420553">1.4.4 恢复文件系统的空间</a></p>
+<p class=MsoToc2><a href="#_Toc162420554">1.5 文件和文件夹操作</a></p>
+<p class=MsoToc3><a href="#_Toc162420555">1.5.1 设置操作文件和文件夹时是否提示</a></p>
+<p class=MsoToc3><a href="#_Toc162420556">1.5.2 显示文件和文件夹信息</a></p>
+<p class=MsoToc3><a href="#_Toc162420557">1.5.3 显示文本文件内容</a></p>
+<p class=MsoToc3><a href="#_Toc162420558">1.5.4 显示当前工作路径</a></p>
+<p class=MsoToc3><a href="#_Toc162420559">1.5.5 修改当前工作路径</a></p>
+<p class=MsoToc3><a href="#_Toc162420560">1.5.6 创建文件夹</a></p>
+<p class=MsoToc3><a href="#_Toc162420561">1.5.7 重命名文件和文件夹</a></p>
+<p class=MsoToc3><a href="#_Toc162420562">1.5.8 复制文件</a></p>
+<p class=MsoToc3><a href="#_Toc162420563">1.5.9 移动文件</a></p>
+<p class=MsoToc3><a href="#_Toc162420564">1.5.10 删除和恢复文件</a></p>
+<p class=MsoToc3><a href="#_Toc162420565">1.5.11 删除文件夹</a></p>
+<p class=MsoToc3><a href="#_Toc162420566">1.5.12 打包文件/文件夹</a></p>
+<p class=MsoToc3><a href="#_Toc162420567">1.5.13 解包文件/文件夹</a></p>
+<p class=MsoToc3><a href="#_Toc162420568">1.5.14 压缩文件</a></p>
+<p class=MsoToc3><a href="#_Toc162420569">1.5.15 解压缩文件</a></p>
+<p class=MsoToc3><a href="#_Toc162420570">1.5.16 计算文件摘要</a></p>
+<p class=MsoToc2><a href="#_Toc162420571">1.6 批处理操作</a></p>
+<p class=MsoNormal>&nbsp;</p>
+</div>
+<span lang=EN-US style='font-size:10.5pt;font-family:"Arial","sans-serif"'><br clear=all style='page-break-before:always'>
+</span>
+<div class=WordSection2 style='layout-grid:15.85pt'>
+<h1 style='margin-left:0cm;text-indent:0cm'><a name="_Toc98591608"></a><a name="_Toc206993872"></a><a name="_Ref217881613"></a><a name="_Toc162420541"></a><a name="_Toc206993869"></a><a name="_Ref135128858"></a><a name="_Ref135128855"><span lang=EN-US style='font-size:40.0pt;font-family:,"serif"'>1 </span>文件系统管理</a></h1>
+<h2 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420542"></a><a name="_Toc206993871"></a><a name="_Toc98591607"></a><a name="_Toc411537446"></a><a name="_Toc451449606"></a><a name="_Toc451262039"></a><a name="_Toc450244889"></a><a name="_Toc451449605"></a><a name="_Toc451262038"></a><a name="_Toc450244888"></a><a name="_Toc451449604"></a><a name="_Toc451262037"></a><a name="_Toc450244887"></a><a name="_Toc327433358"></a><a name="_Toc327433304"></a><a name="_Toc327433357"></a><a name="_Toc327433303"></a><a name="_Toc327433356"></a><a name="_Toc327433302"></a>1.1  文件系统管理简介</h2>
+<p class=MsoNormal>本章介绍了如何对文件系统中的文件进行管理和操作。</p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420543">1.1.1  存储介质和文件系统</a></h3>
+<p class=MsoNormal><a name="_Toc411609038"></a><a name="_Toc411611370"></a><a name="_Toc411611880"></a><a name="_Toc411609039"></a><a name="_Toc411611371"></a><a name="_Toc411611881"></a><a name="_Toc411609040"></a><a name="_Toc411611372"></a><a name="_Toc411611882"></a><a name="_Toc411609041"></a><a name="_Toc411611373"></a><a name="_Toc411611883"></a>设备支持的存储介质包括固定存储介质flash和可插拔存储介质（U盘）。设备支持对可插拔存储介质进行分区。未对存储介质分区时，每一个存储介质即称为一个文件系统；对存储介质进行分区后，一个分区即为一个文件系统。</p>
+<h4 style='text-indent:0cm'>1. 存储介质和文件系统名称</h4>
+<p class=MsoNormal>存储介质flash及其文件系统名称由如下部分组成：</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;存储介质类型：flash的类型名称即为“flash”。</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;冒号：存储介质名称的结束符。</p>
+<p class=MsoNormal>U盘上及其文件系统名称由如下部分组成：</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;存储介质类型：<a name="OLE_LINK1">U</a>盘的类型名称为“usb”。</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;存储介质编号：同类型的存储介质以英文小写字母a开始进行排序。</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;分区编号：存储介质上的分区以数字0开始进行排序（存储介质名称不包括分区编号）。</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;冒号：存储介质名称的结束符。</p>
+<p class=MsoNormal>例如，设备第一个U盘为usba，其第一个分区上的文件系统为usba0:。</p>
+<p class=MsoNormal>&nbsp;</p>
+<div style='border:none;border-top:solid windowtext 1.0pt;padding:1.0pt 0cm 0cm 0cm; margin-left:31.2pt;margin-right:0cm'>
+<p class=NotesHeading style='margin-left:0cm'><a name="x_Img_x_png_0"><img width=62 height=25 src="https://resource.h3c.com/cn/202405/06/20240506_11125886_x_Img_x_png_0_2124509_30005_0.png" alt=说明></a></p>
+</div>
+<div style='border:none;border-bottom:solid windowtext 1.0pt;padding:0cm 0cm 1.0pt 0cm; margin-left:31.2pt;margin-right:0cm'>
+<p class=NotesText style='margin-left:0cm'>文件系统名称中的英文字符输入时区分大小写，必须为小写字符。</p>
+</div>
+<p class=MsoNormal>&nbsp;</p>
+<h4 style='text-indent:0cm'>2. 文件系统位置的指定方法</h4>
+<p class=MsoNormal>对文件系统进行操作时，需要指定存储介质的位置，存储介质位置的表示方式为：slot<span class=commandparameter>n</span>#。其中<span class=commandparameter>n</span>为IRF中成员设备的编号。例如：slot2#代表成员设备2上的存储介质。不指定slot参数时，表示IRF中主设备的存储介质。</p>
+<div style='border:none;border-top:solid windowtext 1.0pt;padding:1.0pt 0cm 0cm 0cm; margin-left:31.2pt;margin-right:0cm'>
+<p class=NotesHeading style='margin-left:0cm'><a name="x_Img_x_png_1"><img width=62 height=25 id="图片 1" src="https://resource.h3c.com/cn/202405/06/20240506_11125887_x_Img_x_png_1_2124509_30005_0.png" alt=说明></a></p>
+</div>
+<div style='border:none;border-bottom:solid windowtext 1.0pt;padding:0cm 0cm 1.0pt 0cm; margin-left:31.2pt;margin-right:0cm'>
+<p class=NotesText style='margin-left:0cm'>文件系统位置中的所有英文字符输入时区分大小写，必须为小写字符。</p>
+</div>
+<p class=MsoNormal>&nbsp;</p>
+<h4 style='text-indent:0cm'><a name="_Toc459714392"></a><a name="_Toc459714204"></a><a name="_Toc459714028"></a><a name="_Toc459713851"></a><a name="_Toc459713674"></a><a name="_Toc459713501"></a><a name="_Toc459713354"></a><a name="_Toc459713103"></a><a name="_Toc459712034"></a><a name="_Toc459710832"></a><a name="_Toc459710771"></a><a name="_Toc459710588"></a><a name="_Toc459710527"></a><a name="_Toc459652300"></a><a name="_Toc459652048"></a><a name="_Toc459651702"></a><a name="_Toc459648713"></a><a name="_Toc459714391"></a><a name="_Toc459714203"></a><a name="_Toc459714027"></a><a name="_Toc459713850"></a><a name="_Toc459713673"></a><a name="_Toc459713500"></a><a name="_Toc459713353"></a><a name="_Toc459713102"></a><a name="_Toc459712033"></a><a name="_Toc459710831"></a><a name="_Toc459710770"></a><a name="_Toc459710587"></a><a name="_Toc459710526"></a><a name="_Toc459652299"></a><a name="_Toc459652047"></a><a name="_Toc459651701"></a><a name="_Toc459648712"></a><a name="_Toc459714390"></a><a name="_Toc459714202"></a><a name="_Toc459714026"></a><a name="_Toc459713849"></a><a name="_Toc459713672"></a><a name="_Toc459713499"></a><a name="_Toc459713352"></a><a name="_Toc459713101"></a><a name="_Toc459712032"></a><a name="_Toc459710830"></a><a name="_Toc459710769"></a><a name="_Toc459710586"></a><a name="_Toc459710525"></a><a name="_Toc459652298"></a><a name="_Toc459652046"></a><a name="_Toc459651700"></a><a name="_Toc459648711"></a>3. 缺省文件系统</h4>
+<p class=MsoNormal>设备支持多个存储介质，用户登录设备后缺省使用的文件系统即为缺省文件系统。例如，保存当前配置时，如果不输入存储介质位置及名称，则配置文件将保存在缺省文件系统的根目录下。</p>
+<p class=MsoNormal>通过设置Bootrom菜单可以更改缺省文件系统，详情请参见配套发布的版本说明书。</p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420544">1.1.2  目录</a></h3>
+<p class=MsoNormal>设备的文件系统采用树形目录结构，用户可以通过文件夹操作来改变目录层级，方便的管理文件。</p>
+<h4 style='text-indent:0cm'>1. 根目录</h4>
+<p class=MsoNormal>用户登录设备后，缺省目录即为根目录。</p>
+<p class=MsoNormal>根目录用“/”表示。例如flash:/表示flash的根目录。</p>
+<h4 style='text-indent:0cm'>2. 工作目录</h4>
+<p class=MsoNormal>工作目录也被称为当前工作目录。</p>
+<h4 style='text-indent:0cm'>3. 文件夹的命名</h4>
+<p class=MsoNormal>文件夹名称中可以包含数字、字母或特殊字符（除了*|\/?&lt;&gt;&quot;:）。为文件夹命名时，首字符不能使用“.”。否则，系统将把名称首字符为“.”的文件夹处理为隐藏文件夹。</p>
+<h4 style='text-indent:0cm'>4. 常用文件夹</h4>
+<p class=MsoNormal>设备出厂时会携带一些文件夹，在运行过程中可能会自动产生一些文件夹，这些文件夹包括：</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;diagfile：用于存放诊断信息文件的文件夹</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;logfile：用于存放日志文件的文件夹</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seclog：用于存放安全日志文件的文件夹</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;versionInfo：用于存放版本信息文件的文件夹</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;其他名称的文件夹</p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420545">1.1.3  文件</a></h3>
+<h4 style='text-indent:0cm'>1. 文件的命名</h4>
+<p class=MsoNormal>文件名中可以输入以数字、字母、特殊字符（除了*|\/?&lt;&gt;&quot;:）为组合的字符串。为文件命名时，首字母请不要使用“.”。因为系统会把名称首字母为“.”的文件当成隐藏文件。</p>
+<h4 style='text-indent:0cm'>2. 常见文件类型</h4>
+<p class=MsoNormal>设备出厂时会携带一些文件，在运行过程中可能会自动产生一些文件，这些文件包括：</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xx.ipe（复合软件包套件，是启动软件包的集合）</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xx.bin（启动软件包）</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xx.cfg（配置文件）</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xx.mdb（二进制格式的配置文件）</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xx.log（用于存放日志的文件）</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;其他后缀的文件</p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420546">1.1.4  文件夹和文件指定方法</a></h3>
+<p class=MsoNormal>路径是指文件或文件夹所在的位置，包括绝对路径和相对路径。</p>
+<h4 style='text-indent:0cm'>1. 文件夹指定方法</h4>
+<p class=MsoNormal>设备支持使用相对路径和绝对路径指定文件夹。例如，当前工作目录为flash:/，可以通过绝对路径flash:/test/test1/test2/（末尾的“/”为可选）或相对路径test/test1/test2/（末尾的“/”为可选）进入test2文件夹。</p>
+<h4 style='text-indent:0cm'>2. 文件指定方法</h4>
+<p class=MsoNormal>设备支持使用相对路径和绝对路径指定文件。例如，当前工作目录为flash:/test/，可以通过绝对路径flash:/test/test1/test2/samplefile.cfg或相对路径test1/test2/samplefile.cfg指定test2文件夹下的samplefile.cfg文件。</p>
+<h2 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420547"></a><a name="_Toc446093002">1.2  FIPS</a>相关说明</h2>
+<p class=MsoNormal>设备运行于FIPS模式时，本特性部分配置相对于非FIPS模式有所变化，具体差异请见本文相关描述。有关FIPS模式的详细介绍请参见“安全配置指导”中的“FIPS”。</p>
+<h2 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420548">1.3  文件系统配置限制和指导</a></h2>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;在执行文件系统操作过程中，禁止对存储介质进行插拔或主设备和从设备的倒换操作。否则，可能会引起文件系统的损坏。</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;当用户占用可插拔存储介质的资源（如用户正在访问某个目录或正在打开文件等）时，存储介质被强制拔出。此时，请先释放占用的存储介质的资源（如切换目录、关闭打开的文件或<span class=commandkeywords>umount</span>相应的分区等），再插入存储介质。否则，存储介质被插入后可能不能被识别。</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;当需要对U盘进行写文件系统操作，请确保没有将U盘写保护。如果U盘写保护了，这些操作将执行失败。其他文件系统操作不受写保护开关影响。</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;当一个用户对存储介质或文件系统执行<span class=commandkeywords>fixdisk</span>、<span class=commandkeywords>format</span>或<span class=commandkeywords>fdisk</span>操作时，其他用户不能访问该存储介质或文件系统。</p>
+<h2 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420549"></a><a name="_Toc411611386"></a><a name="_Toc411611896"></a>1.4  存储介质和文件系统操作</h2>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420550">1.4.1  存储介质分区</a></h3>
+<h4 style='text-indent:0cm'>1. 功能简介</h4>
+<p class=MsoNormal>存储介质分区是将存储介质分成多个不同的逻辑设备，每个逻辑设备可以单独进行文件操作。</p>
+<h4 style='text-indent:0cm'>2. 配置限制和指导</h4>
+<p class=MsoNormal>Flash不支持分区操作。</p>
+<p class=MsoNormal>对存储介质分区操作时，如果同时还有其他用户在访问该存储介质，系统会提示分区失败。</p>
+<p class=MsoNormal>对存储介质进行交互式分区时，需保证每个分区至少为32MB。</p>
+<p class=MsoNormal>对U盘进行分区时，请确保没有对U盘设置写保护。否则分区失败，需要重新挂载或者插拔U盘后，才能正常访问U盘。</p>
+<p class=MsoNormal>分区完成后各分区的大小可能与用户指定的大小不一致，但误差小于存储介质总容量的5％。</p>
+<h4 style='text-indent:0cm'>3. 配置准备</h4>
+<p class=MsoNormal>分区操作会清除存储介质中的数据，操作前请务必做好文件备份。</p>
+<h4 style='text-indent:0cm'>4. 配置步骤</h4>
+<p class=MsoNormal>请在用户视图下执行本命令，对存储介质进行分区。</p>
+<p class=MsoNormal><span class=commandkeywords>fdisk</span> <span class=commandparameter>medium </span><span class=commandtext>[</span> <span class=commandparameter>partition-number</span> <span class=commandtext>]</span></p>
+<p class=MsoNormal>可通过配置<span class=commandparameter>partition-number</span>参数，指定分区数量，此时会将存储介质分成多个大小相等的分区。如果不指定<span class=commandparameter>partition-number</span>参数，则会进行交互式分区。可根据提示指定分区的数量及每个分区的大小。</p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420551"></a><a name="_Toc459973819"></a><a name="_Toc459714403"></a><a name="_Toc459714215"></a><a name="_Toc459714039"></a><a name="_Toc459713862"></a><a name="_Toc459713685"></a><a name="_Toc459713512"></a><a name="_Toc459713365"></a><a name="_Toc459713114"></a><a name="_Toc459712045"></a><a name="_Toc459710843"></a><a name="_Toc459710782"></a><a name="_Toc459710599"></a><a name="_Toc459710538"></a><a name="_Toc459652311"></a><a name="_Toc459652059"></a><a name="_Toc459651713"></a><a name="_Toc459648724"></a><a name="_Toc459973818"></a><a name="_Toc459714402"></a><a name="_Toc459714214"></a><a name="_Toc459714038"></a><a name="_Toc459713861"></a><a name="_Toc459713684"></a><a name="_Toc459713511"></a><a name="_Toc459713364"></a><a name="_Toc459713113"></a><a name="_Toc459712044"></a><a name="_Toc459710842"></a><a name="_Toc459710781"></a><a name="_Toc459710598"></a><a name="_Toc459710537"></a><a name="_Toc459652310"></a><a name="_Toc459652058"></a><a name="_Toc459651712"></a><a name="_Toc459648723"></a><a name="_Toc459973817"></a><a name="_Toc459714401"></a><a name="_Toc459714213"></a><a name="_Toc459714037"></a><a name="_Toc459713860"></a><a name="_Toc459713683"></a><a name="_Toc459713510"></a><a name="_Toc459713363"></a><a name="_Toc459713112"></a><a name="_Toc459712043"></a><a name="_Toc459710841"></a><a name="_Toc459710780"></a><a name="_Toc459652309"></a><a name="_Toc459652057"></a><a name="_Toc459651711"></a><a name="_Toc459648722"></a><a name="_Toc470198168"></a><a name="_Toc470198159"></a>1.4.2  挂载和卸载文件系统</h3>
+<h4 style='text-indent:0cm'>1. 配置限制和指导</h4>
+<p class=MsoNormal>支持热插拔的存储介质（如U盘等），可以在用户视图下使用<span class=commandkeywords>mount</span>和<span class=commandkeywords>umount</span>命令挂载和卸载。</p>
+<p class=MsoNormal>刚插入USB接口的U盘，不允许立刻拔出，需要等待U盘被识别（即U盘上的指示灯不再闪烁），然后使用命令<span class=commandkeywords>umount</span>卸载文件系统再拔出。否则，可能会造成USB接口或U盘无法使用。</p>
+<p class=MsoNormal>用户对文件系统执行<span class=commandkeywords>umount</span>操作时，如果同时还有其他用户在访问该文件系统，系统会提示<span class=commandkeywords>umount</span>操作失败。</p>
+<h4 style='text-indent:0cm'>2. 挂载文件系统</h4>
+<p class=MsoNormal>请在用户视图下执行本命令，挂载文件系统。</p>
+<p class=MsoNormal><span class=commandkeywords>mount </span><span class=commandparameter>filesystem</span></p>
+<p class=MsoNormal>存储介质连接到设备后，文件系统自动被挂载。如果系统未能自动识别，则必须手动进行挂载操作后，才能对该文件系统执行读写操作。</p>
+<h4 style='text-indent:0cm'>3. 卸载文件系统</h4>
+<p class=MsoNormal>请在用户视图下执行本命令，卸载文件系统。</p>
+<p class=MsoNormal><span class=commandkeywords>umount</span> <span class=commandparameter>filesystem</span></p>
+<p class=MsoNormal>存储介质连接到设备后，文件系统自动被挂载，处于挂载状态。卸载存储介质中所有的文件系统后用户才可以安全的拔出存储介质，否则，可能引起文件损坏甚至存储介质损坏。</p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420552"></a><a name="_Toc470198180"></a><a name="_Toc470198170"></a>1.4.3  格式化文件系统</h3>
+<h4 style='text-indent:0cm'>1. 配置限制和指导</h4>
+<p class=MsoNormal>用户对文件系统执行格式化操作时，如果同时还有其他用户在访问该文件系统，系统会提示格式化操作失败。</p>
+<h4 style='text-indent:0cm'>2. 配置步骤</h4>
+<p class=MsoNormal>请在用户视图下执行本命令，格式化文件系统。</p>
+<p class=MsoNormal><span class=commandkeywords>format</span> <span class=commandparameter>filesystem</span></p>
+<div style='border:none;border-top:solid windowtext 1.0pt;padding:1.0pt 0cm 0cm 0cm; margin-left:31.2pt;margin-right:0cm'>
+<p class=NotesHeading style='margin-left:0cm'><a name="x_Img_x_png_2"><img width=66 height=27 src="https://resource.h3c.com/cn/202405/06/20240506_11125888_x_Img_x_png_2_2124509_30005_0.png" alt=注意></a></p>
+</div>
+<div style='border:none;border-bottom:solid windowtext 1.0pt;padding:0cm 0cm 1.0pt 0cm; margin-left:31.2pt;margin-right:0cm'>
+<p class=NotesText style='margin-left:0cm'>格式化操作将导致文件系统中的所有文件丢失，并且不可恢复；尤其需要注意的是，如果文件系统中有启动配置文件，格式化该文件系统，将丢失启动配置文件。</p>
+</div>
+<p class=MsoNormal>&nbsp;</p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420553"></a><a name="_Toc470198191"></a><a name="_Toc470198182"></a>1.4.4  恢复文件系统的空间</h3>
+<h4 style='text-indent:0cm'>1. 配置限制和指导</h4>
+<p class=MsoNormal>由于异常操作等原因，文件系统的某些空间可能不可用，用户可以通过<span class=commandkeywords>fixdisk</span>命令来恢复文件系统的空间。</p>
+<p class=MsoNormal>用户对文件系统执行<span class=commandkeywords>fixdisk</span>操作时，如果同时还有其他用户在访问该文件系统，系统会提示<span class=commandkeywords>fixdisk</span>操作失败。</p>
+<h4 style='text-indent:0cm'>2. 配置步骤</h4>
+<p class=MsoNormal>请在用户视图下执行本命令，恢复文件系统的空间。</p>
+<p class=MsoNormal><span class=commandkeywords>fixdisk </span><span class=commandparameter>filesystem</span></p>
+<h2 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420554"></a><a name="_Toc415219298"></a><a name="_Toc415220316"></a><a name="_Toc415559949"></a><a name="_Toc415219299"></a><a name="_Toc415220317"></a><a name="_Toc415559950"></a><a name="_Toc415219300"></a><a name="_Toc415220318"></a><a name="_Toc415559951"></a><a name="_Toc415219301"></a><a name="_Toc415220319"></a><a name="_Toc415559952"></a><a name="_Toc415219302"></a><a name="_Toc415220320"></a><a name="_Toc415559953"></a><a name="_Toc415219303"></a><a name="_Toc415220321"></a><a name="_Toc415559954"></a><a name="_Toc415219304"></a><a name="_Toc415220322"></a><a name="_Toc415559955"></a><a name="_Toc415219313"></a><a name="_Toc415220331"></a><a name="_Toc415559964"></a><a name="_Toc415219314"></a><a name="_Toc415220332"></a><a name="_Toc415559965"></a><a name="_Toc415219315"></a><a name="_Toc415220333"></a><a name="_Toc415559966"></a><a name="_Toc415219316"></a><a name="_Toc415220334"></a><a name="_Toc415559967"></a><a name="_Toc415219317"></a><a name="_Toc415220335"></a><a name="_Toc415559968"></a><a name="_Toc415219318"></a><a name="_Toc415220336"></a><a name="_Toc415559969"></a><a name="_Toc415219319"></a><a name="_Toc415220337"></a><a name="_Toc415559970"></a><a name="_Toc415219320"></a><a name="_Toc415220338"></a><a name="_Toc415559971"></a><a name="_Toc415219321"></a><a name="_Toc415220339"></a><a name="_Toc415559972"></a><a name="_Toc415219322"></a><a name="_Toc415220340"></a><a name="_Toc415559973"></a><a name="_Toc415219323"></a><a name="_Toc415220341"></a><a name="_Toc415559974"></a><a name="_Toc415219324"></a><a name="_Toc415220342"></a><a name="_Toc415559975"></a><a name="_Toc415219325"></a><a name="_Toc415220343"></a><a name="_Toc415559976"></a><a name="_Toc415219326"></a><a name="_Toc415220344"></a><a name="_Toc415559977"></a><a name="_Toc415219327"></a><a name="_Toc415220345"></a><a name="_Toc415559978"></a><a name="_Toc415219342"></a><a name="_Toc415220360"></a><a name="_Toc415559993"></a><a name="_Toc415219343"></a><a name="_Toc415220361"></a><a name="_Toc415559994"></a><a name="_Toc415219344"></a><a name="_Toc415220362"></a><a name="_Toc415559995"></a><a name="_Toc415219345"></a><a name="_Toc415220363"></a><a name="_Toc415559996"></a><a name="_Toc415219346"></a><a name="_Toc415220364"></a><a name="_Toc415559997"></a><a name="_Toc415219347"></a><a name="_Toc415220365"></a><a name="_Toc415559998"></a><a name="_Toc415219348"></a><a name="_Toc415220366"></a><a name="_Toc415559999"></a><a name="_Toc415219349"></a><a name="_Toc415220367"></a><a name="_Toc415560000"></a><a name="_Toc415219350"></a><a name="_Toc415220368"></a><a name="_Toc415560001"></a><a name="_Toc415219351"></a><a name="_Toc415220369"></a><a name="_Toc415560002"></a><a name="_Toc415219352"></a><a name="_Toc415220370"></a><a name="_Toc415560003"></a><a name="_Toc415219353"></a><a name="_Toc415220371"></a><a name="_Toc415560004"></a><a name="_Toc415219354"></a><a name="_Toc415220372"></a><a name="_Toc415560005"></a><a name="_Toc415219355"></a><a name="_Toc415220373"></a><a name="_Toc415560006"></a><a name="_Toc415219356"></a><a name="_Toc415220374"></a><a name="_Toc415560007"></a><a name="_Toc415219366"></a><a name="_Toc415220384"></a><a name="_Toc415560017"></a><a name="_Toc415219367"></a><a name="_Toc415220385"></a><a name="_Toc415560018"></a><a name="_Toc415219368"></a><a name="_Toc415220386"></a><a name="_Toc415560019"></a><a name="_Toc415219369"></a><a name="_Toc415220387"></a><a name="_Toc415560020"></a><a name="_Toc415219370"></a><a name="_Toc415220388"></a><a name="_Toc415560021"></a><a name="_Toc415219371"></a><a name="_Toc415220389"></a><a name="_Toc415560022"></a><a name="_Toc470198202"></a><a name="_Toc470198193"></a>1.5  文件和文件夹操作</h2>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420555">1.5.1  设置操作文件和文件夹时是否提示</a></h3>
+<h4 style='text-indent:0cm'>1. 功能简介</h4>
+<p class=MsoNormal>用户可以通过命令行来设置执行文件或文件夹操作时是否提示：</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;当设置为<span class=commandkeywords>alert</span>，并且用户对文件或文件夹进行有危险性的操作时，系统会要求用户进行交互确认。</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;当设置为<span class=commandkeywords>quiet</span>，则用户对文件或文件夹进行除清空回收站之外的其他操作时，系统均不要求用户进行确认。该方式可能会导致一些因误操作而发生的、不可恢复的、对系统造成破坏的情况产生。</p>
+<h4 style='text-indent:0cm'>2. 配置步骤</h4>
+<p class=ItemStep>(1)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;进入系统视图。</p>
+<p class=ItemIndent1><span class=commandkeywords>system-view</span></p>
+<p class=ItemStep>(2)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;设置操作文件或文件夹时是否提示。</p>
+<p class=ItemIndent1><span class=commandkeywords>file prompt</span> <span class=commandtext>{</span> <span class=commandkeywords>alert</span> <span class=commandtext>|</span> <span class=commandkeywords>quiet</span> <span class=commandtext>}</span></p>
+<p class=ItemIndent1>缺省情况下，用户对文件或文件夹进行操作时，系统会要求用户进行交互确认。</p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420556"></a><a name="_Toc470198218"></a><a name="_Toc470198205"></a>1.5.2  显示文件和文件夹信息</h3>
+<p class=MsoNormal>请在用户视图下执行本命令，显示文件夹和文件信息。</p>
+<p class=MsoNormal><span class=commandkeywords>dir</span> <span class=commandtext>[</span> <span class=commandkeywords>/all</span> <span class=commandtext>] [</span> <span class=commandparameter>file</span> <span class=commandtext>|</span> <span class=commandparameter>directory</span> <span class=commandtext>|</span> /<span class=commandkeywords>all-filesystems
+</span><span class=commandtext>]</span></p>
+<p class=MsoNormal>多用户同时执行文件操作时，比如同时创建或删除文件或文件夹，可能导致该命令显示结果不准确。</p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420557"></a><a name="_Toc470198229"></a><a name="_Toc470198220"></a>1.5.3  显示文本文件内容</h3>
+<p class=MsoNormal>请在用户视图下执行本命令，显示文本文件的内容。</p>
+<p class=MsoNormal><span class=commandkeywords>more</span> <span class=commandparameter>file</span></p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420558"></a><a name="_Toc470198240"></a><a name="_Toc470198231"></a>1.5.4  显示当前工作路径</h3>
+<p class=MsoNormal>请在用户视图下执行本命令，显示当前工作路径。</p>
+<p class=MsoNormal><span class=commandkeywords>pwd</span></p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420559"></a><a name="_Toc470198251"></a><a name="_Toc470198242"></a>1.5.5  修改当前工作路径</h3>
+<h4 style='text-indent:0cm'>1. 功能简介</h4>
+<p class=MsoNormal>用户登录设备后，缺省的工作目录为主设备缺省文件系统的根目录。</p>
+<h4 style='text-indent:0cm'>2. 配置步骤</h4>
+<p class=MsoNormal>请在用户视图下执行本命令，修改当前工作路径。</p>
+<p class=MsoNormal><span class=commandkeywords>cd</span> <span class=commandtext>{</span><span class=commandparameter> directory </span><span class=commandtext>|</span> <span class=commandkeywords>..</span> <span class=commandtext>}</span></p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420560"></a><a name="_Toc470198262"></a><a name="_Toc470198253"></a>1.5.6  创建文件夹</h3>
+<p class=MsoNormal>请在用户视图下执行本命令，创建文件夹。</p>
+<p class=MsoNormal><span class=commandkeywords>mkdir</span> <span class=commandparameter>directory</span></p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420561"></a><a name="_Toc470198273"></a><a name="_Toc470198264"></a>1.5.7  重命名文件和文件夹</h3>
+<p class=MsoNormal>请在用户视图下执行本命令，重命名文件和文件夹。</p>
+<p class=MsoNormal><span class=commandkeywords>rename</span><span class=commandparameter> </span><span class=commandtext>{</span> <span class=commandparameter>source-file </span><span class=commandtext>|</span><span class=commandparameter> source-directory </span><span class=commandtext>}</span><span class=commandparameter> </span><span class=commandtext>{</span> <span class=commandparameter>dest-file </span><span class=commandtext>|</span><span class=commandparameter> dest-directory </span><span class=commandtext>}</span></p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420562"></a><a name="_Ref329099732"></a><a name="_Toc459973897"></a><a name="_Toc459714481"></a><a name="_Toc459714292"></a><a name="_Toc459714116"></a><a name="_Toc459713939"></a><a name="_Toc459713765"></a><a name="_Toc459713581"></a><a name="_Toc459713433"></a><a name="_Toc459713182"></a><a name="_Toc459712112"></a><a name="_Toc459973888"></a><a name="_Toc459714472"></a><a name="_Toc459714283"></a><a name="_Toc459714107"></a><a name="_Toc459713930"></a><a name="_Toc459713756"></a><a name="_Toc459713572"></a><a name="_Toc459713424"></a><a name="_Toc459713173"></a><a name="_Toc459712103"></a><a name="_Toc459973887"></a><a name="_Toc459714471"></a><a name="_Toc459714282"></a><a name="_Toc459714106"></a><a name="_Toc459713929"></a><a name="_Toc459713755"></a><a name="_Toc459713571"></a><a name="_Toc459713423"></a><a name="_Toc459713172"></a><a name="_Toc459712102"></a><a name="_Toc459973886"></a><a name="_Toc459714470"></a><a name="_Toc459714281"></a><a name="_Toc459714105"></a><a name="_Toc459713928"></a><a name="_Toc459713754"></a><a name="_Toc459713570"></a><a name="_Toc459713422"></a><a name="_Toc459713171"></a><a name="_Toc459712101"></a><a name="_Toc459973877"></a><a name="_Toc459714461"></a><a name="_Toc459714272"></a><a name="_Toc459714096"></a><a name="_Toc459713919"></a><a name="_Toc459713745"></a><a name="_Toc459713561"></a><a name="_Toc459713413"></a><a name="_Toc459713162"></a><a name="_Toc459712092"></a><a name="_Toc459973876"></a><a name="_Toc459714460"></a><a name="_Toc459714271"></a><a name="_Toc459714095"></a><a name="_Toc459713918"></a><a name="_Toc459713744"></a><a name="_Toc459713560"></a><a name="_Toc459713412"></a><a name="_Toc459713161"></a><a name="_Toc459712091"></a><a name="_Toc459973875"></a><a name="_Toc459714459"></a><a name="_Toc459714270"></a><a name="_Toc459714094"></a><a name="_Toc459713917"></a><a name="_Toc459713743"></a><a name="_Toc459713559"></a><a name="_Toc459713411"></a><a name="_Toc459713160"></a><a name="_Toc459712090"></a><a name="_Toc459973866"></a><a name="_Toc459714450"></a><a name="_Toc459714261"></a><a name="_Toc459714085"></a><a name="_Toc459713908"></a><a name="_Toc459713734"></a><a name="_Toc459713550"></a><a name="_Toc459713402"></a><a name="_Toc459713151"></a><a name="_Toc459712081"></a><a name="_Toc459973865"></a><a name="_Toc459714449"></a><a name="_Toc459714260"></a><a name="_Toc459714084"></a><a name="_Toc459713907"></a><a name="_Toc459713733"></a><a name="_Toc459713549"></a><a name="_Toc459713401"></a><a name="_Toc459713150"></a><a name="_Toc459712080"></a><a name="_Toc415560034"></a><a name="_Toc415220401"></a><a name="_Toc415219383"></a><a name="_Toc459973864"></a><a name="_Toc459714448"></a><a name="_Toc459714259"></a><a name="_Toc459714083"></a><a name="_Toc459713906"></a><a name="_Toc459713732"></a><a name="_Toc459713548"></a><a name="_Toc459713400"></a><a name="_Toc459713149"></a><a name="_Toc459712079"></a><a name="_Toc459973863"></a><a name="_Toc459714447"></a><a name="_Toc459714258"></a><a name="_Toc459714082"></a><a name="_Toc459713905"></a><a name="_Toc459713731"></a><a name="_Toc459713547"></a><a name="_Toc459713399"></a><a name="_Toc459713148"></a><a name="_Toc459712078"></a><a name="_Toc411611917"></a><a name="_Toc411611407"></a><a name="_Toc411611916"></a><a name="_Toc411611406"></a><a name="_Toc459973862"></a><a name="_Toc459714446"></a><a name="_Toc459714257"></a><a name="_Toc459714081"></a><a name="_Toc459713904"></a><a name="_Toc459713730"></a><a name="_Toc459713546"></a><a name="_Toc459713398"></a><a name="_Toc459713147"></a><a name="_Toc459712077"></a><a name="_Toc459973861"></a><a name="_Toc459714445"></a><a name="_Toc459714256"></a><a name="_Toc459714080"></a><a name="_Toc459713903"></a><a name="_Toc459713729"></a><a name="_Toc459713545"></a><a name="_Toc459713397"></a><a name="_Toc459713146"></a><a name="_Toc459712076"></a><a name="_Toc459973847"></a><a name="_Toc459714431"></a><a name="_Toc459714242"></a><a name="_Toc459714066"></a><a name="_Toc459713889"></a><a name="_Toc459713715"></a><a name="_Toc459713531"></a><a name="_Toc459713383"></a><a name="_Toc459713132"></a><a name="_Toc459712062"></a><a name="_Toc459973846"></a><a name="_Toc459714430"></a><a name="_Toc459714241"></a><a name="_Toc459714065"></a><a name="_Toc459713888"></a><a name="_Toc459713714"></a><a name="_Toc459713530"></a><a name="_Toc459713382"></a><a name="_Toc459713131"></a><a name="_Toc459712061"></a><a name="_Toc459973845"></a><a name="_Toc459714429"></a><a name="_Toc459714240"></a><a name="_Toc459714064"></a><a name="_Toc459713887"></a><a name="_Toc459713713"></a><a name="_Toc459713529"></a><a name="_Toc459713381"></a><a name="_Toc459713130"></a><a name="_Toc459712060"></a><a name="_Toc459973844"></a><a name="_Toc459714428"></a><a name="_Toc459714239"></a><a name="_Toc459714063"></a><a name="_Toc459713886"></a><a name="_Toc459713712"></a><a name="_Toc459713528"></a><a name="_Toc459713380"></a><a name="_Toc459713129"></a><a name="_Toc459712059"></a><a name="_Toc459973843"></a><a name="_Toc459714427"></a><a name="_Toc459714238"></a><a name="_Toc459714062"></a><a name="_Toc459713885"></a><a name="_Toc459713711"></a><a name="_Toc459713527"></a><a name="_Toc459713379"></a><a name="_Toc459713128"></a><a name="_Toc459712058"></a><a name="_Toc459973842"></a><a name="_Toc459714426"></a><a name="_Toc459714237"></a><a name="_Toc459714061"></a><a name="_Toc459713884"></a><a name="_Toc459713710"></a><a name="_Toc459973833"></a><a name="_Toc459714417"></a><a name="_Toc459714228"></a><a name="_Toc459714052"></a><a name="_Toc459713875"></a><a name="_Toc459713701"></a><a name="_Toc459973832"></a><a name="_Toc459714416"></a><a name="_Toc459714227"></a><a name="_Toc459714051"></a><a name="_Toc459713874"></a><a name="_Toc459713700"></a><a name="_Toc459973831"></a><a name="_Toc459714415"></a><a name="_Toc459714226"></a><a name="_Toc459714050"></a><a name="_Toc459713873"></a><a name="_Toc459713699"></a><a name="_Toc470198284"></a><a name="_Toc470198275"></a>1.5.8  复制文件</h3>
+<p class=MsoNormal>请在用户视图下执行本命令，复制文件。</p>
+<p class=MsoNormal>（非FIPS模式）</p>
+<p class=MsoNormal><span class=commandkeywords>copy </span><span class=commandparameter>source-file </span><span class=commandtext>{</span> <span class=commandparameter>dest-file</span> <span class=commandtext>|</span> <span class=commandparameter>dest-directory</span> <span class=commandtext>}</span> <span class=commandtext>[</span> <span class=commandkeywords>vpn-instance</span> <span class=commandparameter>vpn-instance-name
+</span><span class=commandtext>]</span> <span class=commandtext>[</span> <span class=commandkeywords>source interface</span> <span class=commandparameter>interface-type interface-number </span><span class=commandtext>]</span></p>
+<p class=MsoNormal>（FIPS模式）</p>
+<p class=MsoNormal><span class=commandkeywords>copy </span><span class=commandparameter>source-file </span><span class=commandtext>{</span> <span class=commandparameter>dest-file </span><span class=commandtext>|</span> <span class=commandparameter>dest-directory</span> <span class=commandtext>}</span></p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420563"></a><a name="_Ref329099734"></a><a name="_Toc470198298"></a><a name="_Toc470198286"></a>1.5.9  移动文件</h3>
+<p class=MsoNormal>请在用户视图下执行本命令，移动文件。</p>
+<p class=MsoNormal><span class=commandkeywords>move</span> <span class=commandparameter>source-file </span><span class=commandtext>{</span> <span class=commandparameter>dest-file </span><span class=commandtext>|</span><span class=commandparameter> dest-directory </span><span class=commandtext>}</span></p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420564"></a><a name="_Toc262562768"></a><a name="_Ref329099737"></a><a name="_Toc459973935"></a><a name="_Toc459714519"></a><a name="_Toc459714331"></a><a name="_Toc459714154"></a><a name="_Toc459713977"></a><a name="_Toc459713803"></a><a name="_Toc459713619"></a><a name="_Toc459713471"></a><a name="_Toc459713220"></a><a name="_Toc459712136"></a><a name="_Toc459973918"></a><a name="_Toc459714502"></a><a name="_Toc459714314"></a><a name="_Toc459714137"></a><a name="_Toc459713960"></a><a name="_Toc459713786"></a><a name="_Toc459713602"></a><a name="_Toc459713454"></a><a name="_Toc459713203"></a><a name="_Toc459712119"></a><a name="_Toc459973917"></a><a name="_Toc459714501"></a><a name="_Toc459714313"></a><a name="_Toc459714136"></a><a name="_Toc459713959"></a><a name="_Toc459713785"></a><a name="_Toc459713601"></a><a name="_Toc459713453"></a><a name="_Toc459713202"></a><a name="_Toc459712118"></a><a name="_Toc459973916"></a><a name="_Toc459714500"></a><a name="_Toc459714312"></a><a name="_Toc459714135"></a><a name="_Toc459713958"></a><a name="_Toc459713784"></a><a name="_Toc459713600"></a><a name="_Toc459713452"></a><a name="_Toc459713201"></a><a name="_Toc459712117"></a><a name="_Toc459973915"></a><a name="_Toc459714499"></a><a name="_Toc459714311"></a><a name="_Toc459714134"></a><a name="_Toc459713957"></a><a name="_Toc459713783"></a><a name="_Toc459713599"></a><a name="_Toc459713451"></a><a name="_Toc459713200"></a><a name="_Toc459712116"></a><a name="_Toc459973914"></a><a name="_Toc459714498"></a><a name="_Toc459714310"></a><a name="_Toc459714133"></a><a name="_Toc459713956"></a><a name="_Toc459713782"></a><a name="_Toc459713598"></a><a name="_Toc459713450"></a><a name="_Toc459713199"></a><a name="_Toc459973901"></a><a name="_Toc459714485"></a><a name="_Toc459714297"></a><a name="_Toc459714120"></a><a name="_Toc459713943"></a><a name="_Toc459713769"></a><a name="_Toc459713585"></a><a name="_Toc459713437"></a><a name="_Toc459713186"></a><a name="_Toc459973900"></a><a name="_Toc459714484"></a><a name="_Toc459714296"></a><a name="_Toc459714119"></a><a name="_Toc459713942"></a><a name="_Toc459713768"></a><a name="_Toc459713584"></a><a name="_Toc459713436"></a><a name="_Toc459713185"></a><a name="_Toc306375438"></a><a name="_Toc306375437"></a><a name="_Toc306375436"></a><a name="_Toc306375435"></a><a name="_Toc306375434"></a><a name="_Toc306375433"></a><a name="_Toc306375432"></a><a name="_Toc306375423"></a><a name="_Toc306375422"></a><a name="_Toc470198309"></a><a name="_Toc470198300"></a>1.5.10  删除和恢复文件</h3>
+<h4 style='text-indent:0cm'>1. 功能简介</h4>
+<p class=MsoNormal>可以通过以下方式删除文件：</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;临时删除文件：执行<span class=commandkeywords>delete</span> <span class=commandparameter>file</span>命令删除文件。采用该方式删除的文件被转移到回收站中，可以通过<span class=commandkeywords>undelete</span> <span class=commandparameter>file</span>命令恢复。</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;永久删除文件：永久删除的文件不能恢复。</p>
+<p class=MsoNormal>回收站文件夹名均为“.trash”，用户可以进入相应的存储介质或者分区，用<span class=commandkeywords>dir /all</span>
+.trash，或者<span class=commandkeywords>cd</span> .trash进入回收站文件夹，使用<span class=commandkeywords>dir</span>命令查看回收站中的文件。</p>
+<p class=MsoNormal>每个文件系统下都有一个回收站。</p>
+<h4 style='text-indent:0cm'>2. 配置限制和指导</h4>
+<p class=MsoNormal>不能对回收站中的文件执行<span class=commandkeywords>delete</span>命令，否则会影响回收站的正常使用。如果需要删除回收站中的文件，请执行<span class=commandkeywords>reset recycle-bin</span>命令。</p>
+<p class=MsoNormal>通过临时删除文件的方式删除的文件仍然占用存储空间，如果用户经常临时删除文件，则可能导致设备的存储空间不足。此时请查看回收站中是否有文件，通过执行<span class=commandkeywords>reset recycle-bin</span>命令彻底删除回收站中的文件，以释放空间。</p>
+<h4 style='text-indent:0cm'>3. 删除文件</h4>
+<p class=MsoNormal>请在用户视图下执行本命令，删除文件。</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;删除文件到回收站。</p>
+<p class=ItemIndent1><span class=commandkeywords>delete</span> <span class=commandparameter>file</span></p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;删除回收站中的文件。</p>
+<p class=ItemIndent1><span class=commandkeywords>reset recycle-bin</span> <span class=commandtext>[</span> <span class=commandkeywords>/force</span> <span class=commandtext>]</span></p>
+<div style='border:none;border-top:solid windowtext 1.0pt;padding:1.0pt 0cm 0cm 0cm; margin-left:2.0cm;margin-right:0cm'>
+<p class=NotesHeading1 style='margin-left:0cm'><a name="x_Img_x_png_3"><img width=66 height=27 src="https://resource.h3c.com/cn/202405/06/20240506_11125889_x_Img_x_png_3_2124509_30005_0.png" alt=注意></a></p>
+</div>
+<div style='border:none;border-bottom:solid windowtext 1.0pt;padding:0cm 0cm 1.0pt 0cm; margin-left:2.0cm;margin-right:0cm'>
+<p class=NotesText1 style='margin-left:0cm'>回收站中的文件可以通过<span class=commandkeywords>undelete</span>命令恢复，如果将文件从回收站中删除，将永远无法恢复文件。执行本命令前，请确认回收站的文件都是无效文件，不会再被使用。</p>
+</div>
+<p class=ItemIndent1>&nbsp;</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;永久删除文件。</p>
+<p class=ItemIndent1><span class=commandkeywords>delete</span> <span class=commandkeywords>/unreserved</span> <span class=commandparameter>file</span></p>
+<div style='border:none;border-top:solid windowtext 1.0pt;padding:1.0pt 0cm 0cm 0cm; margin-left:2.0cm;margin-right:0cm'>
+<p class=NotesHeading1 style='margin-left:0cm'><a name="x_Img_x_png_4"><img width=66 height=27 src="https://resource.h3c.com/cn/202405/06/20240506_11125890_x_Img_x_png_4_2124509_30005_0.png" alt=注意></a></p>
+</div>
+<div style='border:none;border-bottom:solid windowtext 1.0pt;padding:0cm 0cm 1.0pt 0cm; margin-left:2.0cm;margin-right:0cm'>
+<p class=NotesText1 style='margin-left:0cm'><span class=commandkeywords>delete /unreserved </span><span class=commandparameter>file</span>命令用来永久删除文件，系统会将该文件从设备上彻底删除。被删除的文件不再存在，不能恢复。</p>
+</div>
+<p class=ItemIndent1>&nbsp;</p>
+<h4 style='text-indent:0cm'>4. 恢复回收站中的文件</h4>
+<p class=MsoNormal>请在用户视图下执行该命令，恢复回收站中的文件。</p>
+<p class=MsoNormal><span class=commandkeywords>undelete</span> <span class=commandparameter>file</span></p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420565"></a><a name="_Toc470198320"></a><a name="_Toc470198311"></a>1.5.11  删除文件夹</h3>
+<p class=MsoNormal>请在用户视图下执行该命令，删除文件夹。</p>
+<p class=MsoNormal><span class=commandkeywords>rmdir</span> <span class=commandparameter>directory</span></p>
+<div style='border:none;border-top:solid windowtext 1.0pt;padding:1.0pt 0cm 0cm 0cm; margin-left:31.2pt;margin-right:0cm'>
+<p class=NotesHeading style='margin-left:0cm'><a name="x_Img_x_png_5"><img width=66 height=27 id="图片 2" src="https://resource.h3c.com/cn/202405/06/20240506_11125891_x_Img_x_png_5_2124509_30005_0.png" alt=注意></a></p>
+</div>
+<div style='border:none;border-bottom:solid windowtext 1.0pt;padding:0cm 0cm 1.0pt 0cm; margin-left:31.2pt;margin-right:0cm'>
+<p class=NotesText style='margin-left:0cm'>在删除文件夹前，必须先永久删除或者暂时删除文件夹中的所有文件和子文件夹。如果文件只是暂时删除，那么执行<span class=commandkeywords>rmdir</span>会导致这些文件从回收站中彻底删除。执行本操作前，请先确认该文件夹及其中的内容不会再被使用。</p>
+</div>
+<p class=MsoNormal>&nbsp;</p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420566"></a><a name="_Toc459973948"></a><a name="_Toc459714532"></a><a name="_Toc459714344"></a><a name="_Toc459973939"></a><a name="_Toc459714523"></a><a name="_Toc459714335"></a><a name="_Toc459973938"></a><a name="_Toc459714522"></a><a name="_Toc459714334"></a><a name="_Toc470198331"></a><a name="_Toc470198322"></a>1.5.12  打包文件/文件夹</h3>
+<h4 style='text-indent:0cm'>1. 功能简介</h4>
+<p class=MsoNormal>打包是将用户指定的原文件或文件夹打包保存成一个新文件（原文件或文件夹仍然存在）。该功能可用于文件备份和整理。</p>
+<p class=MsoNormal>用户可选择直接打包保存或者打包后压缩保存。选择打包后压缩保存可节省存储空间。</p>
+<h4 style='text-indent:0cm'>2. 配置步骤</h4>
+<p class=MsoNormal>请在用户视图下执行本命令，将多个文件或文件夹打包成一个新文件。</p>
+<p class=MsoNormal><span class=commandkeywords>tar create </span><span class=commandtext>[</span><span class=commandkeywords> gz </span><span class=commandtext>]</span> <span class=commandkeywords>archive-file</span><span class=commandparameter> dest-file</span> <span class=commandtext>[</span><span class=commandkeywords> verbose </span><span class=commandtext>]</span><span class=commandparameter> </span><span class=commandkeywords>source </span><span class=commandtext>{</span><span class=commandkeywords> </span><span class=commandparameter>source-file
+</span><span class=commandtext>|</span><span class=commandparameter> source-directory </span><span class=commandtext>}&amp;&lt;1-5&gt;</span></p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420567"></a><a name="_Toc470198343"></a><a name="_Toc470198334"></a><a name="_Toc470198333"></a>1.5.13  解包文件/文件夹</h3>
+<h4 style='text-indent:0cm'>1. 功能简介</h4>
+<p class=MsoNormal>解包是打包的逆向操作，是将打包文件还原成原文件或文件夹。</p>
+<h4 style='text-indent:0cm'>2. 配置限制和指导</h4>
+<p class=MsoNormal>使用<span class=commandkeywords>screen</span>参数前，请通过<span class=commandkeywords>tar list</span>命令确认压缩包内文件的类型，建议仅包含文本文件时使用该参数。如果压缩包中包含非文本文件，且非文本文件中包含终端控制字符，指定<span class=commandkeywords>screen</span>参数执行本命令，可能导致当前登录终端的显示信息出现乱码甚至当前登录终端不可用。通常情况下，断开当前连接重新登录设备后可将登录终端恢复到正常状态。</p>
+<h4 style='text-indent:0cm'>3. 配置步骤</h4>
+<p class=ItemStep>(1)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;（可选）请在用户视图下执行本命令，显示指定打包文件夹中包含的文件和文件夹的名称。</p>
+<p class=ItemIndent1><span class=commandkeywords>tar list archive-file</span><span class=commandparameter> file</span></p>
+<p class=ItemStep>(2)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;解包文件和文件夹。</p>
+<p class=ItemIndent1><span class=commandkeywords>tar extract</span> <span class=commandkeywords>archive-file</span><span class=commandparameter> file</span> <span class=commandtext>[</span> <span class=commandkeywords>verbose </span><span class=commandtext>]</span> <span class=commandtext>[</span> <span class=commandkeywords>screen</span> <span class=commandtext>|</span> <span class=commandkeywords>to </span><span class=commandparameter>directory</span> <span class=commandtext>]</span></p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420568"></a><a name="_Toc470198358"></a><a name="_Toc470198345"></a>1.5.14  压缩文件</h3>
+<p class=MsoNormal>请在用户视图下执行本命令，压缩指定的文件。</p>
+<p class=MsoNormal><span class=commandkeywords>gzip </span><span class=commandparameter>file</span></p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420569">1.5.15  解压缩文件</a></h3>
+<p class=MsoNormal>请在用户视图下执行本命令，解压缩指定的文件。</p>
+<p class=MsoNormal><span class=commandkeywords>gunzip </span><span class=commandparameter>file</span></p>
+<h3 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420570"></a><a name="_Toc345336064"></a><a name="_Toc459973965"></a><a name="_Toc459714549"></a><a name="_Toc459714361"></a><a name="_Toc459714174"></a><a name="_Toc459713997"></a><a name="_Toc459713820"></a><a name="_Toc459713635"></a><a name="_Toc459713487"></a><a name="_Toc459713236"></a><a name="_Toc459712152"></a><a name="_Toc459710880"></a><a name="_Toc459710819"></a><a name="_Toc459710636"></a><a name="_Toc459710575"></a><a name="_Toc459652348"></a><a name="_Toc459652096"></a><a name="_Toc459651750"></a><a name="_Toc459973956"></a><a name="_Toc459714540"></a><a name="_Toc459714352"></a><a name="_Toc459714165"></a><a name="_Toc459713988"></a><a name="_Toc459713811"></a><a name="_Toc459713626"></a><a name="_Toc459713478"></a><a name="_Toc459713227"></a><a name="_Toc459712143"></a><a name="_Toc459710871"></a><a name="_Toc459710810"></a><a name="_Toc459710627"></a><a name="_Toc459710566"></a><a name="_Toc459652339"></a><a name="_Toc459652087"></a><a name="_Toc459651741"></a><a name="_Toc459973955"></a><a name="_Toc459714539"></a><a name="_Toc459714351"></a><a name="_Toc459714164"></a><a name="_Toc459713987"></a><a name="_Toc459713810"></a><a name="_Toc459713625"></a><a name="_Toc459713477"></a><a name="_Toc459713226"></a><a name="_Toc459712142"></a><a name="_Toc459710870"></a><a name="_Toc459710809"></a><a name="_Toc459710626"></a><a name="_Toc459710565"></a><a name="_Toc459652338"></a><a name="_Toc459652086"></a><a name="_Toc459651740"></a><a name="_Toc459973954"></a><a name="_Toc459714538"></a><a name="_Toc459714350"></a><a name="_Toc459714163"></a><a name="_Toc459713986"></a><a name="_Toc459713809"></a><a name="_Toc459713624"></a><a name="_Toc459713476"></a><a name="_Toc459713225"></a><a name="_Toc459712141"></a><a name="_Toc459710869"></a><a name="_Toc459710808"></a><a name="_Toc459710625"></a><a name="_Toc459710564"></a><a name="_Toc459652337"></a><a name="_Toc459652085"></a><a name="_Toc459651739"></a><a name="_Toc459973953"></a><a name="_Toc459714537"></a><a name="_Toc459714349"></a><a name="_Toc459714162"></a><a name="_Toc459713985"></a><a name="_Toc459713808"></a><a name="_Toc459713623"></a><a name="_Toc459713475"></a><a name="_Toc459713224"></a><a name="_Toc459712140"></a><a name="_Toc459710868"></a><a name="_Toc459710807"></a><a name="_Toc459710624"></a><a name="_Toc459710563"></a><a name="_Toc459652336"></a><a name="_Toc459652084"></a><a name="_Toc459651738"></a><a name="_Toc459973952"></a><a name="_Toc459714536"></a><a name="_Toc459714348"></a><a name="_Toc459714161"></a><a name="_Toc459713984"></a><a name="_Toc459713807"></a><a name="_Toc459713622"></a><a name="_Toc459713474"></a><a name="_Toc459713223"></a><a name="_Toc459712139"></a><a name="_Toc459710867"></a><a name="_Toc459710806"></a><a name="_Toc459710623"></a><a name="_Toc459710562"></a><a name="_Toc459652335"></a><a name="_Toc459652083"></a><a name="_Toc459651737"></a><a name="_Toc459973951"></a><a name="_Toc459714535"></a><a name="_Toc459714347"></a><a name="_Toc459714160"></a><a name="_Toc459713983"></a><a name="_Toc459713806"></a><a name="_Toc459713621"></a><a name="_Toc459713473"></a><a name="_Toc459713222"></a><a name="_Toc459712138"></a><a name="_Toc459710866"></a><a name="_Toc459710805"></a><a name="_Toc459710622"></a><a name="_Toc459710561"></a><a name="_Toc459652334"></a><a name="_Toc459652082"></a><a name="_Toc459651736"></a><a name="_Toc470198374"></a><a name="_Toc470198361"></a>1.5.16  计算文件摘要</h3>
+<h4 style='text-indent:0cm'>1. 功能简介</h4>
+<p class=MsoNormal>使用摘要算法计算文件的摘要值，通常用于验证文件的正确性和完整性。</p>
+<h4 style='text-indent:0cm'>2. 配置步骤</h4>
+<p class=MsoNormal>请在用户视图下执行以下命令，计算文件的摘要值。</p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;使用SHA-256摘要算法计算文件的摘要值。</p>
+<p class=ItemIndent1><span class=commandkeywords>sha256sum </span><span class=commandparameter>file</span></p>
+<p class=ItemList><span lang=EN-US style='font-size:10.0pt;font-family:Symbol'>·</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;使用MD5摘要算法计算文件的摘要值。</p>
+<p class=ItemIndent1><span class=commandkeywords>md5sum </span><span class=commandparameter>file</span></p>
+<h2 style='margin-left:0cm;text-indent:0cm'><a name="_Toc162420571"></a><a name="_Toc511930315"></a><a name="_Toc459973985"></a><a name="_Toc459714569"></a><a name="_Toc459714381"></a><a name="_Toc459714194"></a><a name="_Toc459714017"></a><a name="_Toc459713840"></a><a name="_Toc459713655"></a><a name="_Toc459973971"></a><a name="_Toc459714555"></a><a name="_Toc459714367"></a><a name="_Toc459714180"></a><a name="_Toc459714003"></a><a name="_Toc459713826"></a><a name="_Toc459713641"></a><a name="_Toc459973970"></a><a name="_Toc459714554"></a><a name="_Toc459714366"></a><a name="_Toc459714179"></a><a name="_Toc459714002"></a><a name="_Toc459713825"></a><a name="_Toc459713640"></a><a name="_Toc459973969"></a><a name="_Toc459714553"></a><a name="_Toc459714365"></a><a name="_Toc459714178"></a><a name="_Toc459714001"></a><a name="_Toc459713824"></a><a name="_Toc459713639"></a><a name="_Toc459973968"></a><a name="_Toc459714552"></a><a name="_Toc459714364"></a><a name="_Toc459714177"></a><a name="_Toc459714000"></a><a name="_Toc459713823"></a><a name="_Toc459713638"></a><a name="_Toc459973967"></a><a name="_Toc459714551"></a><a name="_Toc459714363"></a><a name="_Toc459714176"></a><a name="_Toc459713999"></a><a name="_Toc459713822"></a><a name="_Toc459713637"></a><a name="_Toc470198389"></a><a name="_Toc470198376"></a><a name="_Toc486521747"></a><a name="_Toc486521748"></a><a name="_Toc486521749"></a><a name="_Toc486521750"></a><a name="_Toc486521751"></a><a name="_Toc486521752"></a><a name="_Toc486521753"></a><a name="_Toc486521754"></a><a name="_Toc486521755"></a><a name="_Toc486521756"></a><a name="_Toc486521757"></a><a name="_Toc486521758"></a><a name="_Toc486521759"></a><a name="_Toc470198408"></a><a name="_Toc470198391"></a>1.6  批处理操作</h2>
+<h4 style='text-indent:0cm'>1. 功能简介</h4>
+<p class=MsoNormal>批处理文件是可执行命令的集合，批处理功能用于自动执行批处理文件里的命令，执行过程相当于手工逐条执行批处理文件里的命令。</p>
+<p class=MsoNormal>执行批处理操作之前，首先需要在PC上编辑批处理文件，然后将批处理文件下载到设备上。对于批处理文件中的命令行，建议您先在设备上逐条进行手动配置，确认命令行形式正确、能成功执行后，再保存到批处理文件中。</p>
+<h4 style='text-indent:0cm'>2. 配置限制和指导</h4>
+<p class=MsoNormal>请用户自行保证批处理文件中的命令行是设备可执行的合法命令行。如果批处理文件中的某条命令非法或者执行条件不成熟，则该命令将执行失败，系统会跳过该命令接着执行下一条命令。如果执行的批处理文件中有交互式命令，执行execute命令后设备只执行默认输入。</p>
+<h4 style='text-indent:0cm'>3. 配置步骤</h4>
+<p class=ItemStep>(1)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;进入系统视图。</p>
+<p class=ItemIndent1><span class=commandkeywords>system-view</span></p>
+<p class=ItemStep>(2)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;执行批处理文件。</p>
+<p class=ItemIndent1><span class=commandkeywords>execute</span><span class=commandparameter> filename</span></p>
+<p class=MsoNormal>&nbsp;</p>
+</div></DIV>
+<DIV class=blank></DIV><A name=feedback></A>
+                    </div>
+                    <div class="blank"></div>
+                    <p>不同款型规格的资料略有差异, 详细信息请向具体销售和400咨询。H3C保留在没有任何通知或提示的情况下对资料内容进行修改的权利!</p>
+                </div>
+            </div>
+        </div>
+        <footer>
+    <div class="ns-footer-menu ns-container">
+        <div class="ns-footer-menu-left">
+            <div class="ns-menu-items">
+                <h5>如何购买</h5>
+                <ul>
+                    <li><a href="/cn/BizPortal/OnlineSurvey/OnLineFeedBackForBuyPage.aspx">提交项目需求</a></li>
+                    <li><a href="/cn/BizPortal/ChannelPartner/AuthAgent/PartnerAgentSearch.aspx">合作伙伴查询</a></li>
+                </ul>
+            </div>
+            <div class="ns-menu-items">
+                <h5>关于新华三</h5>
+                <ul>
+                    <li><a href="/cn/About_H3C/Company_Information/Company_Introduce/">公司简介</a></li>
+                    <li><a href="/cn/About_H3C/Company_Information/Development_Course/">发展历史</a></li>
+                    <li><a href="/cn/About_H3C/Company_Information/FocusMoment/">焦点时刻</a></li>
+                    <li><a href="/cn/About_H3C/News_Media/Company_Events/">品牌活动</a></li>
+                    <li><a href="/cn/About_H3C/Company_Information/ESG/">ESG可持续发展</li>
+                    <li><a href="https://career.h3c.com/">新华三集团招聘</a></li>
+                </ul>
+            </div>
+            <div class="ns-menu-items">
+                <h5>联系新华三</h5>
+                <ul>
+                    <li><a href="/cn/About_H3C/Contact_Us/Headquarters/">公司总部</a></li>
+                    <li><a href="/cn/About_H3C/Contact_Us/Office/">集团代表处</a></li>
+                </ul>
+            </div>
+            <div class="ns-menu-items">
+                <h5>常用链接</h5>
+                <ul>
+                    <li><a href="/cn/Home/SuccessStories/">案例中心</a></li>
+                    <li><a href="https://zhiliao.h3c.com/">知了社区</a></li>
+                    <li><a href="https://es.h3c.com/">保修期查询</a></li>
+                    <li><a href="/cn/Service/Document_Software/Document_Center/">文档中心</a></li>
+                    <li><a href="/cn/Service/Document_Software/Software_Download/">软件下载</a></li>
+                </ul>
+            </div>
+            <div class="ns-menu-items">
+                <h5>友情链接</h5>
+                <ul>
+                    <li><a href="https://www.unigroup.com.cn/" target="_blank">新紫光集团</a></li>
+                    <li><a href="http://www.thunis.com/" target="_blank">紫光股份</a></li>
+                    <li><a href="https://www.unispc.com/" target="_blank">紫光计算机</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="ns-footer-menu-right">
+            <div class="ns-social">
+                <h5>关注新华三</h5>
+                <ul class="ns-social-items">
+                    <li class="show">
+                        <a href="#"><img src="https://resource.h3c.com/cn/tres/NewWebUI/2020/images/icon-social-wechat.png" alt="新华三集团官方微信" /></a>
+                        <div class="qrcode">
+                            <img src="https://resource.h3c.com/cn/tres/NewWebUI/images/index/weiChat.jpg" alt="新华三集团官方微信二维码" />
+                            <span>官方微信</span>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#"><img src="https://resource.h3c.com/cn/tres/NewWebUI/images/index/icon_video.png" alt="新华三集团官方视频号" /></a>
+                        <div class="qrcode">
+                            <img src="https://resource.h3c.com/cn/tres/NewWebUI/images/index/qr_video.jpg" alt="新华三集团官方视频号二维码" />
+                            <span>视频号</span>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#"><img src="https://resource.h3c.com/cn/tres/NewWebUI/2020/images/icon-social-toutiao.png" alt="新华三集团官方头条" /></a>
+                        <div class="qrcode">
+                            <img src="https://resource.h3c.com/cn/tres/NewWebUI/images/index/toutiao.jpg" alt="新华三集团官方头条二维码" />
+                            <span>官方头条</span>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#"><img src="https://resource.h3c.com/cn/tres/NewWebUI/2020/images/icon-social-douyin.png" alt="新华三集团官方抖音" /></a>
+                        <div class="qrcode">
+                            <img src="https://resource.h3c.com/cn/tres/NewWebUI/images/index/douyin.jpg" alt="新华三集团官方抖音二维码" />
+                            <span>官方抖音号：新华三</span>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#"><img src="https://resource.h3c.com/cn/tres/NewWebUI/2020/images/icon-social-sina.png" alt="新华三集团官方微博" /></a>
+                        <div class="qrcode">
+                            <img src="https://resource.h3c.com/cn/tres/NewWebUI/images/index/weiBo.jpg" alt="新华三集团官方微博二维码" />
+                            <span>官方微博</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="ns-footer-bottom ns-container">
+        <div class="ns-footer-copyright">
+            版权所有 2003-<script>
+            document.write(new Date().getFullYear())
+            </script> 新华三技术有限公司.保留一切权利.&nbsp;&nbsp;<a href="http://beian.miit.gov.cn/">浙ICP备09064986号</a>&nbsp;&nbsp;<img src="https://resource.h3c.com/cn/tres/NewWebUI/images/index/fileIcon.png" class="fileIcon" alt="新华三官网备案">&nbsp;<a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=33010802004416">浙公网安备 33010802004416号</a>
+        </div>
+        <div class="ns-footer-mini-links">
+            <ul>
+                <li><a href="/cn/Home/Privacy_Clause/">隐私政策</a></li>
+                <li><a href="/cn/Home/Legal___Privacy/">版权声明</a></li>
+                <li><a href="/cn/Home/sitemap/">网站地图</a></li>
+                <li><a href="/cn/About_H3C/Contact_Us/">联系我们</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+<!-- 视频弹层 -->
+<section class="ns-video-wrap" id="ns-video-wrap">
+    <div class="ns-video-box">
+        <div id="ns-video-all"></div>
+        <div class="ns-close-video"><img src="https://resource.h3c.com/cn/tres/NewWebUI/images/onestyleimg/video-close.png" alt="新华三官网"></div>
+    </div>
+</section>
+<section id="ns-float-contact-us" class="hz_210918_contact">
+    <a class="ns-btn ns-btn-primary" href="javascript:void(0);">联系我们</a>
+    <ul class="ns-float-details">
+        <li>
+            <h2>联系我们</h2>
+            <div class="ns-close-float-contact-us">
+                <span></span>
+                <span></span>
+            </div>
+        </li>
+        <li>
+            <div class="hy_20240702_box">
+                <div class="hy_20240702_contactList">
+                    <div class="top-title-box">
+                        售前咨询
+                    </div>
+                    <div class="cont-box">
+                        <div class="li-btn">
+                            <a href="/cn/BizPortal/OnlineSurvey/OnLineFeedBackForBuyPage.aspx">
+                                <div class="icon"><img src="https://resource.h3c.com/cn/tres/NewWebUI/images/hy_20240702_contactIcon1.png" alt="" /></div>
+                                <span>提交项目需求</span>
+                            </a>
+                        </div>
+                        <div class="li-btn">
+                            <a href="https://im.h3c.com/ChatClient/IndexNew?com=dmt9ad55e657f0d4351932a72053641e958&amp;id=test&amp;formId=#formId#" target="_blank">
+                                <div class="icon"><img src="https://resource.h3c.com/cn/tres/NewWebUI/images/hy_20240702_contactIcon2.png" alt="" /></div>
+                                <span>售前在线咨询</span>
+                            </a>
+                        </div>
+                        <div class="li-block">
+                            <a href="tel:400-810-0504">
+                                <div class="title">售前咨询热线</div>
+                                <div class="num">400-810-0504 转 1</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hy_20240702_contactList hy_20240702_contactList_right">
+                    <div class="top-title-box">
+                        售后咨询
+                    </div>
+                    <div class="cont-box">
+                        <div class="li-block">
+                            <a href="tel:400-810-0504">
+                                <div class="title">售后服务热线</div>
+                                <div class="num">400-810-0504</div>
+                            </a>
+                        </div>
+                        <div class="li-block">
+                            <a href="tel:400-826-5511">
+                                <div class="title">售后大客户专线</div>
+                                <div class="num">400-826-5511</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <a href="/cn/home/right_float/contact_us/">
+                <div class="hy_20240702_box hy_20240702_box2">
+                    获取更多支持与服务
+                </div>
+            </a>
+        </li>
+    </ul>
+</section>
+<div class="headroom"></div>
+<script type="text/javascript" src="/cn/tres/NewWebUI/2020/scripts/vendor.js"></script>
+<script type="text/javascript" src="/cn/tres/NewWebUI/2020/scripts/main2020.js"></script>
+<!--检测浏览器的css3和HTML5的属性的js -->
+<script type="text/javascript" src="/cn/tres/NewWebUI/2020/scripts/menu.js?v=24202"></script>
+<script type="text/javascript" src="/cn/tres/NewWebUI/2020/scripts/jquery.idTabs.min.js"></script>
+<script type="text/javascript" src="/cn/tres/NewWebUI/2020/scripts/z_all.js"></script>
+<script type="text/javascript" src="/cn/tres/NewWebUI/2020/scripts/jquery-index.js"></script>
+<!--头部导航固定切换js-->
+<script src="/cn/tres/NewWebUI/scripts/vender/headroom.js" type="text/javascript" charset="utf-8"></script>
+<script src="/cn/tres/NewWebUI/2019/scripts/head.js" type="text/javascript" charset="utf-8"></script>
+<!--首页引入的js-->
+<script type="text/javascript" src="/cn/tres/NewWebUI/scripts/index.js?v=12.9" charset="utf-8"></script>
+<script type="text/javascript" src="/cn/tres/NewWebUI/scripts/onestylejs.js?v=1.3" charset="utf-8"></script>
+<script type="text/javascript" src="/cn/tres/NewWebUI/scripts/secondscript.js?v=11.11" charset="utf-8"></script>
+<script type="text/javascript" src="/cn/tres/WebUI/scripts/util.js?v=7.4"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7Z1J8TEGGD"></script>
+<script type="text/javascript" src="/cn/tres/WebUI/scripts/footer.js?dv=24113001" charset="utf-8"></script>
+<script type="text/javascript" src="/cn/tres/NewWebUI/scripts/vender/jwplayer.js"></script>
+<script type="text/javascript" src="/cn/tres/NewWebUI/2020/scripts/products_solution.js"></script>
+<script type="text/javascript" src="/cn/tres/WebUI/scripts/jquery-ui.min.js"></script>
+<script type="text/javascript" src="/cn/tres/NewWebUI/scripts/ajaxupload.js"></script>
+<script type="text/javascript" src="/cn/tres/NewWebUI/scripts/feedback.js"></script>
+<script type="text/javascript" src="/cn/tres/NewWebUI/scripts/document-center.js?t=250217"></script>
+        <!--返回顶部-->
+    <div class="popup hidden-xs">
+        <a href="#" class="top"><img src="https://resource.h3c.com/cn/tres/WebUI/images/tf_17.png" alt="QRCode" /></a>
+    </div>
+</body>
+</html>

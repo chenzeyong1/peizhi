@@ -1,0 +1,48 @@
+# H3C 章节 URL 映射表
+# 用于 crawler.py：手工维护章节 URL 列表，避免依赖产品目录页 JS 渲染
+#
+# 结构：vendors -> models -> versions -> doc_types -> chapters[]
+#
+# 备注：
+# - H3C Comware V7 系列在不同版本间命令语法相对稳定，下方 URL 来自 H3C 公开文档
+# - "model_family" 指共用同一份手册的型号家族（如 S6520X-EI 与 S5560X-EI 共用 R6636 手册）
+# - chapter.local_filename 决定缓存到 corpus 的文件名（不含扩展名，crawler 自动加 .html）
+
+vendors:
+  H3C:
+    model_families:
+      - id: S6520X-EI_S5560X-EI
+        models: [S6520X-EI, S5560X-EI, S6520-SI, S5560X-HI, S5000-EI, MS4600]
+        manual_series: "H3C S6520X&S6520-SI&S5560X-HI&S5000-EI&MS4600 系列"
+        versions:
+          # 注意：当前 MVP 用 R1118-6W101 系列章节作为代理样本（命令语法跨版本稳定）
+          # 真正的 R6636 章节 URL 用户可通过 H3C 文档中心查询后追加到本表
+          R6636:
+            release_label: "R6636Pxx-6W101"
+            doc_types:
+              command_ref:
+                title: "命令参考"
+                chapters:
+                  - chapter_no: "09"
+                    title: "VLAN命令"
+                    subsystem: VLAN
+                    local_filename: "09-vlan"
+                    url: "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm"
+                  - chapter_no: "01"
+                    title: "以太网接口命令"
+                    subsystem: Interface
+                    local_filename: "01-interface"
+                    url: "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm"
+              config_guide:
+                title: "配置指导"
+                chapters:
+                  - chapter_no: "09"
+                    title: "VLAN配置"
+                    subsystem: VLAN
+                    local_filename: "09-vlan"
+                    url: "https://www.h3c.com/cn/d_201906/1191659_30005_0.htm"
+                  - chapter_no: "01"
+                    title: "以太网接口配置"
+                    subsystem: Interface
+                    local_filename: "01-interface"
+                    url: "https://www.h3c.com/cn/d_201906/1204219_30005_0.htm"

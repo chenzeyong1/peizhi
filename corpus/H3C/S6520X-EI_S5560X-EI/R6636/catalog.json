@@ -1,0 +1,63 @@
+{
+  "vendor": "H3C",
+  "model_family": "S6520X-EI_S5560X-EI",
+  "models": [
+    "S6520X-EI",
+    "S5560X-EI",
+    "S6520-SI",
+    "S5560X-HI",
+    "S5000-EI",
+    "MS4600"
+  ],
+  "manual_series": "H3C S6520X&S6520-SI&S5560X-HI&S5000-EI&MS4600 系列",
+  "version": "R6636",
+  "release_label": "R6636Pxx-6W101",
+  "fetched_at": "2026-05-29T17:41:34.120136+08:00",
+  "chapters": [
+    {
+      "doc_type": "command_ref",
+      "doc_type_title": "命令参考",
+      "chapter_no": "09",
+      "title": "VLAN命令",
+      "subsystem": "VLAN",
+      "url": "https://www.h3c.com/cn/d_201906/1203664_30005_0.htm",
+      "local_path": "corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/09-vlan.html",
+      "size": 281967,
+      "status": "ok"
+    },
+    {
+      "doc_type": "command_ref",
+      "doc_type_title": "命令参考",
+      "chapter_no": "01",
+      "title": "以太网接口命令",
+      "subsystem": "Interface",
+      "url": "https://www.h3c.com/cn/d_201906/1203345_30005_0.htm",
+      "local_path": "corpus/H3C/S6520X-EI_S5560X-EI/R6636/command_ref/01-interface.html",
+      "size": 425333,
+      "status": "ok"
+    },
+    {
+      "doc_type": "config_guide",
+      "doc_type_title": "配置指导",
+      "chapter_no": "09",
+      "title": "VLAN配置",
+      "subsystem": "VLAN",
+      "url": "https://www.h3c.com/cn/d_201906/1191659_30005_0.htm",
+      "local_path": "corpus/H3C/S6520X-EI_S5560X-EI/R6636/config_guide/09-vlan.html",
+      "size": 425858,
+      "status": "ok"
+    },
+    {
+      "doc_type": "config_guide",
+      "doc_type_title": "配置指导",
+      "chapter_no": "01",
+      "title": "以太网接口配置",
+      "subsystem": "Interface",
+      "url": "https://www.h3c.com/cn/d_201906/1204219_30005_0.htm",
+      "local_path": "corpus/H3C/S6520X-EI_S5560X-EI/R6636/config_guide/01-interface.html",
+      "size": 290480,
+      "status": "ok"
+    }
+  ],
+  "failed": []
+}

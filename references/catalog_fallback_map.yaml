@@ -1,0 +1,34 @@
+# H3C catalog 回退映射表
+#
+# 用途：当 H3C 搜索 AJAX 接口返回的 rows[].resources 字段
+#       未包含 OFFICIAL_MANUAL_URL（B 型 resources）时，
+#       resolve_catalog.py 用 model + version_normalized 精确匹配查本表，
+#       拿到 family + cg_book + cr_book 后构造稳定的 catalog URL。
+#
+# 维护：每验证过一组 model+version，登记一条；verified_at 写当天日期。
+# 查找规则：(model 完全匹配) AND (version_normalized 完全匹配数字部分)
+#           例 version="R6636" / "6636" / "R6636Pxx-12072" 都规范化为 "6636"
+#
+# 路径模板（resolve_catalog._build_catalog_url 使用）：
+#   配置指导: https://www.h3c.com/cn/Service/Document_Software/Document_Center/
+#             Switches/Catalog/{family}/{model}/Configure/Operation_Manual/{cg_book}/00
+#   命令参考: https://www.h3c.com/cn/Service/Document_Software/Document_Center/
+#             Switches/Catalog/{family}/{model}/Command/Command_Manual/{cr_book}/00
+
+entries:
+  # H3C S6500 系列合订本（覆盖 S6520X-EI / S6520X-HI / S6520-SI / S5560X-HI / S5000-EI / MS4600）
+  - family: S6500
+    model: S6520X-EI
+    version: "6636"
+    cg_book: H3C_S6520X_MS4600_CG_R6636Pxx-12072
+    cr_book: H3C_S6520X_MS4600_CR_R6636Pxx-12073
+    verified_at: 2026-06-02
+    note: "S6500/S5560X 系列 R6636 合订本，覆盖 6 个 model"
+
+  - family: S6500
+    model: S5560X-EI
+    version: "6636"
+    cg_book: H3C_S6520X_MS4600_CG_R6636Pxx-12072
+    cr_book: H3C_S6520X_MS4600_CR_R6636Pxx-12073
+    verified_at: 2026-06-02
+    note: "同 S6500 合订本，model 路径段单独保留"

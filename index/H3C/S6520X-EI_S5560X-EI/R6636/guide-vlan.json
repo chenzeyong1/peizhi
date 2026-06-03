@@ -1,0 +1,487 @@
+{
+  "meta": {
+    "vendor": "H3C",
+    "model_family": "S6520X-EI_S5560X-EI",
+    "models": [
+      "S6520X-EI",
+      "S5560X-EI",
+      "S6520-SI",
+      "S5560X-HI",
+      "S5000-EI",
+      "MS4600"
+    ],
+    "version": "R6636",
+    "doc_type": "config_guide",
+    "doc_title": "VLAN配置（典型配置举例）",
+    "source_url": "https://www.h3c.com/cn/d_201906/1191659_30005_0.htm",
+    "total_scenarios": 10
+  },
+  "scenarios": [
+    {
+      "id": "1.10.1",
+      "section_no": "1.10.1",
+      "title": "基于端口的VLAN配置举例",
+      "requirement": "· Host A和Host C属于部门A，但是通过不同的设备接入公司网络；Host B和Host D属于部门B，也通过不同的设备接入公司网络。\n· 为了通信的安全性，也为了避免广播报文泛滥，公司网络中使用VLAN技术来隔离部门间的二层流量。其中部门A使用VLAN 100，部门B使用VLAN 200。",
+      "topology": "图1-3 基于端口的VLAN组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "DeviceA",
+          "commands": [
+            "system-view",
+            "vlan 100",
+            "port gigabitethernet 1/0/1",
+            "quit",
+            "vlan 200",
+            "port gigabitethernet 1/0/2",
+            "quit",
+            "interface gigabitethernet 1/0/3",
+            "port link-type trunk",
+            "port trunk permit vlan 100 200"
+          ]
+        }
+      ],
+      "verification": "(1) Host A和Host C能够互相ping通，但是均不能ping通Host B和Host D。Host B和Host D能够互相ping通，但是均不能ping通Host A和Host C。\n(2) 通过查看显示信息验证配置是否成功。\n# 查看Device A上VLAN 100和VLAN 200的配置信息，验证以上配置是否生效。\n[DeviceA-GigabitEthernet1/0/3] display vlan 100\nVLAN ID: 100\nVLAN type: Static\nRoute interface: Not configured\nDescription: VLAN 0100\nName: VLAN 0100\nTagged ports:\nGigabitEthernet1/0/3\nUntagged ports:\nGigabitEthernet1/0/1\n[DeviceA-GigabitEthernet1/0/3] display vlan 200\nVLAN ID: 200\nVLAN type: Static\nRoute interface: Not configured\nDescription: VLAN 0200\nName: VLAN 0200\nTagged ports:\nGigabitEthernet1/0/3\nUntagged ports:\nGigabitEthernet1/0/2",
+      "source_url": "https://www.h3c.com/cn/d_201906/1191659_30005_0.htm"
+    },
+    {
+      "id": "1.10.2",
+      "section_no": "1.10.2",
+      "title": "基于MAC 的VLAN配置举例",
+      "requirement": "· 如下图所示，Device A 和Device C的GigabitEthernet1/0/1端口分别连接到两个会议室，Laptop1和Laptop2是会议用笔记本电脑，会在两个会议室间移动使用。\n· Laptop1和Laptop2分别属于两个部门，两个部门间使用VLAN 100和VLAN 200进行隔离。现要求这两台笔记本电脑无论在哪个会议室使用，均只能访问自己部门的服务器，即Server1和Server2。",
+      "topology": "图1-4 基于MAC 的VLAN组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "DeviceA",
+          "commands": [
+            "system-view",
+            "vlan 100",
+            "quit",
+            "vlan 200",
+            "quit",
+            "mac-vlan mac-address 000d-88f8-4e71 vlan 100",
+            "mac-vlan mac-address 0014-222c-aa69 vlan 200",
+            "interface gigabitethernet 1/0/1",
+            "port link-type hybrid",
+            "port hybrid vlan 100 200 untagged",
+            "mac-vlan enable",
+            "quit",
+            "interface gigabitethernet 1/0/2",
+            "port link-type trunk",
+            "port trunk permit vlan 100 200",
+            "quit"
+          ]
+        },
+        {
+          "role": "DeviceB",
+          "commands": [
+            "system-view",
+            "vlan 100",
+            "port gigabitethernet 1/0/3",
+            "quit",
+            "vlan 200",
+            "port gigabitethernet 1/0/4",
+            "quit",
+            "interface gigabitethernet 1/0/1",
+            "port link-type trunk",
+            "port trunk permit vlan 100 200",
+            "quit",
+            "interface gigabitethernet 1/0/2",
+            "port link-type trunk",
+            "port trunk permit vlan 100 200",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "(1) Laptop1只能访问Server1，不能访问Server2；Laptop2只能访问Server2，不能访问Server1。\n(2) 在Device A和Device C上可以查看到Laptop1和VLAN 100、Laptop2和VLAN 200的静态MAC VLAN地址表项已经生成。以Device A为例：\n[DeviceA] display mac-vlan all\nThe following MAC VLAN addresses exist:\nS:Static D:Dynamic\nMAC address Mask VLAN ID Priority State\n000d-88f8-4e71 ffff-ffff-ffff 100 0 S\n0014-222c-aa69 ffff-ffff-ffff 200 0 S\nTotal MAC VLAN address count: 2",
+      "source_url": "https://www.h3c.com/cn/d_201906/1191659_30005_0.htm"
+    },
+    {
+      "id": "1.10.3",
+      "section_no": "1.10.3",
+      "title": "基于IP 子网的VLAN配置举例",
+      "requirement": "如下图所示，办公区的主机属于不同的网段192.168.5.0/24和192.168.50.0/24，Device C在收到来自办公区主机的报文时，根据报文的源IP地址，使来自不同网段主机的报文分别在指定的VLAN中传输，其中，来自网段192.168.5.0/24的报文在VLAN 100中传输，来自网段192.168.50.0/24的报文在VLAN 200中传输。",
+      "topology": "图1-5 基于IP 子网的VLAN组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "DeviceC",
+          "commands": [
+            "system-view",
+            "vlan 100",
+            "ip-subnet-vlan ip 192.168.5.0 255.255.255.0",
+            "quit",
+            "vlan 200",
+            "ip-subnet-vlan ip 192.168.50.0 255.255.255.0",
+            "quit",
+            "interface gigabitethernet 1/0/2",
+            "port link-type hybrid",
+            "port hybrid vlan 100 tagged",
+            "quit",
+            "interface gigabitethernet 1/0/3",
+            "port link-type hybrid",
+            "port hybrid vlan 200 tagged",
+            "quit",
+            "interface gigabitethernet 1/0/1",
+            "port link-type hybrid",
+            "port hybrid vlan 100 200 untagged",
+            "port hybrid ip-subnet-vlan vlan 100",
+            "port hybrid ip-subnet-vlan vlan 200",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "# 查看所有子网VLAN的信息。\n[DeviceC] display ip-subnet-vlan vlan all\nVLAN ID: 100\nSubnet index IP address Subnet mask\n0 192.168.5.0 255.255.255.0\nVLAN ID: 200\nSubnet index IP address Subnet mask\n0 192.168.50.0 255.255.255.0\n# 查看端口GigabitEthernet1/0/1关联的子网VLAN的信息。\n[DeviceC] display ip-subnet-vlan interface gigabitethernet 1/0/1\nInterface: GigabitEthernet1/0/1\nVLAN ID Subnet index IP address Subnet mask Status\n100 0 192.168.5.0 255.255.255.0 Active\n200 0 192.168.50.0 255.255.255.0 Active",
+      "source_url": "https://www.h3c.com/cn/d_201906/1191659_30005_0.htm"
+    },
+    {
+      "id": "2.8.1",
+      "section_no": "2.8.1",
+      "title": "Super VLAN 基本组网配置举例",
+      "requirement": "Device A连接不同VLAN用户，其中，端口GigabitEthernet1/0/1和端口GigabitEthernet1/0/2属于VLAN 2，端口GigabitEthernet1/0/3和端口GigabitEthernet1/0/4属于VLAN 3，端口GigabitEthernet1/0/5和端口GigabitEthernet1/0/6属于VLAN 5。\n为实现Device A连接的各VLAN用户（均在10.1.1.0/24网段）之间能够满足二层隔离和三层互通的同时，节省IP资源，创建Super VLAN，其关联的Sub VLAN公用Super VLAN interface的IP地址10.1.1.1/24作为三层通信的网关地址。",
+      "topology": "图2-1 配置Super VLAN组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "DeviceA",
+          "commands": [
+            "system-view",
+            "vlan 10",
+            "quit",
+            "interface vlan-interface 10",
+            "ip address 10.1.1.1 255.255.255.0",
+            "local-proxy-arp enable",
+            "quit",
+            "vlan 2",
+            "port gigabitethernet 1/0/1 gigabitethernet 1/0/2",
+            "quit",
+            "vlan 3",
+            "port gigabitethernet 1/0/3 gigabitethernet 1/0/4",
+            "quit",
+            "vlan 5",
+            "port gigabitethernet 1/0/5 gigabitethernet 1/0/6",
+            "quit",
+            "vlan 10",
+            "supervlan",
+            "subvlan 2 3 5",
+            "quit",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "# 查看Super VLAN的相关信息，验证以上配置是否生效。\n<DeviceA> display supervlan\nSuper VLAN ID: 10\nSub-VLAN ID: 2-3 5\nVLAN ID: 10\nVLAN type: Static\nIt is a super VLAN.\nRoute interface: Configured\nIpv4 address: 10.1.1.1\nIpv4 subnet mask: 255.255.255.0\nDescription: VLAN 0010\nName: VLAN 0010\nTagged ports: None\nUntagged ports: None\nVLAN ID: 2\nVLAN type: Static\nIt is a sub-VLAN.\nRoute interface: Configured\nIpv4 address: 10.1.1.1\nIpv4 subnet mask: 255.255.255.0\nDescription: VLAN 0002\nName: VLAN 0002\nTagged ports: None\nUntagged ports:\nGigabitEthernet1/0/1\nGigabitEthernet1/0/2\nVLAN ID: 3\nVLAN type: Static\nIt is a sub-VLAN.\nRoute interface: Configured\nIpv4 address: 10.1.1.1\nIpv4 subnet mask: 255.255.255.0\nDescription: VLAN 0003\nName: VLAN 0003\nTagged ports: None\nUntagged ports:\nGigabitEthernet1/0/3\nGigabitEthernet1/0/4\nVLAN ID: 5\nVLAN type: Static\nIt is a sub-VLAN.\nRoute unterface: Configured\nIpv4 address: 10.1.1.1\nIpv4 subnet mask: 255.255.255.0\nDescription: VLAN 0005\nName: VLAN 0005\nTagged ports: None\nUntagged ports:\nGigabitEthernet1/0/5\nGigabitEthernet1/0/6",
+      "source_url": "https://www.h3c.com/cn/d_201906/1191659_30005_0.htm"
+    },
+    {
+      "id": "3.11.1",
+      "section_no": "3.11.1",
+      "title": "Private VLAN 配置举例（promiscuous模式）",
+      "requirement": "· Device B上的Primary VLAN 5包含上行端口GigabitEthernet1/0/5，并关联两个Secondary VLAN（VLAN 2和VLAN 3），其中，VLAN 2包含端口GigabitEthernet1/0/2，VLAN 3包含端口GigabitEthernet1/0/3。\n· Device C上的Primary VLAN 6包含上行端口GigabitEthernet1/0/5，并关联两个Secondary VLAN（VLAN 3和VLAN 4），其中，VLAN 3包含端口GigabitEthernet1/0/3，VLAN 4包含端口GigabitEthernet1/0/4。\n· 从Device A看，下接的Device B只有一个VLAN（VLAN 5），下接的Device C只有一个VLAN（VLAN 6）。",
+      "topology": "图3-2 组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "DeviceB",
+          "commands": [
+            "system-view",
+            "vlan 5",
+            "private-vlan primary",
+            "quit",
+            "vlan 2 to 3",
+            "vlan 5",
+            "private-vlan secondary 2 to 3",
+            "quit",
+            "interface gigabitethernet 1/0/5",
+            "port private-vlan 5 promiscuous",
+            "quit",
+            "interface gigabitethernet 1/0/2",
+            "port access vlan 2",
+            "port private-vlan host",
+            "quit",
+            "interface gigabitethernet 1/0/3",
+            "port access vlan 3",
+            "port private-vlan host",
+            "quit"
+          ]
+        },
+        {
+          "role": "DeviceC",
+          "commands": [
+            "system-view",
+            "vlan 6",
+            "private-vlan primary",
+            "quit",
+            "vlan 3 to 4",
+            "vlan 6",
+            "private-vlan secondary 3 to 4",
+            "quit",
+            "interface gigabitethernet 1/0/5",
+            "port private-vlan 6 promiscuous",
+            "quit",
+            "interface gigabitethernet 1/0/3",
+            "port access vlan 3",
+            "port private-vlan host",
+            "quit",
+            "interface gigabitethernet 1/0/4",
+            "port access vlan 4",
+            "port private-vlan host",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "# 显示Device B上的Private VLAN配置情况（Device C的显示结果类似，这里不再列出）。\n[DeviceB] display private-vlan\nPrimary VLAN ID: 5\nSecondary VLAN ID: 2-3\nVLAN ID: 5\nVLAN type: Static\nPrivate VLAN type: Primary\nRoute interface: Not configured\nDescription: VLAN 0005\nName: VLAN 0005\nTagged ports: None\nUntagged ports:\nGigabitEthernet1/0/2\nGigabitEthernet1/0/3\nGigabitEthernet1/0/5\nVLAN ID: 2\nVLAN type: Static\nPrivate VLAN type: Secondary\nRoute interface: Not configured\nDescription: VLAN 0002\nName: VLAN 0002\nTagged ports: None\nUntagged ports:\nGigabitEthernet1/0/2\nGigabitEthernet1/0/5\nVLAN ID: 3\nVLAN type: Static\nPrivate VLAN type: Secondary\nRoute interface: Not configured\nDescription: VLAN 0003\nName: VLAN 0003\nTagged Ports: None\nUntagged Ports:\nGigabitEthernet1/0/3\nGigabitEthernet1/0/5\n可以看到，工作在promiscuous模式的端口GigabitEthernet1/0/5和工作在host模式的端口GigabitEthernet1/0/2和GigabitEthernet1/0/3均以Untagged方式允许VLAN报文通过。",
+      "source_url": "https://www.h3c.com/cn/d_201906/1191659_30005_0.htm"
+    },
+    {
+      "id": "3.11.2",
+      "section_no": "3.11.2",
+      "title": "Private VLAN配置举例（trunk promiscuous模式）",
+      "requirement": "· Device B上的VLAN 5和VLAN 10为Primary VLAN，其上行端口GigabitEthernet1/0/1需要允许VLAN 5和VLAN 10的报文携带VLAN Tag通过。\n· Device B的下行端口GigabitEthernet1/0/2允许Secondary VLAN 2通过，GigabitEthernet1/0/3允许Secondary VLAN 3通过，Secondary VLAN 2、3映射到Primary VLAN 5。\n· Device B的下行端口GigabitEthernet1/0/4允许Secondary VLAN 6通过，GigabitEthernet1/0/5允许Secondary VLAN 8通过，Secondary VLAN 6、8映射到Primary VLAN 10。\n· 从Device A看，下接的Device B只有VLAN 5和VLAN 10。",
+      "topology": "图3-3 组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "DeviceB",
+          "commands": [
+            "system-view",
+            "vlan 5",
+            "private-vlan primary",
+            "quit",
+            "vlan 10",
+            "private-vlan primary",
+            "quit",
+            "vlan 2 to 3",
+            "vlan 6",
+            "quit",
+            "vlan 8",
+            "quit",
+            "vlan 5",
+            "private-vlan secondary 2 to 3",
+            "quit",
+            "vlan 10",
+            "private-vlan secondary 6 8",
+            "quit",
+            "interface gigabitethernet 1/0/1",
+            "port private-vlan 5 10 trunk promiscuous",
+            "quit",
+            "interface gigabitethernet 1/0/2",
+            "port access vlan 2",
+            "port private-vlan host",
+            "quit",
+            "interface gigabitethernet 1/0/3",
+            "port access vlan 3",
+            "port private-vlan host",
+            "quit",
+            "interface gigabitethernet 1/0/4",
+            "port access vlan 6",
+            "port private-vlan host",
+            "quit",
+            "interface gigabitethernet 1/0/5",
+            "port access vlan 8",
+            "port private-vlan host",
+            "quit"
+          ]
+        },
+        {
+          "role": "DeviceA",
+          "commands": [
+            "vlan 5",
+            "quit",
+            "vlan 10",
+            "quit",
+            "interface gigabitethernet 1/0/1",
+            "port link-type hybrid",
+            "port hybrid vlan 5 10 tagged",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "# 显示Device B上的Primary VLAN 5配置情况（Primary VLAN 10的显示结果类似，这里不再列出）。\n[DeviceB] display private-vlan 5\nPrimary VLAN ID: 5\nSecondary VLAN ID: 2-3\nVLAN ID: 5\nVLAN type: Static\nPrivate VLAN type: Primary\nRoute interface: Not configured\nDescription: VLAN 0005\nName: VLAN 0005\nTagged ports:\nGigabitEthernet1/0/1\nUntagged ports:\nGigabitEthernet1/0/2\nGigabitEthernet1/0/3\nVLAN ID: 2\nVLAN type: Static\nPrivate VLAN type: Secondary\nRoute interface: Not configured\nDescription: VLAN 0002\nName: VLAN 0002\nTagged ports:\nGigabitEthernet1/0/1\nUntagged ports:\nGigabitEthernet1/0/2\nVLAN ID: 3\nVLAN type: Static\nPrivate VLAN type: Secondary\nRoute interface: Not configured\nDescription: VLAN 0003\nName: VLAN 0003\nTagged ports:\nGigabitEthernet1/0/1\nUntagged ports:\nGigabitEthernet1/0/3\n可以看到，工作在trunk promiscuous模式的端口GigabitEthernet1/0/1以Tagged方式允许VLAN报文通过，工作在host模式的端口GigabitEthernet1/0/2和GigabitEthernet1/0/3以Untagged方式允许VLAN报文通过。",
+      "source_url": "https://www.h3c.com/cn/d_201906/1191659_30005_0.htm"
+    },
+    {
+      "id": "3.11.3",
+      "section_no": "3.11.3",
+      "title": "Private VLAN 配置举例（trunk promiscuous & trunk secondary模式）",
+      "requirement": "· Device A上的VLAN 10和VLAN 20为Primary VLAN，上行端口GigabitEthernet1/0/5需要允许VLAN 10和VLAN 20的报文携带VLAN Tag通过。\n· Device A上的VLAN 11、12、21、22为Secondary VLAN，下行端口GigabitEthernet1/0/2允许Secondary VLAN 11、21的报文携带VLAN Tag通过，下行端口GigabitEthernet1/0/1允许Secondary VLAN 22通过，下行端口GigabitEthernet1/0/3允许Secondary VLAN 12通过。\n· Secondary VLAN 11、12映射到Primary VLAN 10；Secondary VLAN 21、22映射到Primary VLAN 20。",
+      "topology": "图3-4 组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "DeviceA",
+          "commands": [
+            "system-view",
+            "vlan 10",
+            "private-vlan primary",
+            "quit",
+            "vlan 20",
+            "private-vlan primary",
+            "quit",
+            "vlan 11 to 12",
+            "vlan 21 to 22",
+            "vlan 10",
+            "private-vlan secondary 11 12",
+            "quit",
+            "vlan 20",
+            "private-vlan secondary 21 22",
+            "quit",
+            "interface gigabitethernet 1/0/5",
+            "port private-vlan 10 20 trunk promiscuous",
+            "quit",
+            "interface gigabitethernet 1/0/1",
+            "port access vlan 22",
+            "port private-vlan host",
+            "quit",
+            "interface gigabitethernet 1/0/3",
+            "port access vlan 12",
+            "port private-vlan host",
+            "quit",
+            "interface gigabitethernet 1/0/2",
+            "port private-vlan 11 21 trunk secondary",
+            "quit"
+          ]
+        },
+        {
+          "role": "DeviceB",
+          "commands": [
+            "system-view",
+            "vlan 11",
+            "quit",
+            "vlan 21",
+            "quit",
+            "interface gigabitethernet 1/0/2",
+            "port link-type hybrid",
+            "port hybrid vlan 11 21 tagged",
+            "quit",
+            "interface gigabitethernet 1/0/3",
+            "port access vlan 11",
+            "quit",
+            "interface gigabitethernet 1/0/4",
+            "port access vlan 21",
+            "quit"
+          ]
+        },
+        {
+          "role": "DeviceC",
+          "commands": [
+            "system-view",
+            "vlan 10",
+            "quit",
+            "vlan 20",
+            "quit",
+            "interface gigabitethernet 1/0/5",
+            "port link-type hybrid",
+            "port hybrid vlan 10 20 tagged",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "# 显示Device A上Primary VLAN 10的配置情况（Primary VLAN 20的显示结果类似，这里不再列出）。\n[DeviceA] display private-vlan 10\nPrimary VLAN ID: 10\nSecondary VLAN ID: 11-12\nVLAN ID: 10\nVLAN type: Static\nPrivate-vlan type: Primary\nRoute interface: Not configured\nDescription: VLAN 0010\nName: VLAN 0010\nTagged ports:\nGigabitEthernet1/0/2\nGigabitEthernet1/0/5\nUntagged ports:\nGigabitEthernet1/0/3\nVLAN ID: 11\nVLAN type: Static\nPrivate-vlan type: Secondary\nRoute interface: Not configured\nDescription: VLAN 0011\nName: VLAN 0011\nTagged ports:\nGigabitEthernet1/0/2\nGigabitEthernet1/0/5\nUntagged ports: None\nVLAN ID: 12\nVLAN type: Static\nPrivate-vlan type: Secondary\nRoute interface: Not configured\nDescription: VLAN 0012\nName: VLAN 0012\nTagged ports:\nGigabitEthernet1/0/5\nUntagged ports:\nGigabitEthernet1/0/3\n可以看到，工作在trunk promiscuous模式的端口GigabitEthernet1/0/5和工作在trunk secondary模式的端口GigabitEthernet1/0/2以Tagged方式允许VLAN报文通过，工作在host模式的端口GigabitEthernet1/0/3以Untagged方式允许VLAN报文通过。",
+      "source_url": "https://www.h3c.com/cn/d_201906/1191659_30005_0.htm"
+    },
+    {
+      "id": "3.11.4",
+      "section_no": "3.11.4",
+      "title": "Secondary VLAN 间三层互通配置举例",
+      "requirement": "· Device A上的VLAN 10为Primary VLAN，包含上行端口GigabitEthernet1/0/1并关联两个Secondary VLAN（VLAN 2和VLAN 3），VLAN 2包含端口GigabitEthernet1/0/2，VLAN 3包含端口GigabitEthernet1/0/3。VLAN接口10的IP地址为192.168.1.1/24。\n· 实现各Secondary VLAN间二层隔离和三层互通。",
+      "topology": "图3-5 组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "DeviceA",
+          "commands": [
+            "system-view",
+            "vlan 10",
+            "private-vlan primary",
+            "quit",
+            "vlan 2 to 3",
+            "vlan 10",
+            "private-vlan secondary 2 3",
+            "quit",
+            "interface gigabitethernet 1/0/1",
+            "port private-vlan 10 promiscuous",
+            "quit",
+            "interface gigabitethernet 1/0/2",
+            "port access vlan 2",
+            "port private-vlan host",
+            "quit",
+            "interface gigabitethernet 1/0/3",
+            "port access vlan 3",
+            "port private-vlan host",
+            "quit",
+            "interface vlan-interface 10",
+            "private-vlan secondary 2 3",
+            "ip address 192.168.1.1 255.255.255.0",
+            "local-proxy-arp enable",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "# 查看Private VLAN 10的相关信息，验证以上配置是否生效。\n[DeviceA] display private-vlan 10\nPrimary VLAN ID: 10\nSecondary VLAN ID: 2-3\nVLAN ID: 10\nVLAN type: Static\nPrivate VLAN type: Primary\nRoute interface: Configured\nIPv4 address: 192.168.1.1\nIPv4 subnet mask: 255.255.255.0\nDescription: VLAN 0010\nName: VLAN 0010\nTagged ports: None\nUntagged ports:\nGigabitEthernet1/0/1\nGigabitEthernet1/0/2\nGigabitEthernet1/0/3\nVLAN ID: 2\nVLAN type: Static\nPrivate VLAN type: Secondary\nRoute interface: Configured\nIPv4 address: 192.168.1.1\nIPv4 subnet mask: 255.255.255.0\nDescription: VLAN 0002\nName: VLAN 0002\nTagged ports: None\nUntagged ports:\nGigabitEthernet1/0/1\nGigabitEthernet1/0/2\nVLAN ID: 3\nVLAN type: Static\nPrivate VLAN type: Secondary\nRoute interface: Configured\nIPv4 address: 192.168.1.1\nIPv4 subnet mask: 255.255.255.0\nDescription: VLAN 0003\nName: VLAN 0003\nTagged ports: None\nUntagged ports:\nGigabitEthernet1/0/1\nGigabitEthernet1/0/3\n可以看到，Secondary VLAN 2和Secondary VLAN 3的Route interface字段都显示为Configured，说明Secondary VLAN 2与Secondary VLAN 3间已配置三层互通。",
+      "source_url": "https://www.h3c.com/cn/d_201906/1191659_30005_0.htm"
+    },
+    {
+      "id": "4.8.1",
+      "section_no": "4.8.1",
+      "title": "自动模式下Voice VLAN 的配置举例",
+      "requirement": "· IP phone A的MAC地址为0011-1100-0001，下行连接PC A（MAC地址为0022-1100-0002），上行连接到Device A的GigabitEthernet1/0/1端口。\n· IP phone B的MAC地址为0011-2200-0001，下行连接PC B（MAC地址为0022-2200-0002），上行连接到Device A的GigabitEthernet1/0/2端口。\n· Device A使用Voice VLAN 2传输IP phone A产生的语音报文；使用Voice VLAN 3传输IP phone B产生的语音报文。\n· Device A的端口GigabitEthernet1/0/1和GigabitEthernet1/0/2工作在自动模式，如果它们在30分钟内没有收到语音流，就将相应的Voice VLAN老化。",
+      "topology": "图4-4 配置自动模式下Voice VLAN组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "DeviceA",
+          "commands": [
+            "system-view",
+            "vlan 2 to 3",
+            "voice-vlan aging 30",
+            "voice-vlan security enable",
+            "voice-vlan mac-address 0011-1100-0001 mask ffff-ff00-0000 description IP phone A",
+            "voice-vlan mac-address 0011-2200-0001 mask ffff-ff00-0000 description IP phone B",
+            "interface gigabitethernet 1/0/1",
+            "port link-type hybrid",
+            "voice-vlan mode auto",
+            "voice-vlan 2 enable",
+            "quit",
+            "interface gigabitethernet 1/0/2",
+            "port link-type hybrid",
+            "voice-vlan mode auto",
+            "voice-vlan 3 enable",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "# 显示当前系统支持的OUI地址、OUI地址掩码和描述信息。\n[DeviceA] display voice-vlan mac-address\nOUI Address Mask Description\n0001-e300-0000 ffff-ff00-0000 Siemens phone\n0003-6b00-0000 ffff-ff00-0000 Cisco phone\n0004-0d00-0000 ffff-ff00-0000 Avaya phone\n000f-e200-0000 ffff-ff00-0000 H3C Aolynk phone\n0011-1100-0000 ffff-ff00-0000 IP phone A\n0011-2200-0000 ffff-ff00-0000 IP phone B\n0060-b900-0000 ffff-ff00-0000 Philips/NEC phone\n00d0-1e00-0000 ffff-ff00-0000 Pingtel phone\n00e0-7500-0000 ffff-ff00-0000 Polycom phone\n00e0-bb00-0000 ffff-ff00-0000 3Com phone\n# 显示当前Voice VLAN的状态。\n[DeviceA] display voice-vlan state\nCurrent voice VLANs: 2\nVoice VLAN security mode: Security\nVoice VLAN aging time: 30 minutes\nVoice VLAN enabled ports and their modes:\nPort VLAN Mode CoS DSCP\nGE1/0/1 2 Auto 6 46\nGE1/0/2 3 Auto 6 46",
+      "source_url": "https://www.h3c.com/cn/d_201906/1191659_30005_0.htm"
+    },
+    {
+      "id": "4.8.2",
+      "section_no": "4.8.2",
+      "title": "手动模式下Voice VLAN 的配置举例",
+      "requirement": "· IP Phone A接入Device A的Hybrid类型端口GigabitEthernet1/0/1。IP Phone A发出的报文为Untagged报文。\n· Device A上VLAN 2为Voice VLAN。\n· 手工将Device A的端口GigabitEthernet1/0/1工作加入Voice VLAN，其PVID为VLAN 2，添加OUI地址0011-2200-0000，使该端口专用于传输语音报文。",
+      "topology": "图4-5 配置手动模式下Voice VLAN组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "DeviceA",
+          "commands": [
+            "system-view",
+            "voice-vlan security enable",
+            "voice-vlan mac-address 0011-2200-0001 mask ffff-ff00-0000 description test",
+            "vlan 2",
+            "quit",
+            "interface gigabitethernet 1/0/1",
+            "undo voice-vlan mode auto",
+            "port link-type hybrid",
+            "port hybrid pvid vlan 2",
+            "port hybrid vlan 2 untagged",
+            "voice-vlan 2 enable",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "# 显示当前系统支持的OUI地址、OUI地址掩码和描述信息。\n[DeviceA] display voice-vlan mac-address\nOUI Address Mask Description\n0001-e300-0000 ffff-ff00-0000 Siemens phone\n0003-6b00-0000 ffff-ff00-0000 Cisco phone\n0004-0d00-0000 ffff-ff00-0000 Avaya phone\n000f-e200-0000 ffff-ff00-0000 H3C Aolynk phone\n0011-2200-0000 ffff-ff00-0000 test\n0060-b900-0000 ffff-ff00-0000 Philips/NEC phone\n00d0-1e00-0000 ffff-ff00-0000 Pingtel phone\n00e0-7500-0000 ffff-ff00-0000 Polycom phone\n00e0-bb00-0000 ffff-ff00-0000 3Com phone\n# 显示当前Voice VLAN的状态。\n[DeviceA] display voice-vlan state\nCurrent voice VLANs: 1\nVoice VLAN security mode: Security\nVoice VLAN aging time: 1440 minutes\nVoice VLAN enabled ports and their modes:\nPort VLAN Mode CoS DSCP\nGE1/0/1 2 Manual 6 46",
+      "source_url": "https://www.h3c.com/cn/d_201906/1191659_30005_0.htm"
+    }
+  ]
+}

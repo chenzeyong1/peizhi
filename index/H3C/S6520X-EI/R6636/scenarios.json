@@ -1,0 +1,1815 @@
+{
+  "meta": {
+    "model": "S6520X-EI",
+    "version": "R6636",
+    "kind": "cg",
+    "generated_at": "2026-06-03T10:22:34.244595+08:00",
+    "total_scenarios": 40,
+    "chapters_with_scenarios": 16
+  },
+  "scenarios": [
+    {
+      "id": "02.1.11.1",
+      "section_no": "1.11.1",
+      "title": "Telnet 用户的本地用户角色授权配置举例",
+      "requirement": "如 图1-1 所示，Telnet用户主机与Switch相连，需要实现Switch对Telnet用户进行本地认证并授权用户角色。Telnet用户的登录用户名为user1@bbb，认证通过后被授权的用户角色为role1。\nrole1具有如下用户权限：\n· 允许用户执行所有特性中读类型的命令；\n· 允许用户执行创建VLAN以及进入VLAN视图后的相关命令，并只具有操作VLAN 10～VLAN 20的权限。",
+      "topology": "图1-1 Telnet 用户本地认证/授权配置组网图",
+      "approach": "",
+      "steps": [
+        {
+          "role": "Switch",
+          "commands": [
+            "system-view",
+            "interface vlan-interface 2",
+            "ip address 192.168.1.70 255.255.255.0",
+            "quit",
+            "telnet server enable",
+            "line vty 0 63",
+            "authentication-mode scheme",
+            "quit",
+            "domain bbb",
+            "authentication login local",
+            "authorization login local",
+            "quit",
+            "role name role1",
+            "rule 1 permit read feature",
+            "rule 2 permit command system-view ; vlan *",
+            "vlan policy deny",
+            "permit vlan 10 to 20",
+            "quit",
+            "quit",
+            "local-user user1 class manage",
+            "password simple 123456TESTplat&!",
+            "service-type telnet",
+            "authorization-attribute user-role role1",
+            "undo authorization-attribute user-role network-operator",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "用户向Switch发起Telnet连接，在Telnet客户端按照提示输入用户名user1@bbb及正确的密码后，可成功登录Switch，并被授予用户角色role1，具有相应的命令行执行权限。\n可通过如下步骤验证用户的权限：\n· 可操作VLAN 10～VLAN 20。（以创建VLAN 10为例）\n<Switch> system-view\n[Switch] vlan 10\n[Switch-vlan10] quit\n· 不能操作其它VLAN。（以创建VLAN 30为例）\n[Switch] vlan 30\nPermission denied.\n· 可执行所有特性中读类型的命令。（以 display clock 为例）\n[Switch] display clock\n09:31:56.258 UTC Sat 01/01/2017\n[Switch] quit\n· 不能执行特性中写类型和执行类型的命令。\n<Switch> debugging role all\nPermission denied.\n<Switch> ping 192.168.1.58\nPermission denied.",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124506_30005_0.htm",
+      "chapter_no": "02",
+      "chapter_title": "RBAC配置"
+    },
+    {
+      "id": "02.1.11.2",
+      "section_no": "1.11.2",
+      "title": "Telnet 用户的RADIUS用户角色授权配置举例",
+      "requirement": "如 图1-2 所示，Telnet用户主机与Switch相连，Switch与一台RADIUS服务器相连，需要实现RADIUS服务器对登录Switch的Telnet用户进行认证和授权。\n· 由一台FreeRadius服务器（IP地址为10.1.1.1/24）担当认证/授权RADIUS服务器的职责；\n· Switch与RADIUS服务器交互报文时使用的共享密钥为expert，认证端口号为1812；\n· Switch向RADIUS服务器发送的用户名携带域名；\n· Telnet用户登录Switch时使用RADIUS服务器上配置的用户名hello @ bbb以及密码进行认证，认证通过后被授权的用户角色为role2。\nrole2具有如下用户权限：\n· 允许用户执行ISP视图下的所有命令；\n· 允许用户执行ARP和RADIUS特性中读和写类型的命令；\n· 禁止用户执行ACL特性中读类型的命令；\n· 允许用户执行创建VLAN以及进入VLAN视图后的相关命令，并只具有操作VLAN 1～VLAN 20的权限；\n· 允许用户执行进入接口视图以及接口视图下的相关命令，并具有操作接口Ten-GigabitEthernet1/0/1～Ten-GigabitEthernet1/0/4的权限。",
+      "topology": "图1-2 Telnet 用户RADIUS认证/授权配置组网图",
+      "approach": "",
+      "steps": [
+        {
+          "role": "Switch",
+          "commands": [
+            "system-view",
+            "interface vlan-interface 2",
+            "ip address 192.168.1.70 255.255.255.0",
+            "quit",
+            "interface vlan-interface 3",
+            "ip address 10.1.1.2 255.255.255.0",
+            "quit",
+            "telnet server enable",
+            "line vty 0 63",
+            "authentication-mode scheme",
+            "quit",
+            "radius scheme rad",
+            "primary authentication 10.1.1.1 1812",
+            "key authentication simple expert",
+            "quit",
+            "domain bbb",
+            "authentication login radius-scheme rad",
+            "authorization login radius-scheme rad",
+            "accounting login none",
+            "quit",
+            "role feature-group name fgroup1",
+            "feature arp",
+            "feature radius",
+            "quit",
+            "role name role2",
+            "rule 1 permit command system-view ; domain *",
+            "rule 2 permit read write feature-group fgroup1",
+            "rule 3 deny read feature acl",
+            "rule 4 permit command system-view ; vlan *",
+            "rule 5 permit command system-view ; interface *",
+            "vlan policy deny",
+            "permit vlan 1 to 20",
+            "quit",
+            "interface policy deny",
+            "permit interface ten-gigabitethernet 1/0/1 to ten-gigabitethernet 1/0/4",
+            "quit",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "用户向Switch发起Telnet连接，在Telnet客户端按照提示输入用户名hello@bbb及正确的密码后，可成功登录Switch，并被授予用户角色role2，具有相应的命令行执行权限。\n可通过如下命令验证用户的权限：\n· 可执行ISP视图下所有的命令。\n<Switch> system-view\n[Switch] domain abc\n[Switch-isp-abc] authentication login radius-scheme abc\n[Switch-isp-abc] quit\n· 可执行RADIUS特性中读和写类型的命令。（ARP特性同，此处不再举例）\n[Switch] radius scheme rad\n[Switch-radius-rad] primary authentication 2.2.2.2\n[Switch-radius-rad] display radius scheme rad\nRADIUS方案的显示信息此处略。\n· 可操作VLAN 1～VLAN 20。（以创建VLAN 10、VLAN 30为例）\n[Switch] vlan 10\n[Switch-vlan10] quit\n[Switch] vlan 30\nPermission denied.\n· 可操作接口Ten-GigabitEthernet1/0/1～Ten-GigabitEthernet1/0/4。（以接口Ten-GigabitEthernet1/0/2、Ten-GigabitEthernet1/0/5为例）\n[Switch] vlan 10\n# 将接口Ten-GigabitEthernet1/0/2加入到VLAN 10。\n[Switch-vlan10] port ten-gigabitethernet 1/0/2\n# 将接口Ten-GigabitEthernet1/0/5加入到VLAN 10。\n[Switch-vlan10] port ten-gigabitethernet 1/0/5\nPermission denied.",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124506_30005_0.htm",
+      "chapter_no": "02",
+      "chapter_title": "RBAC配置"
+    },
+    {
+      "id": "02.1.11.3",
+      "section_no": "1.11.3",
+      "title": "Telnet 用户的HWTACACS用户角色切换认证配置举例",
+      "requirement": "如 图1-3 所示，Telnet用户主机与Switch直接相连，Switch与一台HWTACACS服务器相连，需要配置Switch实现对登录Switch的Telnet用户进行用户角色切换认证。具体要求如下：\nTelnet用户登录Switch时进行HWTACACS认证，登录后被授予用户角色level-0，当进行level-0～level3之间的任意用户角色切换或切换到network-admin用户角色时，首先使用HWTACACS认证，若AAA配置无效或者HWTACACS服务器没有响应则转为 local 认证。",
+      "topology": "图1-3 Telnet 用户远端HWTACACS用户角色切换认证配置组网图",
+      "approach": "在交换机上的配置思路如下：\n(1) 配置Telnet用户登录采用AAA认证方式（ scheme ），并且使用AAA中的HWTACACS认证。\n¡ 创建ISP域bbb，配置Telnet用户登录时认证方法为HWTACACS方案hwtac和授权方法为HWTACACS方案hwtac。\n¡ 在HWTACACS server上需要添加Telnet用户登录密码及登录后的用户角色。\n(2) Telnet用户进行用户角色切换时，首先使用HWTACACS认证，若AAA配置无效或者HWTACACS服务器没有响应则转为本地认证。\n¡ 配置用户角色切换认证方式为 scheme local 。\n¡ 配置HWTACACS方案hwtac，指定HWTACACS服务器IP地址及与其进行交互的相关参数（HWTACACS协议报文交互时使用的共享密钥，Switch发送给HWTACACS服务器的用户名不带域名）。在ISP域bbb下配置用户角色切换认证方法为hwtac。\n¡ 配置采用本地认证方式时的用户角色切换密码。\n在HWTACACS server上需要添加用于用户角色切换认证的用户名和密码。",
+      "steps": [
+        {
+          "role": "Switch",
+          "commands": [
+            "system-view",
+            "interface vlan-interface 2",
+            "ip address 192.168.1.70 255.255.255.0",
+            "quit",
+            "interface vlan-interface 3",
+            "ip address 10.1.1.2 255.255.255.0",
+            "quit",
+            "telnet server enable",
+            "line vty 0 63",
+            "authentication-mode scheme",
+            "quit",
+            "super authentication-mode scheme local",
+            "hwtacacs scheme hwtac",
+            "primary authentication 10.1.1.1 49",
+            "primary authorization 10.1.1.1 49",
+            "key authentication simple expert",
+            "key authorization simple expert",
+            "user-name-format without-domain",
+            "quit",
+            "domain bbb",
+            "authentication login hwtacacs-scheme hwtac",
+            "authorization login hwtacacs-scheme hwtac",
+            "accounting login none",
+            "authentication super hwtacacs-scheme hwtac",
+            "quit",
+            "super password role level-3 simple 654321TESTplat&!",
+            "super password role network-admin simple 654321TESTplat&!",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "(1) Telnet用户建立与Switch的连接\n在Telnet客户端按照提示输入用户名test@bbb及密码123456TESTplat&!，即可成功登录Switch，且只能访问指定权限的命令。\n<Switch> telnet 192.168.1.70\nTrying 192.168.1.70 ...\nPress CTRL+K to abort\nConnected to 192.168.1.70 ...\nlogin: test@bbb\nPassword:\n******************************************************************************\n* Copyright (c) 2004-2017 New H3C Technologies Co., Ltd. All rights reserved.*\n* Without the owner's prior written consent, *\n* no decompiling or reverse-engineering shall be allowed. *\n******************************************************************************\n<Switch>?\nUser view commands:\nping Ping function\nquit Exit from current command view\nssh2 Establish a secure shell client connection\nsuper Switch to a user role\nsystem-view Enter the System View\ntelnet Establish a telnet connection\ntracert Tracert function\n<Switch>\n(2) 切换用户角色\n# 在当前的用户线下执行切换到用户角色level-3的命令，按照提示输入HWTACACS用户角色切换认证密码enabpass，若认证成功即可将当前Telnet用户的角色切换到level-3。\n<Switch> super level-3\nUsername: test@bbb\nPassword: <——此处需输入HWTACACS用户角色切换认证密码\nUser privilege role is level-3, and only those commands that authorized to the role can be used.\n若ACS服务器无响应，按照提示输入本地用户角色切换认证密码654321TESTplat&!，若认证成功即可将当前Telnet用户的角色切换到level-3。\n<Switch> super level-3\nUsername: test@bbb\nPassword: <——此处需输入HWTACACS用户角色切换认证密码\nInvalid configuration or no response from the authentication server.\nChange authentication mode to local.\nPassword: <——此处需输入本地用户角色切换认证密码\nUser privilege role is level-3, and only those commands that authorized to the role can be used.\n切换到用户角色level-0、level-1、level2、network-admin的过程同上。",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124506_30005_0.htm",
+      "chapter_no": "02",
+      "chapter_title": "RBAC配置"
+    },
+    {
+      "id": "02.1.11.4",
+      "section_no": "1.11.4",
+      "title": "Telnet 用户的RADIUS用户角色切换认证配置举例",
+      "requirement": "如 图1-6 所示，Telnet用户主机与Switch直接相连，Switch与一台RADIUS服务器相连，需要配置Switch实现对登录Switch的Telnet用户进行用户级别切换认证。具体要求如下：\nTelnet用户登录Switch时进行RADIUS认证，登录后被授予用户角色level-0，当切换到非level- n （本例切换到角色network-admin）的用户角色时，首先使用RADIUS认证，若AAA配置无效或者RADIUS服务器没有响应则转为 local 认证。",
+      "topology": "图1-6 Telnet 用户远端RADIUS用户角色切换认证配置组网图",
+      "approach": "在Switch上的配置思路如下：\n(1) 配置Telnet用户登录采用AAA认证方式（ scheme ），并且使用AAA中的RADIUS认证。\n¡ 创建ISP域bbb，配置Telnet用户登录时认证方法为RADIUS方案radius和授权方法为RADIUS方案radius。\n¡ 在RADIUS server上需要添加Telnet用户登录密码及登录后的用户角色。\n(2) Telnet用户进行用户角色切换时，首先使用RADIUS认证，若AAA配置无效或者RADIUS服务器没有响应则转为本地认证。\n¡ 配置用户角色切换认证方式为 scheme local 。\n¡ 配置RADIUS方案radius，指定RADIUS服务器IP地址及与其进行交互的相关参数（RADIUS协议报文交互时使用的共享密钥，Switch发送给RADIUS服务器的用户名不带域名）。在ISP域bbb下配置用户角色切换认证方法为RADIUS方案radius。\n¡ 配置采用本地认证方式时的用户角色切换密码。\n在RADIUS server上需要添加用于用户角色切换认证的用户名“$enab0$”和密码。",
+      "steps": [
+        {
+          "role": "Switch",
+          "commands": [
+            "system-view",
+            "interface vlan-interface 2",
+            "ip address 192.168.1.70 255.255.255.0",
+            "quit",
+            "interface vlan-interface 3",
+            "ip address 10.1.1.2 255.255.255.0",
+            "quit",
+            "telnet server enable",
+            "line vty 0 15",
+            "authentication-mode scheme",
+            "quit",
+            "super authentication-mode scheme local",
+            "radius scheme radius",
+            "primary authentication 10.1.1.1 key simple expert",
+            "user-name-format without-domain",
+            "quit",
+            "domain bbb",
+            "authentication login radius-scheme radius",
+            "authorization login radius-scheme radius",
+            "accounting login none",
+            "authentication super radius-scheme radius",
+            "quit",
+            "super password role network-admin simple abcdef654321TESTplat&!",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "(1) Telnet用户建立与Switch的连接\n在Telnet客户端按照提示输入用户名test@bbb及密码123456TESTplat&!，即可成功登录Switch，且只能访问指定权限的命令。\n<Switch> telnet 192.168.1.70\nTrying 192.168.1.70 ...\nPress CTRL+K to abort\nConnected to 192.168.1.70...\nlogin: test@bbb\nPassword:\n******************************************************************************\n* Copyright (c) 2004-2017 New H3C Technologies Co., Ltd. All rights reserved.*\n* Without the owner's prior written consent, *\n* no decompiling or reverse-engineering shall be allowed. *\n******************************************************************************\n<Switch>?\nUser view commands:\nping Ping function\nquit Exit from current command view\nssh2 Establish a secure shell client connection\nsuper Switch to a user role\nsystem-view Enter the System View\ntelnet Establish a telnet connection\ntracert Tracert function\n<Switch>\n(2) 切换用户角色\n# 在当前的用户线下执行切换到用户角色network-admin的命令，按照提示输入RADIUS用户角色切换认证密码123456，若认证成功即可将当前Telnet用户的角色切换到network-admin。\n<Switch> super network-admin\nUsername: test@bbb\nPassword: <——此处需输入RADIUS用户角色切换认证密码\nUser privilege role is network-admin, and only those commands that authorized to the role can be used.\n若ACS服务器无响应，按照提示输入本地用户角色切换认证密码abcdef654321TESTplat&!，若认证成功即可将当前Telnet用户的角色切换到network-admin。\n<Switch> super network-admin\nUsername: test@bbb\nPassword: <——此处需输入RADIUS用户角色切换认证密码\nInvalid configuration or no response from the authentication server.\nChange authentication mode to local.\nPassword: <——此处需输入本地用户角色切换认证密码\nUser privilege role is network-admin, and only those commands that authorized to the role can be used.",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124506_30005_0.htm",
+      "chapter_no": "02",
+      "chapter_title": "RBAC配置"
+    },
+    {
+      "id": "03.4.13.1",
+      "section_no": "4.13.1",
+      "title": "使用HTTP 方式登录设备典型配置举例",
+      "requirement": "PC与设备通过IP网络相连且路由可达，PC和设备Vlan-interface1的IP地址分别为192.168.101.99/24和192.168.100.99/24。",
+      "topology": "图4-1 配置HTTP方式登录组网图",
+      "approach": "",
+      "steps": [
+        {
+          "role": "Device",
+          "commands": [
+            "system-view",
+            "local-user admin",
+            "service-type http",
+            "authorization-attribute user-role network-admin",
+            "password simple hello12345",
+            "quit",
+            "ip http enable"
+          ]
+        }
+      ],
+      "verification": "",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124507_30005_0.htm",
+      "chapter_no": "03",
+      "chapter_title": "登录设备配置"
+    },
+    {
+      "id": "03.4.13.2",
+      "section_no": "4.13.2",
+      "title": "使用HTTPS 方式登录设备典型配置举例（采用Windows 2003 server CA服务器）",
+      "requirement": "用户可以通过Web页面访问和控制设备。为了防止非法用户访问和控制设备，提高设备管理的安全性，设备要求用户以HTTPS的方式登录Web页面，利用SSL协议实现用户身份验证，并保证传输的数据不被窃听和篡改。\n为了满足上述需求，需要进行如下配置：\n· 配置Device作为HTTPS服务器，并为Device申请证书。\n· 为HTTPS客户端Host申请证书，以便Device验证其身份。\n其中，负责为Device和Host颁发证书的CA（Certificate Authority，证书颁发机构）名称为new-ca。",
+      "topology": "图4-2 HTTPS配置组网图\n3. 配置限制和指导\n采用Windows 2003 server CA服务器为Device和Host颁发证书，用户在使用HTTPS协议访问设备时，用户的浏览器上将会弹出安全风险提示，用户能够接受此种身份验证方式带来的安全风险，可选择忽略此提示，继续浏览网页。",
+      "approach": "",
+      "steps": [
+        {
+          "role": "Device",
+          "commands": [
+            "system-view",
+            "pki entity en",
+            "common-name http-server1",
+            "fqdn ssl.security.com",
+            "quit",
+            "pki domain 1",
+            "ca identifier new-ca",
+            "certificate request url http://10.1.2.2/certsrv/mscep/mscep.dll",
+            "certificate request from ra",
+            "certificate request entity en",
+            "public-key rsa general name hostkey length 1024",
+            "quit",
+            "public-key local create rsa",
+            "pki retrieve-certificate domain 1 ca",
+            "pki request-certificate domain 1",
+            "ssl server-policy myssl",
+            "pki-domain 1",
+            "client-verify enable",
+            "quit",
+            "pki certificate attribute-group mygroup1",
+            "attribute 1 issuer-name dn ctn new-ca",
+            "quit",
+            "pki certificate access-control-policy myacp",
+            "rule 1 permit mygroup1",
+            "quit",
+            "ip https ssl-server-policy myssl",
+            "ip https certificate access-control-policy myacp",
+            "ip https enable",
+            "local-user usera",
+            "password simple hello12345",
+            "service-type https",
+            "authorization-attribute user-role network-admin"
+          ]
+        }
+      ],
+      "verification": "",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124507_30005_0.htm",
+      "chapter_no": "03",
+      "chapter_title": "登录设备配置"
+    },
+    {
+      "id": "03.4.13.3",
+      "section_no": "4.13.3",
+      "title": "使用HTTPS 方式登录设备典型配置举例（用户已获取权威CA证书和本地证书）",
+      "requirement": "用户可以通过Web页面访问和控制设备。为了防止非法用户访问和控制设备，提高设备管理的安全性，要求用户以HTTPS的方式登录设备的Web页面。",
+      "topology": "图4-3 使用HTTPS方式登录设备典型配置组网图\n3. 配置限制和指导\n由于浏览器在校验HTTPS Web站点提供的本地证书时，会校验证书中的“主题备用名称”与当前访问站点的域名是否匹配。因此，用户在向CA申请本地证书时，必须按照申请时CA机构的提示，将“主题备用名称”配置为HTTPS站点对应的域名，这样才能保证用户在使用域名地址访问HTTPS站点时，Web页面的本地证书才能成功通过浏览器的验证。\n对于需要同时管理多台设备登录的场景，可以在向CA申请本地证书时申请通配符证书。比如，在申请本地证书时，将“主题备用名称”配置为“*.abc.com”，同时为需要管理的多台设备建立Web登录的IP地址与不同的域名（device1.abc.com、device2.abc.com…）之间的对应关系，可以实现管理员使用HTTPS方式登录任意一台想要访问的设备时，Web页面的本地证书能够成功通过浏览器的验证。",
+      "approach": "",
+      "steps": [
+        {
+          "role": "Device",
+          "commands": [
+            "system-view",
+            "pki domain aaa",
+            "undo crl check enable",
+            "public-key rsa general name abc",
+            "quit",
+            "pki import domain aaa pem ca filename ca.pem",
+            "pki import domain aaa pem local filename xyz.abc.com.cert.pem",
+            "ssl server-policy myssl",
+            "pki-domain aaa",
+            "quit",
+            "ip https ssl-server-policy myssl",
+            "ip https enable",
+            "local-user usera",
+            "password simple hello12345",
+            "service-type https",
+            "authorization-attribute user-role network-admin"
+          ]
+        }
+      ],
+      "verification": "在Host上打开IE浏览器，输入Device的Web页面的域名地址，即可打开Device的Web登录页面。在登录页面，输入用户名usera，密码hello12345，则可进入Device的Web配置页面，实现对Device的访问和控制。",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124507_30005_0.htm",
+      "chapter_no": "03",
+      "chapter_title": "登录设备配置"
+    },
+    {
+      "id": "07.1.6.1",
+      "section_no": "1.6.1",
+      "title": "通过重启方式升级启动软件包配置举例",
+      "requirement": "",
+      "topology": "图1-1 通过重启方式升级启动软件包配置举例组网图",
+      "approach": "",
+      "steps": [
+        {
+          "role": "Sysname",
+          "commands": [
+            "display version",
+            "copy boot.bin boot_backup.bin",
+            "copy system.bin system_backup.bin",
+            "boot-loader file boot flash:/boot_backup.bin system flash:/system_backup.bin slot 1 backup",
+            "boot-loader file boot flash:/boot_backup.bin system flash:/system_backup.bin slot 2 backup",
+            "tftp 2.2.2.2 get startup-a2105.ipe",
+            "boot-loader file flash:/startup-a2105.ipe slot 1 main",
+            "boot-loader file flash:/startup-a2105.ipe slot 2 main",
+            "display boot-loader",
+            "reboot"
+          ]
+        }
+      ],
+      "verification": "设备重启后，查看IRF使用的启动软件包的版本。\n<Sysname> display version",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124511_30005_0.htm",
+      "chapter_no": "07",
+      "chapter_title": "软件升级配置"
+    },
+    {
+      "id": "08.1.9.1",
+      "section_no": "1.9.1",
+      "title": "软件包兼容升级配置举例",
+      "requirement": "",
+      "topology": "图1-1 系统软件包升级组网图",
+      "approach": "",
+      "steps": [
+        {
+          "role": "Sysname",
+          "commands": [
+            "tftp 2.2.2.2 get boot-t0001016.bin",
+            "tftp 2.2.2.2 get system-t0001016.bin",
+            "tftp 2.2.2.2 get feature-t0001016.bin",
+            "display install active",
+            "display version comp-matrix file boot flash:/boot-t0001016.bin system flash:/system-t0001016.bin feature flash:/feature-t0001016.bin"
+          ]
+        },
+        {
+          "role": "Reboot",
+          "commands": [
+            "save",
+            "issu load file boot flash:/boot-t0001016.bin system flash:/system-t0001016.bin feature flash:/feature-t0001016.bin slot 2",
+            "display issu state",
+            "issu run switchover",
+            "display issu state",
+            "display install active"
+          ]
+        },
+        {
+          "role": "Mastersubordinateswitchover",
+          "commands": [
+            "display issu state",
+            "issu commit slot 1"
+          ]
+        }
+      ],
+      "verification": "",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124512_30005_0.htm",
+      "chapter_no": "08",
+      "chapter_title": "ISSU配置"
+    },
+    {
+      "id": "08.1.9.2",
+      "section_no": "1.9.2",
+      "title": "软件包不兼容升级配置举例",
+      "requirement": "",
+      "topology": "图1-2 系统软件包升级组网图",
+      "approach": "",
+      "steps": [
+        {
+          "role": "Sysname",
+          "commands": [
+            "tftp 2.2.2.2 get boot-t0001017.bin",
+            "tftp 2.2.2.2 get system-t0001017.bin",
+            "tftp 2.2.2.2 get feature-t0001017.bin",
+            "display install active",
+            "display version comp-matrix file boot flash:/boot-t0001017.bin system flash:/system-t0001017.bin feature flash:/feature-t0001017.bin",
+            "save",
+            "issu load file boot flash:/boot-t0001017.bin system flash:/system-t0001017.bin feature flash:/feature-t0001017.bin slot 2"
+          ]
+        },
+        {
+          "role": "Reboot",
+          "commands": [
+            "display issu state",
+            "issu run switchover"
+          ]
+        },
+        {
+          "role": "Mastersubordinateswitchover",
+          "commands": [
+            "display issu state",
+            "display install active"
+          ]
+        }
+      ],
+      "verification": "",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124512_30005_0.htm",
+      "chapter_no": "08",
+      "chapter_title": "ISSU配置"
+    },
+    {
+      "id": "08.1.9.3",
+      "section_no": "1.9.3",
+      "title": "软件包升级过程中回滚到升级前的版本配置举例",
+      "requirement": "",
+      "topology": "图1-3 系统软件包升级组网图",
+      "approach": "",
+      "steps": [
+        {
+          "role": "Sysname",
+          "commands": [
+            "tftp 2.2.2.2 get boot-t0001016.bin",
+            "tftp 2.2.2.2 get system-t0001016.bin",
+            "tftp 2.2.2.2 get feature-t0001016.bin",
+            "display install active",
+            "display version comp-matrix file boot flash:/boot-t0001016.bin system flash:/system-t0001016.bin feature flash:/feature-t0001016.bin"
+          ]
+        },
+        {
+          "role": "Reboot",
+          "commands": [
+            "save",
+            "issu load file boot flash:/boot-t0001016.bin system flash:/system-t0001016.bin feature flash:/feature-t0001016.bin slot 2",
+            "display issu state",
+            "issu run switchover"
+          ]
+        },
+        {
+          "role": "Mastersubordinateswitchover",
+          "commands": [
+            "display issu state",
+            "issu rollback",
+            "display issu state",
+            "display install active"
+          ]
+        }
+      ],
+      "verification": "",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124512_30005_0.htm",
+      "chapter_no": "08",
+      "chapter_title": "ISSU配置"
+    },
+    {
+      "id": "08.1.10.1",
+      "section_no": "1.10.1",
+      "title": "软件包升级配置举例",
+      "requirement": "",
+      "topology": "图1-4 Feature1软件包升级组网图",
+      "approach": "",
+      "steps": [
+        {
+          "role": "Sysname",
+          "commands": [
+            "tftp 2.2.2.2 get feature1-t0001016.ipe",
+            "install add flash:/feature1-t0001016.ipe flash:",
+            "display install active",
+            "install activate feature flash:/feature1-t0001016.bin slot 2 test"
+          ]
+        },
+        {
+          "role": "ServiceUpgrade",
+          "commands": [
+            "install activate feature flash:/feature1-t0001016.bin slot 1 test",
+            "install activate feature flash:/feature1-t0001016.bin slot 2",
+            "install activate feature flash:/feature1-t0001016.bin slot 1",
+            "display install active",
+            "install commit"
+          ]
+        }
+      ],
+      "verification": "",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124512_30005_0.htm",
+      "chapter_no": "08",
+      "chapter_title": "ISSU配置"
+    },
+    {
+      "id": "08.1.10.2",
+      "section_no": "1.10.2",
+      "title": "将软件包回滚到升级前的版本 配置举例",
+      "requirement": "",
+      "topology": "",
+      "approach": "",
+      "steps": [
+        {
+          "role": "Sysname",
+          "commands": [
+            "display install active",
+            "display install rollback",
+            "install rollback to original",
+            "display install active",
+            "install commit"
+          ]
+        }
+      ],
+      "verification": "",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124512_30005_0.htm",
+      "chapter_no": "08",
+      "chapter_title": "ISSU配置"
+    },
+    {
+      "id": "09.1.4.1",
+      "section_no": "1.4.1",
+      "title": "服务器自动配置举例（TFTP 方式）",
+      "requirement": "如 图1-2 所示，某公司下属两个部门：市场部门和研发部门，两个部门通过不同的网关设备连入网络。要求连接终端主机的设备Switch D、Switch E、Switch F和Switch G执行自动配置功能，启动后自动获取并执行配置文件，以实现：\n· 网络管理员能够通过Telnet方式登录、控制设备。\n· 登录设备时需要进行认证，且登录不同部门的设备使用的用户名和密码不能相同，以提供一定的安全保证。\n具体组网情况如下：\n· Switch A作为DHCP服务器，分别为市场部和研发部的主机分配IP地址和其他网络配置参数。\n· 网关Switch B和Switch C作为DHCP中继设备。\n· 一台运行TFTP管理软件的TFTP服务器上保存配置文件。",
+      "topology": "图1-2 服务器自动配置组网图（TFTP 方式）",
+      "approach": "",
+      "steps": [
+        {
+          "role": "SwitchA",
+          "commands": [
+            "system-view",
+            "vlan 2",
+            "port ten-gigabitethernet 1/0/1",
+            "quit",
+            "interface vlan-interface 2",
+            "ip address 192.168.1.42 24",
+            "quit",
+            "dhcp enable",
+            "interface vlan-interface 2",
+            "dhcp select server",
+            "quit",
+            "dhcp server ip-pool market",
+            "network 192.168.2.0 24",
+            "tftp-server ip-address 192.168.1.40",
+            "gateway-list 192.168.2.1",
+            "bootfile-name market.cfg",
+            "quit",
+            "dhcp server ip-pool rd",
+            "network 192.168.3.0 24",
+            "tftp-server ip-address 192.168.1.40",
+            "gateway-list 192.168.3.1",
+            "bootfile-name rd.cfg",
+            "quit",
+            "ip route-static 192.168.2.0 24 192.168.1.41",
+            "ip route-static 192.168.3.0 24 192.168.1.43",
+            "quit"
+          ]
+        },
+        {
+          "role": "SwitchB",
+          "commands": [
+            "system-view",
+            "vlan 2",
+            "port ten-gigabitethernet 1/0/3",
+            "quit",
+            "interface vlan-interface 2",
+            "ip address 192.168.1.41 24",
+            "quit",
+            "vlan 3",
+            "port ten-gigabitethernet 1/0/1",
+            "port ten-gigabitethernet 1/0/2",
+            "quit",
+            "interface vlan-interface 3",
+            "ip address 192.168.2.1 24",
+            "quit",
+            "dhcp enable",
+            "interface vlan-interface 3",
+            "dhcp select relay",
+            "dhcp relay server-address 192.168.1.42"
+          ]
+        },
+        {
+          "role": "SwitchC",
+          "commands": [
+            "system-view",
+            "vlan 2",
+            "port ten-gigabitethernet 1/0/3",
+            "quit",
+            "interface vlan-interface 2",
+            "ip address 192.168.1.43 24",
+            "quit",
+            "vlan 3",
+            "port ten-gigabitethernet 1/0/1",
+            "port ten-gigabitethernet 1/0/2",
+            "quit",
+            "interface vlan-interface 3",
+            "ip address 192.168.3.1 24",
+            "quit",
+            "dhcp enable",
+            "interface vlan-interface 3",
+            "dhcp select relay",
+            "dhcp relay server-address 192.168.1.42"
+          ]
+        }
+      ],
+      "verification": "(1) Switch D、Switch E、Switch F和Switch G在没有配置文件的情况下启动。启动成功后，在Switch A上查看地址池中的地址绑定信息。\n<SwitchA> display dhcp server ip-in-use\nIP address Client-identifier/ Lease expiration Type\nHardware address\n192.168.2.2 3030-3066-2e65-3233- May 6 05:21:25 2013 Auto(C)\n642e-3561-6633-2d56-\n6c61-6e2d-696e-7465-\n7266-6163-6533\n192.168.2.3 3030-3066-2e65-3230- May 6 05:22:50 2013 Auto(C)\n302e-3232-3033-2d56-\n6c61-6e2d-696e-7465-\n7266-6163-6533\n192.168.3.2 3030-6530-2e66-6330- May 6 05:23:15 2013 Auto(C)\n302e-3335-3131-2d56-\n6c61-6e2d-696e-7465-\n7266-6163-6531\n192.168.3.3 3030-6530-2e66-6330- May 6 05:24:10 2013 Auto(C)\n302e-3335-3135-2d56-\n6c61-6e2d-696e-7465-\n7266-6163-6532\n(2) 在Switch A上执行如下命令：\n<SwitchA> telnet 192.168.2.2\n(3) 输入用户名market、密码build22345后，可以登录Switch D或Switch E。",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124513_30005_0.htm",
+      "chapter_no": "09",
+      "chapter_title": "自动配置"
+    },
+    {
+      "id": "09.1.4.2",
+      "section_no": "1.4.2",
+      "title": "服务器自动配置举例（HTTP Tcl 方式）",
+      "requirement": "如 图1-3 所示，Switch A启动后自动从HTTP服务器获取Tcl脚本启动配置文件，并执行该文件，以实现：\n· 网络管理员能够通过Telnet方式登录、控制设备。\n· 登录设备时需要进行认证，以提供一定的安全保证。",
+      "topology": "图1-3 服务器自动配置组网图（HTTP Tcl 方式）",
+      "approach": "",
+      "steps": [
+        {
+          "role": "DeviceA",
+          "commands": [
+            "system-view",
+            "dhcp enable",
+            "dhcp server ip-pool 1",
+            "network 192.168.1.0 24",
+            "bootfile-name http://192.168.1.40/device.tcl"
+          ]
+        }
+      ],
+      "verification": "(1) Switch A在没有配置文件的情况下启动。启动成功后，在Device A上查看地址池中的地址绑定信息。\n<DeviceA> display dhcp server ip-in-use\nIP address Client identifier/ Lease expiration Type\nHardware address\n192.168.1.2 0030-3030-632e-3239- Dec 12 17:41:15 2013 Auto(C)\n3035-2e36-3736-622d-\n4574-6830-2f30-2f32\n(2) 在Device A上执行如下命令：\n<SwitchA> telnet 192.168.1.2\n(3) 输入用户名user、密码hello22345后，用户可以登录Switch A。",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124513_30005_0.htm",
+      "chapter_no": "09",
+      "chapter_title": "自动配置"
+    },
+    {
+      "id": "09.1.4.3",
+      "section_no": "1.4.3",
+      "title": "服务器自动配置举例（HTTP Python 方式）",
+      "requirement": "如 图1-4 所示，Switch A启动后自动从HTTP服务器获取Python脚本启动配置文件，并执行该文件，以实现：\n· 网络管理员能够通过Telnet方式登录、控制设备。\n· 登录设备时需要进行认证，以提供一定的安全保证。",
+      "topology": "图1-4 服务器自动配置组网图（HTTP Python 方式）",
+      "approach": "",
+      "steps": [
+        {
+          "role": "DeviceA",
+          "commands": [
+            "system-view",
+            "dhcp enable",
+            "dhcp server ip-pool 1",
+            "network 192.168.1.0 24",
+            "bootfile-name http://192.168.1.40/device.py"
+          ]
+        }
+      ],
+      "verification": "(1) Switch A在没有配置文件的情况下启动。启动成功后，在Device A上查看地址池中的地址绑定信息。\n<DeviceA> display dhcp server ip-in-use\nIP address Client identifier/ Lease expiration Type\nHardware address\n192.168.1.2 0030-3030-632e-3239- Dec 12 17:41:15 2013 Auto(C)\n3035-2e36-3736-622d-\n4574-6830-2f30-2f32\n(2) 在Device A上执行如下命令：\n<DeviceA> telnet 192.168.1.2\n(3) 输入用户名user、密码hello22345后，用户可以登录Switch A。",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124513_30005_0.htm",
+      "chapter_no": "09",
+      "chapter_title": "自动配置"
+    },
+    {
+      "id": "09.1.4.4",
+      "section_no": "1.4.4",
+      "title": "服务器自动配置实现IRF 零配置举例",
+      "requirement": "如 图1-5 所示，Switch A和Switch B通过管理以太网口分别与HTTP服务器和Device A相连。Device A上开启DHCP服务。为网络中的设备动态分配192.168.1.0/24网段的IP地址。\n现要求通过自动配置实现Switch A和Switch B根据脚本自动执行IRF配置的相关命令。然后再连接Switch A和Switch B之间的线缆，完成IRF的建立。",
+      "topology": "图1-5 服务器自动配置实现IRF 零配置组网图",
+      "approach": "",
+      "steps": [
+        {
+          "role": "DeviceA",
+          "commands": [
+            "system-view",
+            "dhcp enable",
+            "dhcp server ip-pool 1",
+            "network 192.168.1.0 24",
+            "bootfile-name http://192.168.1.40/device.py",
+            "quit",
+            "interface ten-gigabitethernet 1/0/1",
+            "dhcp select server",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "下面以Switch A为例验证设备是否成功组成IRF，Switch B和Switch A类似，不再赘述。\n# 显示IRF中所有成员设备的相关信息。\n<Switch A> display irf\nMemberID Slot Role Priority CPU-Mac Description\n1 1 Standby 1 00e0-fc0f-8c02 ---\n*+2 1 Master 30 00e0-fc0f-8c14 ---\n--------------------------------------------------\n* indicates the device is the master.\n+ indicates the device through which the user logs in.\nThe Bridge MAC of the IRF is: 000c-1000-1111\nAuto upgrade : yes\nMac persistent : always\nDomain ID : 0\nAuto merge : yes\n以上显示信息表明IRF已经成功建立。",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124513_30005_0.htm",
+      "chapter_no": "09",
+      "chapter_title": "自动配置"
+    },
+    {
+      "id": "12.1.6.1",
+      "section_no": "1.6.1",
+      "title": "Python基础配置举例",
+      "requirement": "使用Python脚本，下载main.cfg和backup.cfg两个配置文件到设备上，并设置为下次主用配置文件和备用配置文件。",
+      "topology": "图1-1 Python典型配置举例组网图",
+      "approach": "",
+      "steps": [
+        {
+          "role": "Sysname",
+          "commands": [
+            "tftp 192.168.1.26 get test.py",
+            "python flash:/test.py",
+            "startup saved-configuration flash:/main.cfg main",
+            "startup saved-configuration flash:/backup.cfg backup",
+            "display startup"
+          ]
+        }
+      ],
+      "verification": "",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124516_30005_0.htm",
+      "chapter_no": "12",
+      "chapter_title": "Python配置"
+    },
+    {
+      "id": "14.1.20.1",
+      "section_no": "1.20.1",
+      "title": "LLDP 基本功能配置举例",
+      "requirement": "· NMS（Network Management System，网络管理系统）与Switch A相连，Switch A通过接口Ten-GigabitEthernet1/0/1和Ten-GigabitEthernet1/0/2分别与MED设备和Switch B相连。\n· 通过在Switch A和Switch B上配置LLDP功能，使NMS可以对Switch A与MED设备之间、以及Switch A与Switch B之间链路的通信情况进行判断。",
+      "topology": "图1-5 LLDP基本功能配置组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "SwitchA",
+          "commands": [
+            "system-view",
+            "lldp global enable",
+            "interface ten-gigabitethernet 1/0/1",
+            "lldp enable",
+            "lldp admin-status rx",
+            "quit",
+            "interface ten-gigabitethernet 1/0/2",
+            "lldp enable",
+            "lldp admin-status rx",
+            "quit"
+          ]
+        },
+        {
+          "role": "SwitchB",
+          "commands": [
+            "system-view",
+            "lldp global enable",
+            "interface ten-gigabitethernet 1/0/1",
+            "lldp enable",
+            "lldp admin-status tx",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "# 显示Switch A上全局和所有接口的LLDP状态信息。\n[SwitchA] display lldp status\nGlobal status of LLDP: Enable\nBridge mode of LLDP: customer-bridge\nThe current number of LLDP neighbors: 2\nThe current number of CDP neighbors: 0\nLLDP neighbor information last changed time: 0 days, 0 hours, 4 minutes, 40 seconds\nTransmit interval : 30s\nFast transmit interval : 1s\nTransmit credit max : 5\nHold multiplier : 4\nReinit delay : 2s\nTrap interval : 30s\nFast start times : 4\nLLDP status information of port 1 [Ten-GigabitEthernet1/0/1]:\nLLDP agent nearest-bridge:\nPort status of LLDP : Enable\nAdmin s tatus : R x _Only\nTrap flag : No\nMED trap flag : No\nPolling interval : 0s\nNum ber of LLDP neighbors : 1\nNumber of MED neighbors : 1\nNumber of CDP neighbors : 0\nNumber of sent optional TLV : 21\nNumber of received unknown TLV : 0\nLLDP agent nearest-nontpmr:\nPort status of LLDP : Enable\nAdmin status : Disable\nTrap flag : No\nMED trap flag : No\nPolling interval : 0s\nNumber of LLDP neighbors : 0\nNumber of MED neighbors : 0\nNumber of CDP neighbors : 0\nNumber of sent optional TLV : 1\nNumber of received unknown TLV : 0\nLLDP agent nearest-customer:\nPort status of LLDP : Enable\nAdmin status : Disable\nTrap flag : No\nMED trap flag : No\nPolling interval : 0s\nNumber of LLDP neighbors : 0\nNumber of MED neighbors : 0\nNumber of CDP neighbors : 0\nNumber of sent optional TLV : 16\nNumber of received unknown TLV : 0\nLLDP status information of port 2 [Ten-GigabitEthernet1/0/2]:\nLLDP agent nearest-bridge:\nPort status of LLDP : Enable\nAdmin s tatus : R x _Only\nTrap flag : No\nMED trap flag : No\nPolling interval : 0s\nNum ber of LLDP neighbors : 1\nNumber of MED neighbors : 0\nNumber of CDP neighbors : 0\nNumber of sent optional TLV : 21\nNumber of received unknown TLV : 3\nLLDP agent nearest-nontpmr:\nPort status of LLDP : Enable\nAdmin status : Disable\nTrap flag : No\nMED trap flag : No\nPolling interval : 0s\nNumber of LLDP neighbors : 0\nNumber of MED neighbors : 0\nNumber of CDP neighbors : 0\nNumber of sent optional TLV : 1\nNumber of received unknown TLV : 0\nLLDP agent nearest-customer:\nPort status of LLDP : Enable\nAdmin status : Disable\nTrap flag : No\nMED trap flag : No\nPolling interval : 0s\nNumber of LLDP neighbors : 0\nNumber of MED neighbors : 0\nNumber of CDP neighbors : 0\nNumber of sent optional TLV : 16\nNumber of received unknown TLV : 0\n由此可见，Switch A的接口Ten-GigabitEthernet1/0/1上连接了一个MED邻居设备，Ten-GigabitEthernet1/0/2上则连接了一个非MED邻居设备，且这两个接口的LLDP工作模式都为Rx，即只接收而不发送LLDP报文。\n# 将Switch A和Switch B间的链路断掉后，再显示Switch A上所有接口的LLDP状态信息。\n[SwitchA] display lldp status\nGlobal status of LLDP: Enable\nThe current number of LLDP neighbors: 1\nThe current number of CDP neighbors: 0\nLLDP neighbor information last changed time: 0 days, 0 hours, 5 minutes, 20 seconds\nTransmit interval : 30s\nFast transmit interval : 1s\nTransmit credit max : 5\nHold multiplier : 4\nReinit delay : 2s\nTrap interval : 30s\nFast start times : 4\nLLDP status information of port 1 [Ten-GigabitEthernet1/0/1]:\nLLDP agent nearest-bridge:\nPort status of LLDP : Enable\nAdmin status : Rx_Only\nTrap flag : No\nMED trap flag : No\nPolling interval : 0s\nNumber of LLDP neighbors : 1\nNumber of MED neighbors : 1\nNumber of CDP neighbors : 0\nNumber of sent optional TLV : 0\nNumber of received unknown TLV : 5\nLLDP agent nearest-nontpmr:\nPort status of LLDP : Enable\nAdmin status : Disabl\nTrap flag : No\nMED trap flag : No\nPolling interval : 0s\nNumber of LLDP neighbors : 0\nNumber of MED neighbors : 0\nNumber of CDP neighbors : 0\nNumber of sent optional TLV : 1\nNumber of received unknown TLV : 0\nLLDP status information of port 2 [Ten-GigabitEthernet1/0/2]:\nLLDP agent nearest-bridge:\nPort status of LLDP : Enable\nAdmin status : Rx_Only\nTrap flag : No\nMED trap flag : No\nPolling interval : 0s\nNum ber of LLDP neighbors : 0\nNumber of MED neighbors : 0\nNumber of CDP neighbors : 0\nNumber of sent optional TLV : 0\nNumber of received unknown TLV : 0\nLLDP agent nearest-nontpmr:\nPort status of LLDP : Enable\nAdmin status : Disable\nTrap flag : No\nMED trap flag : No\nPolling interval : 0s\nNumber of LLDP neighbors : 0\nNumber of MED neighbors : 0\nNumber of CDP neighbors : 0\nNumber of sent optional TLV : 1\nNumber of received unknown TLV : 0\nLLDP agent nearest-customer:\nPort status of LLDP : Enable\nAdmin status : Disable\nTrap flag : No\nMED trap flag : No\nPolling interval : 0s\nNumber of LLDP neighbors : 0\nNumber of MED neighbors : 0\nNumber of CDP neighbors : 0\nNumber of sent optional TLV : 16\nNumber of received unknown TLV : 0\n由此可见，Switch A的接口Ten-GigabitEthernet1/0/2上已经没有任何邻居设备了。",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124536_30005_0.htm",
+      "chapter_no": "14",
+      "chapter_title": "LLDP配置"
+    },
+    {
+      "id": "14.1.20.2",
+      "section_no": "1.20.2",
+      "title": "LLDP 兼容CDP功能配置举例",
+      "requirement": "· Switch A通过接口Ten-GigabitEthernet1/0/1和Ten-GigabitEthernet1/0/2分别与两部Cisco的IP电话相连，这两部IP电话发送的Tagged语音数据。\n· 在Switch A上配置VLAN ID为2的Voice VLAN，通过在Switch A上配置LLDP兼容CDP功能使IP电话完成Voice VLAN的自动配置，以使语音数据流被限制在Voice VLAN内，与其他数据流区分开来。",
+      "topology": "图1-6 LLDP兼容CDP功能配置组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "SwitchA",
+          "commands": [
+            "system-view",
+            "vlan 2",
+            "quit",
+            "interface ten-gigabitethernet 1/0/1",
+            "port link-type trunk",
+            "voice-vlan 2 enable",
+            "quit",
+            "interface ten-gigabitethernet 1/0/2",
+            "port link-type trunk",
+            "voice-vlan 2 enable",
+            "quit",
+            "lldp global enable",
+            "lldp compliance cdp",
+            "interface ten-gigabitethernet 1/0/1",
+            "lldp enable",
+            "lldp admin-status txrx",
+            "lldp compliance admin-status cdp txrx",
+            "quit",
+            "interface ten-gigabitethernet 1/0/2",
+            "lldp enable",
+            "lldp admin-status txrx",
+            "lldp compliance admin-status cdp txrx",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "# 显示Switch A上的邻居信息。\n[SwitchA] display lldp neighbor-information\nCDP neighbor-information of port 1 [ Ten-GigabitEthernet1/0/1 ]:\nLLDP agent nearest-bridge:\nCDP neighbor index : 1\nChassis ID : SEP00141CBCDBFE\nPort ID : Port 1\nCDP neighbor-information of port 2 [ Ten-GigabitEthernet1/0/2 ]:\nLLDP agent nearest-bridge:\nCDP neighbor index : 2\nChassis ID : SEP00141CBCDBFF\nPort ID : Port 1\n由此可见，Switch A已发现了分别连接在接口Ten-GigabitEthernet1/0/1和Ten-GigabitEthernet1/0/2上的IP电话，并获取到了相关的设备信息。",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124536_30005_0.htm",
+      "chapter_no": "14",
+      "chapter_title": "LLDP配置"
+    },
+    {
+      "id": "15.1.6.1",
+      "section_no": "1.6.1",
+      "title": "STP 协议L2PT配置举例",
+      "requirement": "· CE 1和CE 2为用户A的处于不同地域的边缘设备，PE 1和PE 2为运营商网络的边缘设备。其中，CE 1的桥MAC地址为00e0-fc02-5800，CE 2的桥MAC地址为00e0-fc02-5802。\n· PE与CE间相连的接口均为属于VLAN 2的Access接口；而运营商网络中各设备间相连的接口均为Trunk类型，并允许所有VLAN的报文通过。\n· 用户A的网络中已启用MSTP功能，要求通过配置使CE 1和 CE 2可以跨越运营商网络进行统一的生成树计算，其中Tunnel报文的组播目的MAC地址为0100-0ccd-cdd0。",
+      "topology": "图1-4 STP 协议L2PT配置组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "PE1",
+          "commands": [
+            "system-view",
+            "l2protocol tunnel-dmac 0100-0ccd-cdd0",
+            "vlan 2",
+            "quit",
+            "interface ten-gigabitethernet 1/0/1",
+            "port access vlan 2",
+            "undo stp enable",
+            "l2protocol stp tunnel dot1q",
+            "quit",
+            "interface ten-gigabitethernet 1/0/2",
+            "port link-type trunk",
+            "port trunk permit vlan all",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "用户A网络中的MSTP采用缺省配置。\n# 在CE 2上显示生成树的根桥信息。\n<CE2> display stp root\nMST ID Root Bridge ID ExtPathCost IntPathCost Root Port\n0 32768.00e0-fc02-580 0 0 0\n从显示信息可以看出，CE 2上生成树的根桥为CE 1，说明CE 2参与了生成树计算，STP报文透传成功。\n# 在PE 1上显示生成树的根桥信息。\n[PE1] display stp root\nMST ID Root Bridge ID ExtPathCost IntPathCost Root Port\n0 32768.0cda-41c5-ba50 0 0\n从显示信息可以看出，PE 1上生成树的根桥不为CE 1，说明运营商网络未参与CE 1和CE 2所在的生成树的计算。",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124537_30005_0.htm",
+      "chapter_no": "15",
+      "chapter_title": "L2PT配置"
+    },
+    {
+      "id": "15.1.6.2",
+      "section_no": "1.6.2",
+      "title": "LACP 协议L2PT配置举例",
+      "requirement": "· CE 1和CE 2为用户A的处于不同地域网络的边缘设备，PE 1和PE 2为运营商网络的边缘设备。其中，CE 1的桥MAC地址为0001-0000-0000，CE 2的桥MAC地址为0004-0000-0000。\n· 在CE 1和CE 2上分别配置以太网链路聚合功能，并要求实现CE 1和CE 2可以跨越运营商网络进行链路聚合。其中，CE 1的接口Ten-GigabitEthernet1/0/1、Ten-GigabitEthernet1/0/2分别与CE 2的接口Ten-GigabitEthernet1/0/1、Ten-GigabitEthernet1/0/2组成链路。",
+      "topology": "图1-5 LACP协议L2PT配置组网图\n‌",
+      "approach": "运营商网络为用户A分配的VLAN为VLAN 2和VLAN 3。\n为保证以太网链路聚合功能的正常工作，需通过配置VLAN保证聚合成员口之间点对点通讯：配置PE上与CE相连的接口为Trunk类型，PE上接口Ten-GigabitEthernet1/0/1的PVID为2，不允许VLAN 3通过，接口Ten-GigabitEthernet1/0/2的PVID为3，不允许VLAN 2通过。\n同时，因为CE向PE发送的报文可能携带私网VLAN Tag（本例中用户VLAN均为VLAN 1），为使PE向CE发送的报文保留私网VLAN Tag且不被修改，需要在PE的接口Ten-GigabitEthernet1/0/1和Ten-GigabitEthernet1/0/2上开启QinQ功能，运营商网络中各设备间相连的接口均为Trunk类型，并允许所有VLAN通过。",
+      "steps": [
+        {
+          "role": "CE1",
+          "commands": [
+            "system-view",
+            "interface bridge-aggregation 1",
+            "port link-type access",
+            "link-aggregation mode dynamic",
+            "quit",
+            "interface ten-gigabitethernet 1/0/1",
+            "port link-aggregation group 1",
+            "quit",
+            "interface ten-gigabitethernet 1/0/2",
+            "port link-aggregation group 1",
+            "quit"
+          ]
+        },
+        {
+          "role": "PE1",
+          "commands": [
+            "system-view",
+            "vlan 2",
+            "quit",
+            "vlan 3",
+            "quit",
+            "interface ten-gigabitethernet 1/0/1",
+            "port link-mode bridge",
+            "port link-type trunk",
+            "port trunk permit vlan 2",
+            "port trunk pvid vlan 2",
+            "qinq enable",
+            "l2protocol lacp tunnel dot1q",
+            "quit",
+            "interface ten-gigabitethernet 1/0/2",
+            "port link-mode bridge",
+            "port link-type trunk",
+            "port trunk permit vlan 3",
+            "port trunk pvid vlan 3",
+            "qinq enable",
+            "l2protocol lacp tunnel dot1q",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "# 在CE 1上显示成员端口上链路聚合的详细信息。\n[CE1] display link-aggregation member-port\nFlags: A -- LACP_Activity, B -- LACP_Timeout, C -- Aggregation,\nD -- Synchronization, E -- Collecting, F -- Distributing,\nG -- Defaulted, H -- Expired\nTen-GigabitEthernet1/0/1:\nAggregate Interface: Bridge-Aggregation1\nLocal:\nPort Number: 3\nPort Priority: 32768\nOper-Key: 1\nFlag: {ACDEF}\nRemote:\nSystem ID: 0x8000, 0004-0000-0000\nPort Number: 3\nPort Priority: 32768\nOper-Key: 1\nFlag: {ACDEF}\nReceived LACP Packets: 23 packet(s)\nIllegal: 0 packet(s)\nSent LACP Packets: 26 packet(s)\nTen-GigabitEthernet1/0/2:\nAggregate Interface: Bridge-Aggregation1\nLocal:\nPort Number: 4\nPort Priority: 32768\nOper-Key: 1\nFlag: {ACDEF}\nRemote:\nSystem ID: 0x8000, 0004-0000-0000\nPort Number: 4\nPort Priority: 32768\nOper-Key: 1\nFlag: {ACDEF}\nReceived LACP Packets: 10 packet(s)\nIllegal: 0 packet(s)\nSent LACP Packets: 13 packet(s)\n# 在CE 2上显示成员端口上链路聚合的详细信息。\n[CE2] display link-aggregation member-port\nFlags: A -- LACP_Activity, B -- LACP_Timeout, C -- Aggregation,\nD -- Synchronization, E -- Collecting, F -- Distributing,\nG -- Defaulted, H -- Expired\nTen-GigabitEthernet1/0/1:\nAggregate Interface: Bridge-Aggregation1\nLocal:\nPort Number: 3\nPort Priority: 32768\nOper-Key: 1\nFlag: {ACDEF}\nRemote:\nSystem ID: 0x8000, 0001-0000-0000\nPort Number: 3\nPort Priority: 32768\nOper-Key: 1\nFlag: {ACDEF}\nReceived LACP Packets: 23 packet(s)\nIllegal: 0 packet(s)\nSent LACP Packets: 26 packet(s)\nTen-GigabitEthernet1/0/2:\nAggregate Interface: Bridge-Aggregation1\nLocal:\nPort Number: 4\nPort Priority: 32768\nOper-Key: 1\nFlag: {ACDEF}\nRemote:\nSystem ID: 0x8000, 0001-0000-0000\nPort Number: 4\nPort Priority: 32768\nOper-Key: 1\nFlag: {ACDEF}\nReceived LACP Packets: 10 packet(s)\nIllegal: 0 packet(s)\nSent LACP Packets: 13 packet(s)\n从显示信息可以看出，CE 1与CE 2跨越运营商网络进行链路聚合成功。",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124537_30005_0.htm",
+      "chapter_no": "15",
+      "chapter_title": "L2PT配置"
+    },
+    {
+      "id": "16.1.5.1",
+      "section_no": "1.5.1",
+      "title": "PPPoE Relay 配置举例",
+      "requirement": "Host通过Switch采用PPPoE接入方式接入Router。其中，Switch作为PPPoE中继，Router作为PPPoE Server并通过PPP地址池为用户分配IPv4地址等信息。",
+      "topology": "图1-4 PPPoE Relay配置组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "Switch",
+          "commands": [
+            "system-view",
+            "system-view"
+          ]
+        }
+      ],
+      "verification": "以太网上各主机安装PPPoE客户端软件后，配置好用户名和密码（此处为user1和123456TESTplat&!）就能使用PPPoE协议，通过设备Router接入到Internet。",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124538_30005_0.htm",
+      "chapter_no": "16",
+      "chapter_title": "PPPoE Relay配置"
+    },
+    {
+      "id": "17.1.5.1",
+      "section_no": "1.5.1",
+      "title": "业务环回组基本组网配置举例",
+      "requirement": "设备上的所有以太网端口都支持Tunnel业务类型，通过配置将端口Ten-GigabitEthernet1/0/1～Ten-GigabitEthernet1/0/3加入到业务环回组中以实现对Tunnel业务类型的支持。",
+      "topology": "",
+      "approach": "",
+      "steps": [
+        {
+          "role": "Sysname",
+          "commands": [
+            "system-view",
+            "service-loopback group 1 type tunnel",
+            "interface ten-gigabitethernet 1/0/1",
+            "port service-loopback group 1",
+            ":y",
+            "quit",
+            "interface ten-gigabitethernet 1/0/2",
+            "port service-loopback group 1",
+            ":y",
+            "quit",
+            "interface ten-gigabitethernet 1/0/3",
+            "port service-loopback group 1",
+            ":y",
+            "quit",
+            "interface tunnel 1 mode gre"
+          ]
+        }
+      ],
+      "verification": "",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124539_30005_0.htm",
+      "chapter_no": "17",
+      "chapter_title": "业务环回组配置"
+    },
+    {
+      "id": "22.1.10.1",
+      "section_no": "1.10.1",
+      "title": "DHCPv6-Only 场景中的SAVI配置举例",
+      "requirement": "如 图1-1 所示，在Switch上配置SAVI，满足如下用户需求：\n· DHCPv6客户端只能通过DHCPv6方式获取IPv6地址。\n· 从端口Ten-GigabitEthernet1/0/2和Ten-GigabitEthernet1/0/3上收到的DHCPv6协议报文、ND协议报文（除RA、RR报文）和IPv6数据报文基于DHCPv6 Snooping绑定表项做源地址的合法性检查。",
+      "topology": "图1-1 配置DHCPv6-Only 场景组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "Switch",
+          "commands": [
+            "system-view",
+            "ipv6 savi strict",
+            "vlan 2",
+            "port ten-gigabitethernet 1/0/1 ten-gigabitethernet 1/0/2 ten-gigabitethernet 1/0/3",
+            "quit",
+            "ipv6 dhcp snooping enable",
+            "interface ten-gigabitethernet 1/0/1",
+            "ipv6 dhcp snooping trust",
+            "quit",
+            "interface ten-gigabitethernet 1/0/2",
+            "ipv6 dhcp snooping binding record",
+            "quit",
+            "interface ten-gigabitethernet 1/0/3",
+            "ipv6 dhcp snooping binding record",
+            "quit",
+            "vlan 2",
+            "ipv6 nd detection enable",
+            "quit",
+            "interface ten-gigabitethernet 1/0/2",
+            "ipv6 verify source ip-address mac-address",
+            "quit",
+            "interface ten-gigabitethernet 1/0/3",
+            "ipv6 verify source ip-address mac-address",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124631_30005_0.htm",
+      "chapter_no": "22",
+      "chapter_title": "SAVI配置"
+    },
+    {
+      "id": "22.1.10.2",
+      "section_no": "1.10.2",
+      "title": "SLAAC-Only 场景中的SAVI配置举例",
+      "requirement": "如 图1-2 所示，在Switch B上配置SAVI，满足如下用户需求：\n· 主机只能通过无状态地址自动配置方式获取地址。\n· VLAN 2内端口收到的所有DHCPv6协议报文被丢弃。\n· 从端口Ten-GigabitEthernet1/0/1和Ten-GigabitEthernet1/0/2上收到的ND协议报文和IPv6数据报文基于ND Snooping绑定表项做源地址合法性的检查。",
+      "topology": "图1-2 配置SLAAC-Only 场景组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "SwitchB",
+          "commands": [
+            "system-view",
+            "ipv6 savi strict",
+            "vlan 2",
+            "port ten-gigabitethernet 1/0/1 ten-gigabitethernet 1/0/2 ten-gigabitethernet 1/0/3",
+            "quit",
+            "vlan 2",
+            "ipv6 nd snooping enable global",
+            "ipv6 nd detection enable",
+            "quit",
+            "ipv6 dhcp snooping enable",
+            "interface ten-gigabitethernet 1/0/3",
+            "ipv6 nd detection trust",
+            "quit",
+            "interface ten-gigabitethernet 1/0/1",
+            "ipv6 verify source ip-address mac-address",
+            "quit",
+            "interface ten-gigabitethernet 1/0/2",
+            "ipv6 verify source ip-address mac-address",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124631_30005_0.htm",
+      "chapter_no": "22",
+      "chapter_title": "SAVI配置"
+    },
+    {
+      "id": "22.1.10.3",
+      "section_no": "1.10.3",
+      "title": "DHCPv6 与SLAAC混合场景中的SAVI配置举例",
+      "requirement": "如 图1-3 所示，在Switch B上配置SAVI，满足如下用户需求：\n· 主机可以通过DHCPv6方式和无状态地址自动配置方式获取地址。\n· 从端口Ten-GigabitEthernet1/0/3、Ten-GigabitEthernet1/0/4和Ten-GigabitEthernet1/0/5上收到的DHCPv6协议报文、ND协议报文和IPv6数据报文基于DHCPv6 Snooping绑定表项和ND Snooping绑定表项做源地址合法性检查。",
+      "topology": "图1-3 配置DHCPv6 与SLAAC混合场景组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "SwitchB",
+          "commands": [
+            "system-view",
+            "ipv6 savi strict",
+            "vlan 2",
+            "port ten-gigabitethernet 1/0/1 ten-gigabitethernet 1/0/2 ten-gigabitethernet 1/0/3 ten-gigabitethernet 1/0/4 ten-gigabitethernet 1/0/5",
+            "ipv6 dhcp snooping enable",
+            "interface ten-gigabitethernet 1/0/3",
+            "ipv6 dhcp snooping binding record",
+            "quit",
+            "interface ten-gigabitethernet 1/0/4",
+            "ipv6 dhcp snooping binding record",
+            "quit",
+            "interface ten-gigabitethernet 1/0/5",
+            "ipv6 dhcp snooping binding record",
+            "quit",
+            "interface ten-gigabitethernet 1/0/1",
+            "ipv6 dhcp snooping trust",
+            "quit",
+            "vlan 2",
+            "ipv6 nd snooping enable global",
+            "ipv6 nd detection enable",
+            "quit",
+            "interface ten-gigabitethernet 1/0/2",
+            "ipv6 nd detection trust",
+            "quit",
+            "interface ten-gigabitethernet 1/0/3",
+            "ipv6 verify source ip-address mac-address",
+            "quit",
+            "interface ten-gigabitethernet 1/0/4",
+            "ipv6 verify source ip-address mac-address",
+            "quit",
+            "interface ten-gigabitethernet 1/0/5",
+            "ipv6 verify source ip-address mac-address"
+          ]
+        }
+      ],
+      "verification": "",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124631_30005_0.htm",
+      "chapter_no": "22",
+      "chapter_title": "SAVI配置"
+    },
+    {
+      "id": "23.1.8.1",
+      "section_no": "1.8.1",
+      "title": "与局域网直连非对称模式配置举例",
+      "requirement": "如 图1-5 所示，局域网中的合法用户地址前缀为2000::/64和2001::/64。在Decice B和Device C的局域网侧接口Vlan-interface10上均配置SAVA功能，满足如下需求：\n· Device C收到IPv6前缀为2001::/64的IPv6路由条目后生成对应的SAVA表项。\n· Device C的局域网侧接口收到局域网中用户发送的报文后基于SAVA表项做源地址的合法性检查，对有对应表项的报文进行接收和转发。",
+      "topology": "图1-5 配置与局域网直连模式SAVA 配置组网图\n设备\n接口\nIPv6地址\n设备\n接口\nIPv6地址\nDevice A\nVlan-int20\n192:168::12:1/120\nDevice B\nVlan-int10\n2001::1/64\nVlan-int30\n192:168::22:1/120\nVlan-int20\n192:168::22:2/120\nDevice C\nVlan-int10\n2000::2/64\nVlan-int30\n192:168::12:2/120",
+      "approach": "",
+      "steps": [
+        {
+          "role": "DeviceB",
+          "commands": [
+            "system-view",
+            "interface vlan-interface 10",
+            "ipv6 sava enable",
+            "route-policy ttt permit node 10",
+            "if-match interface vlan-interface 10",
+            "apply tag 100",
+            "quit",
+            "ospfv3 100",
+            "import-route direct route-policy ttt",
+            "quit"
+          ]
+        },
+        {
+          "role": "DeviceC",
+          "commands": [
+            "system-view",
+            "interface vlan-interface 10",
+            "ipv6 sava enable",
+            "ipv6 sava import remote-route-tag 100",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "# 在Device C上查看SAVA前缀表项同步信息是否正确。\n[DeviceC] display ipv6 sava\nIPv6 SAVA entry count: 2\nDestination: 2000:: Prefix length: 64\nInterface: Vlan-int10 Flags: L\nDestination: 2001:: Prefix length: 64\nInterface: Vlan-int10 Flags: R\n以上信息表示Device C学到了2001::前缀的SAVA表项。Device C收到源IPv6地址的前缀为2001::的用户发送的报文后，可以接受并转发。",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124632_30005_0.htm",
+      "chapter_no": "23",
+      "chapter_title": "SAVA配置"
+    },
+    {
+      "id": "23.1.8.2",
+      "section_no": "1.8.2",
+      "title": "与局域网非直连模式配置举例（OSPFv3 ）",
+      "requirement": "如 图1-6 所示，骨干网设备Device B、Device C、Device D与Device E之间运行OSPFv3协议，满足如下用户需求：\n· 在Device B和Device D与Device A相邻的接口Vlan-interface30和Vlan-interface40上开启SAVA域内地址检查功能。\n· 在Device D上部署到达局域网的静态路由，指定下一跳为Device A。同时开启OSPFv3的链路标记继承功能，并将到达局域网的路由条目打上路由标记值，实现对局域网静态路由标识。\n· Device B与Device A之间通过OSPFv3协议同步局域网路由。在Device B上开启OSPFv3的链路标记继承功能，并在Device B的Vlan-interface30上配置链路标记值，实现对局域网动态路由标识。\n· 在骨干网边界设备Device B与Device D上对局域网用户报文基于SAVA表项做源地址合法性的检查。",
+      "topology": "图1-6 与局域网非直连模式（OSPFv3 ）SAVA配置组网图\n设备\n接口\nIPv6地址\n设备\n接口\nIPv6地址\nDevice A\nVlan-int10\n2001::2/64\nDevice B\nVlan-int30\n192:168::12:2/120\nVlan-int20\n2000::2/64\nVlan-int20\n192:168::34:3/120\nVlan-int30\n192:168::12:1/120\nVlan-int40\n192:168::22:1/120\nDevice C\nVlan-int20\n192:168::34:4/120\nDevice D\nVlan-int40\n192:168::22:2/120\nVlan-int10\n192:168::46:4/120\nVlan-int20\n192:168::56:5/120\nDevice E\nVlan-int20\n192:168::56:6/120\nVlan-int10\n192:168::46:6/120",
+      "approach": "",
+      "steps": [
+        {
+          "role": "DeviceA",
+          "commands": [
+            "system-view",
+            "ospfv3 1",
+            "router-id 1.1.1.1",
+            "quit",
+            "interface vlan-interface 10",
+            "ospfv3 1 area 0.0.0.0",
+            "quit",
+            "interface vlan-interface 30",
+            "ospfv3 1 area 0.0.0.0",
+            "quit"
+          ]
+        },
+        {
+          "role": "DeviceB",
+          "commands": [
+            "system-view",
+            "ospfv3 1",
+            "router-id 2.2.2.2",
+            "quit",
+            "interface vlan-interface 30",
+            "ospfv3 1 area 0.0.0.0",
+            "quit",
+            "interface vlan-interface 20",
+            "ospfv3 1 area 0.0.0.0",
+            "quit",
+            "ospfv3 1",
+            "link-tag inherit enable",
+            "quit",
+            "interface vlan-interface 30",
+            "ospfv3 link-tag 100",
+            "ipv6 sava enable",
+            "ipv6 sava import remote-route-tag 100",
+            "quit"
+          ]
+        },
+        {
+          "role": "DeviceD",
+          "commands": [
+            "system-view",
+            "ipv6 route-static 2000:: 64 vlan-interface 40 FE80::1 tag 100",
+            "route-policy sava permit node 10",
+            "if-match interface vlan-interface 40",
+            "quit",
+            "ospfv3 1",
+            "router-id 4.4.4.4",
+            "quit",
+            "interface vlan-interface 20",
+            "ospfv3 1 area 0.0.0.0",
+            "quit",
+            "ospfv3 1",
+            "import-route static route-policy sava",
+            "link-tag inherit enable",
+            "quit",
+            "interface vlan-interface 40",
+            "ipv6 sava enable",
+            "ipv6 sava import remote-route-tag 100",
+            "quit"
+          ]
+        },
+        {
+          "role": "DeviceC",
+          "commands": [
+            "system-view",
+            "ospfv3 1",
+            "router-id 3.3.3.3",
+            "quit",
+            "interface vlan-interface 40",
+            "ospfv3 1 area 0.0.0.0",
+            "quit",
+            "interface vlan-interface 10",
+            "ospfv3 1 area 0.0.0.0",
+            "quit"
+          ]
+        },
+        {
+          "role": "DeviceE",
+          "commands": [
+            "system-view",
+            "ospfv3 1",
+            "router-id 5.5.5.5",
+            "quit",
+            "interface vlan-interface 20",
+            "ospfv3 1 area 0.0.0.0",
+            "quit",
+            "interface vlan-interface 10",
+            "ospfv3 1 area 0.0.0.0",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "# 在Device D上查看SAVA表项。\n[DeviceD] display ipv6 sava\nIPv6 SAVA entry count: 4\nDestination:192:168::12:0 Prefix length: 120\nInterface: Vlan-int40 Flags: R\nDestination:192:168::22:0 Prefix length: 120\nInterface: Vlan-int40 Flags: L\nDestination: 2000:: Prefix length: 64\nInterface: Vlan-int40 Flags: L\nDestination: 2001:: Prefix length: 64\nInterface: Vlan-int40 Flags: R\n以上信息表示，Device D上已经学习到了前缀为2000::和2001::的SAVA表项。Device D收到源IPv6地址的前缀为2000::和2001::的用户发送的报文后，可以接受并转发。\n# 在Device B上查看SAVA表项。\n[DeviceB] display ipv6 sava\nIPv6 SAVA entry count: 3\nDestination:192:168::12:0 Prefix length: 120\nInterface: Vlan-int30 Flags: L\nDestination: 2000:: Prefix length: 64\nInterface: Vlan-int30 Flags: R\nDestination: 2001:: Prefix length: 64\nInterface: Vlan-int30 Flags: L\nInterface: XGE1/0/1 Flags: L\n以上信息表示，Device B上已经学习到了前缀为2000::和2001::的SAVA表项。Device B收到源IPv6地址的前缀为2000::和2001::的用户发送的报文后，可以接受并转发。",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124632_30005_0.htm",
+      "chapter_no": "23",
+      "chapter_title": "SAVA配置"
+    },
+    {
+      "id": "23.1.8.3",
+      "section_no": "1.8.3",
+      "title": "与局域网非直连模式配置举例（IPv6 IS-IS ）",
+      "requirement": "如 图1-7 所示，在DeviceB和Device D与Device A相邻的接口Vlan-interface30和Vlan-interface40上使能SAVA域内地址检查，满足如下用户需求：\n· 骨干网路由器Device B、Device C、Device D与Device E之间运行IPv6 IS-IS协议。\n· 在Device D上部署到达局域网的静态路由，指定下一跳为Device A。同时开启IPv6 IS-IS的链路标记继承功能，并将到达局域网的路由条目打上路由标记值，实现对局域网静态路由标识。\n· Device B与Device A之间通过IPv6 IS-IS协议同步局域网路由，在Device B上开启IPv6 IS-IS的链路标记继承功能，并在Device B的Vlan-interface30上配置链路标记值，实现对局域网动态路由标识。\n· 在骨干网边界设备Device D与Device B上对局域网用户报文基于SAVA表项做源地址合法性的检查。",
+      "topology": "图1-7 与局域网非直连模式（IPv6 IS-IS ）SAVA配置组网图\n设备\n接口\nIPv6地址\n设备\n接口\nIPv6地址\nDevice A\nVlan-int10\n2001::2/64\nDevice B\nVlan-int30\n192:168::12:2/120\nVlan-int20\n2000::2/64\nVlan-int20\n192:168::34:3/120\nVlan-int30\n192:168::12:1/120\nVlan-int40\n192:168::22:1/120\nDevice C\nVlan-int20\n192:168::34:4/120\nDevice D\nVlan-int40\n192:168::22:2/120\nVlan-int10\n192:168::46:4/120\nVlan-int20\n192:168::56:5/120\nDevice E\nVlan-int20\n192:168::56:6/120\nVlan-int10\n192:168::46:6/120",
+      "approach": "",
+      "steps": [
+        {
+          "role": "DeviceA",
+          "commands": [
+            "system-view",
+            "isis 1",
+            "is-level level-2",
+            "network-entity 10.0000.0000.0001.00",
+            "cost-style wide",
+            "address-family ipv6",
+            "quit",
+            "quit",
+            "interface vlan-interface 10",
+            "isis ipv6 enable 1",
+            "quit",
+            "interface vlan-interface 30",
+            "isis ipv6 enable 1",
+            "quit"
+          ]
+        },
+        {
+          "role": "DeviceB",
+          "commands": [
+            "system-view",
+            "isis 1",
+            "is-level level-2",
+            "network-entity 10.0000.0000.0002.00",
+            "cost-style wide",
+            "address-family ipv6",
+            "quit",
+            "quit",
+            "interface vlan-interface 30",
+            "isis ipv6 enable 1",
+            "quit",
+            "interface vlan-interface 20",
+            "isis ipv6 enable 1",
+            "quit",
+            "isis 1",
+            "address-family ipv6",
+            "link-tag inherit enable",
+            "quit",
+            "quit",
+            "interface vlan-interface 30",
+            "isis ipv6 link-tag 100",
+            "ipv6 sava enable",
+            "ipv6 sava import remote-route-tag 100",
+            "quit"
+          ]
+        },
+        {
+          "role": "DeviceD",
+          "commands": [
+            "system-view",
+            "ipv6 route-static 2000:: 64 vlan-interface 40 FE80::1 tag 100",
+            "route-policy sava permit node 10",
+            "if-match interface vlan-interface 40",
+            "quit",
+            "isis 1",
+            "is-level level-2",
+            "network-entity 10.0000.0000.0004.00",
+            "cost-style wide",
+            "address-family ipv6",
+            "quit",
+            "quit",
+            "interface vlan-interface 20",
+            "isis ipv6 enable 1",
+            "quit",
+            "isis 1",
+            "address-family ipv6",
+            "import-route static route-policy sava level-2",
+            "link-tag inherit enable",
+            "quit",
+            "quit",
+            "interface vlan-interface 40",
+            "ipv6 sava enable",
+            "ipv6 sava import remote-route-tag 100",
+            "quit"
+          ]
+        },
+        {
+          "role": "DeviceC",
+          "commands": [
+            "system-view",
+            "isis 1",
+            "is-level level-2",
+            "network-entity 10.0000.0000.0003.00",
+            "cost-style wide",
+            "address-family ipv6",
+            "quit",
+            "quit",
+            "interface vlan-interface 40",
+            "isis ipv6 enable 1",
+            "quit",
+            "interface vlan-interface 10",
+            "isis ipv6 enable 1",
+            "quit"
+          ]
+        },
+        {
+          "role": "DeviceE",
+          "commands": [
+            "system-view",
+            "isis 1",
+            "is-level level-2",
+            "network-entity 10.0000.0000.0005.00",
+            "cost-style wide",
+            "address-family ipv6",
+            "quit",
+            "quit",
+            "interface vlan-interface 20",
+            "isis ipv6 enable 1",
+            "quit",
+            "interface vlan-interface 10",
+            "isis ipv6 enable 1",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "# 在Device D上查看SAVA表项。\n[DeviceD] display ipv6 sava\nIPv6 SAVA entry count: 3\nDestination:192:168::22:0 Prefix length: 120\nInterface: Vlan-int40 Flags: L\nDestination: 2000:: Prefix length: 64\nInterface: Vlan-int40 Flags: L\nDestination: 2001:: Prefix length: 64\nInterface: Vlan-int40 Flags: R\n以上信息表示，Device D上已经学习到了前缀为2000::和2001::的SAVA表项。Device D收到源IPv6地址的前缀为2000::和2001::的用户发送的报文后，可以接受并转发。\n# 在Device B上查看SAVA表项。\n[ DeviceB] display ipv6 sava\nIPv6 SAVA entry count: 3\nDestination:192:168::12:0 Prefix length: 120\nInterface: Vlan-int30 Flags: L\nDestination: 2000:: Prefix length: 64\nInterface: Vlan-int30 Flags: R\nDestination: 2001:: Prefix length: 64\nInterface: Vlan-int30 Flags: L\n以上信息表示，Device B上已经学习到了前缀为2000::和2001::的SAVA表项。Device B收到源IPv6地址的前缀为2000::和2001::的用户发送的报文后，可以接受并转发。",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124632_30005_0.htm",
+      "chapter_no": "23",
+      "chapter_title": "SAVA配置"
+    },
+    {
+      "id": "23.1.8.4",
+      "section_no": "1.8.4",
+      "title": "与局域网非直连跨AS 场景配置举例",
+      "requirement": "如 图1-8 所示，在Device B和Device D连接Device A相邻的接口Vlan-interface30和Vlan-interface40上配置SAVA，满足如下用户需求：\n· 从接口Vlan-interface30局域网用户报文基于SAVA表项做源地址合法性的检查。\n· 配置远端路由tag值标识，自治域内部Device B和Device C、Device D和Device E通过IGP协议如OSPFv3交互路由信息，自治域之间Device C和Device E通过BGP协议交互路由信息，各设备收到tag值标识的远端同步路由条目后进行SAVA表项的同步。",
+      "topology": "图1-8 与局域网非直连跨AS 场景SAVA配置组网图\n设备\n接口\nIPv6地址\n设备\n接口\nIPv6地址\nDevice A\nVlan-int10\n2001::2/64\nDevice B\nVlan-int30\n192:168::12:2/120\nVlan-int20\n2000::2/64\nVlan-int20\n192:168::23:2/120\nVlan-int30\n192:168::12:1/120\nVlan-int40\n192:168::22:1/120\nDevice C\nVlan-int20\n192:168::23:3/120\nDevice D\nVlan-int40\n192:168::22:2/120\nVlan-int10\n192:168::34:3/120\nVlan-int20\n192:168::45:4/120\nDevice E\nVlan-int20\n192:168::45:5/120\nVlan-int10\n192:168::34:4/120",
+      "approach": "",
+      "steps": [
+        {
+          "role": "DeviceB",
+          "commands": [
+            "system-view",
+            "ipv6 route-static 2001:: 64 vlan-interface 30 FE80::1 tag 100",
+            "route-policy sava permit node 10",
+            "if-match interface vlan-interface 30",
+            "quit",
+            "ospfv3 1",
+            "router-id 2.2.2.2",
+            "quit",
+            "interface vlan-interface 20",
+            "ospfv3 1 area 0.0.0.0",
+            "quit",
+            "ospfv3 1",
+            "import-route static route-policy sava",
+            "quit",
+            "interface vlan-interface 30",
+            "ipv6 sava enable",
+            "ipv6 sava import remote-route-tag 100",
+            "quit"
+          ]
+        },
+        {
+          "role": "DeviceD",
+          "commands": [
+            "system-view",
+            "ipv6 route-static 2000:: 64 vlan-interface 40 FE80::1 tag 100",
+            "route-policy sava permit node 10",
+            "if-match interface vlan-interface 40",
+            "quit",
+            "ospfv3 1",
+            "router-id 4.4.4.4",
+            "quit",
+            "interface vlan-interface 20",
+            "ospfv3 1 area 0.0.0.0",
+            "quit",
+            "ospfv3 1",
+            "import-route static route-policy sava",
+            "quit",
+            "interface vlan-interface 40",
+            "ipv6 sava enable",
+            "ipv6 sava import remote-route-tag 100",
+            "quit"
+          ]
+        },
+        {
+          "role": "DeviceC",
+          "commands": [
+            "route-policy sava-exp permit node 0",
+            "if-match tag 100",
+            "apply community 10:10",
+            "quit",
+            "bgp 100",
+            "router-id 3.3.3.3",
+            "peer 192:168::34:4 as 200",
+            "address-family ipv6",
+            "peer 192:168::34:4 enable",
+            "peer 192:168::34:4 advertise-community",
+            "import-route ospfv3 1",
+            "peer 192:168::34:4 route-policy sava-exp export",
+            "quit",
+            "quit",
+            "ip community-list 1 permit 10:10",
+            "route-policy sava-imp permit node 0",
+            "if-match community 1",
+            "apply tag 100",
+            "quit",
+            "bgp 100",
+            "address-family ipv6",
+            "peer 192:168::34:4 route-policy sava-imp import",
+            "quit",
+            "quit",
+            "ospfv3 1",
+            "router-id 3.3.3.3",
+            "quit",
+            "interface vlan-interface 20",
+            "ospfv3 1 area 0.0.0.0",
+            "quit",
+            "ospfv3 1",
+            "import-route bgp4+",
+            "quit"
+          ]
+        },
+        {
+          "role": "DeviceE",
+          "commands": [
+            "route-policy sava-exp permit node 0",
+            "if-match tag 100",
+            "apply community 10:10",
+            "quit",
+            "bgp 200",
+            "router-id 5.5.5.5",
+            "peer 192:168::34:3 as 100",
+            "address-family ipv6",
+            "peer 192:168::34:3 enable",
+            "peer 192:168::34:3 advertise-community",
+            "import-route ospfv3",
+            "peer 192:168::34:3 route-policy sava-exp export",
+            "quit",
+            "quit",
+            "ip community-list 1 permit 10:10",
+            "route-policy sava-imp permit node 0",
+            "if-match community 1",
+            "apply tag 100",
+            "quit",
+            "bgp 200",
+            "address-family ipv6",
+            "peer 192:168::34:3 route-policy sava-imp import",
+            "quit",
+            "quit",
+            "ospfv3 1",
+            "router-id 5.5.5.5",
+            "quit",
+            "interface vlan-interface 20",
+            "ospfv3 1 area 0.0.0.0",
+            "quit",
+            "ospfv3 1",
+            "import-route bgp4+",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "# 在Device D上查看SAVA表项。\n[ DeviceD] display ipv6 sava\nIPv6 SAVA entry count: 3\nDestination:192:168::22:0 Prefix length: 120\nInterface: Vlan-int40 Flags: L\nDestination: 2000:: Prefix length: 64\nInterface: Vlan-int40 Flags: L\nDestination: 2001:: Prefix length: 64\nInterface: Vlan-int40 Flags: R\n以上信息表示，Device D上已经学习到了前缀为2000::和2001::的SAVA表项。Device D收到源IPv6地址的前缀为2000::和2001::的用户发送的报文后，可以接受并转发。\n# 在Device B上查看SAVA表项。\n[ DeviceB] display ipv6 sava\nIPv6 SAVA entry count: 3\nDestination:192:168::12:0 Prefix length: 120\nInterface: Vlan-int30 Flags: L\nDestination: 2000:: Prefix length: 64\nInterface: Vlan-int30 Flags: R\nDestination: 2001:: Prefix length: 64\nInterface: Vlan-int30 Flags: L\n以上信息表示，Device B上已经学习到了前缀为2000::和2001::的SAVA表项。Device B收到源IPv6地址的前缀为2000::和2001::的用户发送的报文后，可以接受并转发。",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124632_30005_0.htm",
+      "chapter_no": "23",
+      "chapter_title": "SAVA配置"
+    },
+    {
+      "id": "24.1.8.1",
+      "section_no": "1.8.1",
+      "title": "树型组网配置举例",
+      "requirement": "如 图1-2 所示，Host A、Host B和Host C配置静态IP地址，所有设备都在VLAN 100内。为了实现主机之间二层隔离，同时又可以通过Gateway进行三层互通，在Switch A和Switch B上开启MFF功能。为了实现主机与Server互通，需要手工配置网络中部署服务器的IP地址。Switch A和Switch B通过Switch C连接到Gateway。Gateway的IP地址为10.1.1.100/24，Server和网络相连的网卡的IP地址为10.1.1.200/24。",
+      "topology": "图1-2 树型组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "SwitchA",
+          "commands": [
+            "vlan 100",
+            "mac-forced-forwarding default-gateway 10.1.1.100",
+            "mac-forced-forwarding server 10.1.1.200",
+            "arp snooping enable",
+            "quit",
+            "interface ten-gigabitethernet 1/0/1",
+            "mac-forced-forwarding network-port"
+          ]
+        },
+        {
+          "role": "SwitchB",
+          "commands": [
+            "vlan 100",
+            "mac-forced-forwarding default-gateway 10.1.1.100",
+            "mac-forced-forwarding server 10.1.1.200",
+            "arp snooping enable",
+            "quit",
+            "interface ten-gigabitethernet 1/0/2",
+            "mac-forced-forwarding network-port"
+          ]
+        }
+      ],
+      "verification": "",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124633_30005_0.htm",
+      "chapter_no": "24",
+      "chapter_title": "MFF配置"
+    },
+    {
+      "id": "24.1.8.2",
+      "section_no": "1.8.2",
+      "title": "环型组网配置举例",
+      "requirement": "如 图1-3 所示，Host A、Host B和Host C配置静态IP地址，网络中存在环路，所有设备都在VLAN 100内。为了实现主机之间二层隔离，同时又可以通过Gateway进行三层互通，在Switch A和Switch B上开启MFF功能。为了实现主机与Server互通，需要手工配置网络中部署服务器的IP地址。Switch A和Switch B通过Switch C连接到Gateway。Gateway的IP地址为10.1.1.100/24，Server和网络相连的网卡的IP地址为10.1.1.200/24。",
+      "topology": "图1-3 环型组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "SwitchA",
+          "commands": [
+            "stp global enable",
+            "vlan 100",
+            "mac-forced-forwarding default-gateway 10.1.1.100",
+            "mac-forced-forwarding server 10.1.1.200",
+            "arp snooping enable",
+            "quit",
+            "interface ten-gigabitethernet 1/0/2",
+            "mac-forced-forwarding network-port",
+            "quit",
+            "interface ten-gigabitethernet 1/0/3",
+            "mac-forced-forwarding network-port"
+          ]
+        },
+        {
+          "role": "SwitchB",
+          "commands": [
+            "stp global enable",
+            "vlan 100",
+            "mac-forced-forwarding default-gateway 10.1.1.100",
+            "mac-forced-forwarding server 10.1.1.200",
+            "arp snooping enable",
+            "quit",
+            "interface ten-gigabitethernet 1/0/1",
+            "mac-forced-forwarding network-port",
+            "quit",
+            "interface ten-gigabitethernet 1/0/3",
+            "mac-forced-forwarding network-port"
+          ]
+        },
+        {
+          "role": "SwitchC",
+          "commands": [
+            "system-view",
+            "stp global enable"
+          ]
+        }
+      ],
+      "verification": "",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124633_30005_0.htm",
+      "chapter_no": "24",
+      "chapter_title": "MFF配置"
+    },
+    {
+      "id": "26.1.7.1",
+      "section_no": "1.7.1",
+      "title": "自动重启设备进入FIPS 模式",
+      "requirement": "自动重启设备进入FIPS模式，并采用Console口登录FIPS模式的设备。",
+      "topology": "",
+      "approach": "",
+      "steps": [
+        {
+          "role": "Sysname",
+          "commands": [
+            "system-view",
+            "fips mode enable",
+            ":y",
+            ":y",
+            "display fips status",
+            "more fips-startup.cfg"
+          ]
+        }
+      ],
+      "verification": "",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124635_30005_0.htm",
+      "chapter_no": "26",
+      "chapter_title": "FIPS配置"
+    },
+    {
+      "id": "26.1.7.2",
+      "section_no": "1.7.2",
+      "title": "手动重启设备进入FIPS模式",
+      "requirement": "手动重启设备进入FIPS模式，并采用Console口登录FIPS模式的设备。",
+      "topology": "",
+      "approach": "",
+      "steps": [
+        {
+          "role": "Sysname",
+          "commands": [
+            "system-view",
+            "password-control enable",
+            "password-control composition type-number 4 type-length 1",
+            "password-control length 15",
+            "local-user test class manage",
+            "password simple 12345zxcvb!@#$%ZXCVB",
+            "authorization-attribute user-role network-admin",
+            "service-type terminal",
+            "quit",
+            "fips mode enable",
+            ":y",
+            ":n",
+            "save",
+            ":y",
+            ":y",
+            "quit",
+            "delete flash:/startup.mdb",
+            ":y",
+            "reboot",
+            "display fips status"
+          ]
+        }
+      ],
+      "verification": "",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124635_30005_0.htm",
+      "chapter_no": "26",
+      "chapter_title": "FIPS配置"
+    },
+    {
+      "id": "26.1.7.3",
+      "section_no": "1.7.3",
+      "title": "自动重启设备退出FIPS 模式",
+      "requirement": "当前用户已使用Console口登录到FIPS模式，要求自动重启设备退出FIPS模式。",
+      "topology": "",
+      "approach": "",
+      "steps": [
+        {
+          "role": "Sysname",
+          "commands": [
+            "undo fips mode enable",
+            ":y",
+            ":y",
+            "display fips status"
+          ]
+        }
+      ],
+      "verification": "",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124635_30005_0.htm",
+      "chapter_no": "26",
+      "chapter_title": "FIPS配置"
+    },
+    {
+      "id": "26.1.7.4",
+      "section_no": "1.7.4",
+      "title": "手动重启设备退出FIPS 模式",
+      "requirement": "当前用户已使用Console登录到FIPS模式，用户名为test、密码为12345zxcvb!@#$%ZXCVB，要求手动重启设备退出FIPS模式。",
+      "topology": "",
+      "approach": "",
+      "steps": [
+        {
+          "role": "Sysname",
+          "commands": [
+            "undo fips mode enable",
+            ":y",
+            ":n",
+            "save",
+            ":y",
+            ":y",
+            "quit",
+            "delete flash:/startup.mdb",
+            ":y",
+            "reboot",
+            "display fips status"
+          ]
+        }
+      ],
+      "verification": "",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124635_30005_0.htm",
+      "chapter_no": "26",
+      "chapter_title": "FIPS配置"
+    },
+    {
+      "id": "27.1.13.1",
+      "section_no": "1.13.1",
+      "title": "面向客户端模式配置举例",
+      "requirement": "用户通过Device的端口Ten-GigabitEthernet1/1/1接入网络，认证服务器为RADIUS服务器。设备对该端口接入的用户进行802.1X认证以控制其访问外网，为保证数据帧传输的安全性，有以下具体要求：\n· 要求用户和Device之间的数据通信进行MACsec保护，且加密报文的密钥通过MKA协议协商获得。\n· MACsec加密偏移量为30字节。\n· 开启MACsec重播保护功能，配置重播保护窗口大小为100。\n· 配置严格的MACsec校验。",
+      "topology": "图1-5 面向客户端模式MACsec配置组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "AAA",
+          "commands": [
+            "system-view",
+            "radius scheme radius1",
+            "primary authentication 10.1.1.1",
+            "primary accounting 10.1.1.1",
+            "key authentication simple name",
+            "key accounting simple name",
+            "user-name-format without-domain",
+            "quit",
+            "domain bbb",
+            "authentication lan-access radius-scheme radius1",
+            "authorization lan-access radius-scheme radius1",
+            "accounting lan-access radius-scheme radius1",
+            "quit",
+            "interface ten-GigabitEthernet 1/1/1",
+            "dot1x",
+            "dot1x port-method portbased",
+            "dot1x mandatory-domain bbb",
+            "quit",
+            "dot1x",
+            "dot1x authentication-method eap"
+          ]
+        },
+        {
+          "role": "MACsec",
+          "commands": [
+            "mka policy pls",
+            "confidentiality-offset 30",
+            "replay-protection enable",
+            "replay-protection window-size 100",
+            "validation mode strict",
+            "quit",
+            "interface ten-GigabitEthernet 1/1/1",
+            "mka apply policy pls",
+            "macsec desire",
+            "mka enable",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "配置完成后，用户可以使用 display 命令查看设备上MACsec的运行情况。\n# 查看Device上的MACsec运行信息。\n[Device] display macsec interface ten-GigabitEthernet 1/1/1 verbose\nInterface Ten-GigabitEthernet1/1/1\nProtect frames : Yes\nActive MKA policy : pls\nReplay protection : Enabled\nReplay window size : 100 frames\nConfidentiality offset : 30 bytes\nValidation mode : Strict\nIncluded SCI : No\nSCI conflict : No\nCipher suite : GCM-AES-128\nMKA life time : 6 seconds\nTransmit secure channel:\nSCI : 00E00100000A0006\nElapsed time: 00h:02m:07s\nCurrent SA : AN 0 PN 1\nReceive secure channels:\nSCI : 00E0020000000106\nElapsed time: 00h:02m:03s\nCurrent SA : AN 0 LPN 1\nPrevious SA : AN N/A LPN N/A\n# 用户上线之后，查看Device上的MKA会话信息。\n[Device] display mka session interface ten-GigabitEthernet 1/1/1 verbose\nInterface Ten-GigabitEthernet1/1/1\nTx-SCI : 00E00100000A0006\nPriority : 0\nCapability: 3\nCKN for participant: 1234\nKey server : Yes\nMI (MN) : A1E0D2897596817209CD2307 (2509)\nLive peers : 1\nPotential peers : 0\nPrincipal actor : Yes\nMKA session status : Secured\nConfidentiality offset: 30 bytes\nCurrent SAK status : Rx & Tx\nCurrent SAK AN : 0\nCurrent SAK KI (KN) : A1E0D2897596817209CD230700000002 (2)\nPrevious SAK status : N/A\nPrevious SAK AN : N/A\nPrevious SAK KI (KN) : N/A\nLive peer list:\nMI MN Priority Capability Rx-SCI\nB2CAF896C9BFE2ABFB135E63 2512 0 3 00E0020000000106",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124636_30005_0.htm",
+      "chapter_no": "27",
+      "chapter_title": "MACSec配置"
+    },
+    {
+      "id": "27.1.13.2",
+      "section_no": "1.13.2",
+      "title": "面向设备模式配置举例",
+      "requirement": "Device A和Device B相连，要求两台设备之间的数据通信进行MACsec保护，具体要求如下：\n· MACsec加密偏移量为30字节。\n· 开启MACsec重播保护功能，重播保护窗口大小为100。\n· 开启严格的MACsec校验。\n· 两台设备使用的CAK均为静态配置，CKN为E9AC，CAK为09DB3EF1。\n· 由Device A作为密钥服务器。",
+      "topology": "图1-6 面向设备模式MACsec配置组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "DeviceA",
+          "commands": [
+            "system-view",
+            "interface ten-GigabitEthernet 1/1/1",
+            "macsec desire",
+            "mka priority 5",
+            "mka psk ckn E9AC cak simple 09DB3EF1",
+            "macsec confidentiality-offset 30",
+            "macsec replay-protection enable",
+            "macsec replay-protection window-size 100",
+            "macsec validation mode strict",
+            "mka enable",
+            "quit"
+          ]
+        },
+        {
+          "role": "DeviceB",
+          "commands": [
+            "system-view",
+            "interface ten-GigabitEthernet 1/1/1",
+            "macsec desire",
+            "mka priority 10",
+            "mka psk ckn E9AC cak simple 09DB3EF1",
+            "macsec confidentiality-offset 30",
+            "macsec replay-protection enable",
+            "macsec replay-protection window-size 100",
+            "macsec validation mode strict",
+            "mka enable",
+            "quit"
+          ]
+        }
+      ],
+      "verification": "配置完成后，用户可以使用 display 命令查看设备上MACsec的运行情况。\n# 查看DeviceA的MACsec运行信息。\n[DeviceA] display macsec interface ten-GigabitEthernet 1/1/1 verbose\nInterface Ten-GigabitEthernet1/1/1\nProtect frames : Yes\nReplay protection : Enabled\nReplay window size : 100 frames\nConfidentiality offset : 30 bytes\nValidation mode : Strict\nIncluded SCI : No\nSCI conflict : No\nCipher suite : GCM-AES-128\nMKA life time : 6 seconds\nTransmit secure channel:\nSCI : 00E00100000A0006\nElapsed time: 00h:05m:00s\nCurrent SA : AN 0 PN 1\nReceive secure channels:\nSCI : 00E0020000000106\nElapsed time: 00h:03m:18s\nCurrent SA : AN 0 LPN 1\nPrevious SA : AN N/A LPN N/A\n# 查看DeviceA上的MKA会话信息。\n[DeviceA] display mka session interface ten-GigabitEthernet 1/1/1 verbose\nInterface Ten-GigabitEthernet1/1/1\nTx-SCI : 00E00100000A0006\nPriority : 5\nCapability: 3\nCKN for participant: E9AC\nKey server : Yes\nMI (MN) : 85E004AF49934720AC5131D3 (182)\nLive peers : 1\nPotential peers : 0\nPrincipal actor : Yes\nMKA session status : Secured\nConfidentiality offset: 30 bytes\nCurrent SAK status : Rx & Tx\nCurrent SAK AN : 0\nCurrent SAK KI (KN) : 85E004AF49934720AC5131D300000003 (3)\nPrevious SAK status : N/A\nPrevious SAK AN : N/A\nPrevious SAK KI (KN) : N/A\nLive peer list:\nMI MN Priority Capability Rx-SCI\n12A1677D59DD211AE86A0128 182 10 3 00E0020000000106\n# 查看DeviceB上的MACsec运行信息。\n[DeviceB]display macsec interface ten-GigabitEthernet 1/1/1 verbose\nInterface Ten-GigabitEthernet1/1/1\nProtect frames : Yes\nReplay protection : Enabled\nReplay window size : 100 frames\nConfidentiality offset : 30 bytes\nValidation mode : Strict\nIncluded SCI : No\nSCI conflict : No\nCipher suite : GCM-AES-128\nMKA life time : 6 seconds\nTransmit secure channel:\nSCI : 00E0020000000106\nElapsed time: 00h:05m:36s\nCurrent SA : AN 0 PN 1\nReceive secure channels:\nSCI : 00E00100000A0006\nElapsed time: 00h:03m:21s\nCurrent SA : AN 0 LPN 1\nPrevious SA : AN N/A LPN N/A\n# 查看DeviceB上的MKA会话信息。\n[DeviceB] display mka session interface ten-GigabitEthernet 1/1/1 verbose\nInterface Ten-GigabitEthernet1/1/1\nTx-SCI : 00E0020000000106\nPriority : 10\nCapability: 3\nCKN for participant: E9AC\nKey server : No\nMI (MN) : 12A1677D59DD211AE86A0128 (1219)\nLive peers : 1\nPotential peers : 0\nPrincipal actor : Yes\nMKA session status : Secured\nConfidentiality offset: 30 bytes\nCurrent SAK status : Rx & Tx\nCurrent SAK AN : 0\nCurrent SAK KI (KN) : 85E004AF49934720AC5131D300000003 (3)\nPrevious SAK status : N/A\nPrevious SAK AN : N/A\nPrevious SAK KI (KN) : N/A\nLive peer list:\nMI MN Priority Capability Rx-SCI\n85E004AF49934720AC5131D3 1216 5 3 00E00100000A0006",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124636_30005_0.htm",
+      "chapter_no": "27",
+      "chapter_title": "MACSec配置"
+    },
+    {
+      "id": "30.1.9.1",
+      "section_no": "1.9.1",
+      "title": "IP-SGT 策略随行基本配置举例",
+      "requirement": "(1) 组网由接入层（Access）、汇聚层（Leaf）和核心层（Spine）组成。汇聚层与核心层之间采用VXLAN组网，汇聚层与接入层之间采用VLAN组网，通过Overlay技术实现大二层，同时采用分布式网关达到终端IP地址与位置解耦。\n(2) 接入设备作为认证点设备，完成用户认证；Spine和Leaf设备作为执行点设备，接收从EIA服务器推送的IP-SGT映射信息，并执行相应的组策略。\n(3) 客户端采用有线方式接入，通过802.1X完成用户认证。\n(4) 将Host C和Host D所在网段192.168.1.0/24设置为IP-SGT按需地址网段。",
+      "topology": "图1-3 IP-SGT 策略随行基本组网图\n‌",
+      "approach": "",
+      "steps": [
+        {
+          "role": "DeviceC",
+          "commands": [
+            "system-view",
+            "cloud-management server domain 10.1.1.1",
+            "ipsgt enable",
+            "ipsgt on-demand ip 192.168.1.0 24"
+          ]
+        }
+      ],
+      "verification": "(1) 执行 display cloud-management state 命令查看云平台连接的状态，确认设备与云平台服务器已经建立云连接并进入Established状态，详细介绍请参见“网络管理和监控配置指导”的“云平台连接”。\n# 查看当前云平台连接的状态。\n<DeviceC> display cloud-management state\nCloud connection state : Established\nDevice state : Request_success\nCloud server address : 10.1.1.1\nCloud server domain name : 10.1.1.1\nCloud server port : 443\nConnected at : Mon Jan 24 07:47:24 2022\nDuration : 00d 03h 38m 17s\nProcess state : Message received\nFailure reason : N/A\n(2) 执行 display ipsgt state 命令查看当前IP-SGT策略随行功能的运行状态。\n# 查看当前IP-SGT策略随行功能的运行状态。\n<DeviceB> display ipsgt state\nGlobal IP-SGT parameters:\nIP-SGT: Enabled\nConnection status with:\nEIA server: Connected\nIPv4 routing management: Connected\nIPv6 routing management: Connected\nIP-SGT URL：\nhttp://10.1.1.1/ipsgtmgr/vim active\n(3) 执行 display ipsgt map 命令查看当前用户IP地址和微分段ID的映射关系。\n# 显示用户IP地址和微分段ID的映射关系。\n<DeviceB> display ipsgt map\nTotal IPv4 IP-SGT entries: 1\nMicrosegment ID：1\nIPv4 address Vpn-instance\n192.168.2.1 N/A\nTotal IPv6 IP-SGT entries: 0\n设备将根据微分段ID对应的组策略对用户业务流量进行控制。",
+      "source_url": "https://www.h3c.com/cn/d_202405/2124639_30005_0.htm",
+      "chapter_no": "30",
+      "chapter_title": "IP-SGT策略随行配置"
+    }
+  ]
+}

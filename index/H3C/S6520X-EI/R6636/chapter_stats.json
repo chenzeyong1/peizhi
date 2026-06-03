@@ -1,0 +1,290 @@
+{
+  "meta": {
+    "model": "S6520X-EI",
+    "version": "R6636",
+    "kind": "cg",
+    "generated_at": "2026-06-03T10:22:34.245691+08:00",
+    "chapters_total": 31
+  },
+  "chapters": {
+    "00": {
+      "no": "00",
+      "title": "前言",
+      "url": "https://www.h3c.com/cn/d_202405/2124504_30005_0.htm",
+      "html_size": 170040,
+      "scenario_count": 0,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/00-前言.html"
+    },
+    "01": {
+      "no": "01",
+      "title": "CLI配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124505_30005_0.htm",
+      "html_size": 270858,
+      "scenario_count": 0,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/01-CLI配置.html"
+    },
+    "02": {
+      "no": "02",
+      "title": "RBAC配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124506_30005_0.htm",
+      "html_size": 281920,
+      "scenario_count": 4,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/02-RBAC配置.html"
+    },
+    "03": {
+      "no": "03",
+      "title": "登录设备配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124507_30005_0.htm",
+      "html_size": 414752,
+      "scenario_count": 3,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/03-登录设备配置.html"
+    },
+    "04": {
+      "no": "04",
+      "title": "FTP和TFTP配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124508_30005_0.htm",
+      "html_size": 226450,
+      "scenario_count": 0,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/04-FTP和TFTP配置.html"
+    },
+    "05": {
+      "no": "05",
+      "title": "文件系统管理配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124509_30005_0.htm",
+      "html_size": 208206,
+      "scenario_count": 0,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/05-文件系统管理配置.html"
+    },
+    "06": {
+      "no": "06",
+      "title": "配置文件管理",
+      "url": "https://www.h3c.com/cn/d_202405/2124510_30005_0.htm",
+      "html_size": 239223,
+      "scenario_count": 0,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/06-配置文件管理.html"
+    },
+    "07": {
+      "no": "07",
+      "title": "软件升级配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124511_30005_0.htm",
+      "html_size": 236721,
+      "scenario_count": 1,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/07-软件升级配置.html"
+    },
+    "08": {
+      "no": "08",
+      "title": "ISSU配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124512_30005_0.htm",
+      "html_size": 363180,
+      "scenario_count": 5,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/08-ISSU配置.html"
+    },
+    "09": {
+      "no": "09",
+      "title": "自动配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124513_30005_0.htm",
+      "html_size": 239840,
+      "scenario_count": 4,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/09-自动配置.html"
+    },
+    "10": {
+      "no": "10",
+      "title": "设备管理配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124514_30005_0.htm",
+      "html_size": 346569,
+      "scenario_count": 0,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/10-设备管理配置.html"
+    },
+    "11": {
+      "no": "11",
+      "title": "Tcl配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124515_30005_0.htm",
+      "html_size": 159797,
+      "scenario_count": 0,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/11-Tcl配置.html"
+    },
+    "12": {
+      "no": "12",
+      "title": "Python配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124516_30005_0.htm",
+      "html_size": 214518,
+      "scenario_count": 1,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/12-Python配置.html"
+    },
+    "13": {
+      "no": "13",
+      "title": "License管理配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124517_30005_0.htm",
+      "html_size": 211176,
+      "scenario_count": 0,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/13-License管理配置.html"
+    },
+    "14": {
+      "no": "14",
+      "title": "LLDP配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124536_30005_0.htm",
+      "html_size": 335095,
+      "scenario_count": 2,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/14-LLDP配置.html"
+    },
+    "15": {
+      "no": "15",
+      "title": "L2PT配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124537_30005_0.htm",
+      "html_size": 188752,
+      "scenario_count": 2,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/15-L2PT配置.html"
+    },
+    "16": {
+      "no": "16",
+      "title": "PPPoE Relay配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124538_30005_0.htm",
+      "html_size": 216733,
+      "scenario_count": 1,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/16-PPPoE-Relay配置.html"
+    },
+    "17": {
+      "no": "17",
+      "title": "业务环回组配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124539_30005_0.htm",
+      "html_size": 161372,
+      "scenario_count": 1,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/17-业务环回组配置.html"
+    },
+    "18": {
+      "no": "18",
+      "title": "PFC配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124540_30005_0.htm",
+      "html_size": 165899,
+      "scenario_count": 0,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/18-PFC配置.html"
+    },
+    "19": {
+      "no": "19",
+      "title": "ARP攻击防御配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124628_30005_0.htm",
+      "html_size": 285534,
+      "scenario_count": 0,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/19-ARP攻击防御配置.html"
+    },
+    "20": {
+      "no": "20",
+      "title": "ND攻击防御配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124629_30005_0.htm",
+      "html_size": 206308,
+      "scenario_count": 0,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/20-ND攻击防御配置.html"
+    },
+    "21": {
+      "no": "21",
+      "title": "uRPF配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124630_30005_0.htm",
+      "html_size": 156009,
+      "scenario_count": 0,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/21-uRPF配置.html"
+    },
+    "22": {
+      "no": "22",
+      "title": "SAVI配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124631_30005_0.htm",
+      "html_size": 170999,
+      "scenario_count": 3,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/22-SAVI配置.html"
+    },
+    "23": {
+      "no": "23",
+      "title": "SAVA配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124632_30005_0.htm",
+      "html_size": 264463,
+      "scenario_count": 4,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/23-SAVA配置.html"
+    },
+    "24": {
+      "no": "24",
+      "title": "MFF配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124633_30005_0.htm",
+      "html_size": 178408,
+      "scenario_count": 2,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/24-MFF配置.html"
+    },
+    "25": {
+      "no": "25",
+      "title": "加密引擎配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124634_30005_0.htm",
+      "html_size": 185218,
+      "scenario_count": 0,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/25-加密引擎配置.html"
+    },
+    "26": {
+      "no": "26",
+      "title": "FIPS配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124635_30005_0.htm",
+      "html_size": 197927,
+      "scenario_count": 4,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/26-FIPS配置.html"
+    },
+    "27": {
+      "no": "27",
+      "title": "MACSec配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124636_30005_0.htm",
+      "html_size": 289618,
+      "scenario_count": 2,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/27-MACSec配置.html"
+    },
+    "28": {
+      "no": "28",
+      "title": "802.1X Client配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124637_30005_0.htm",
+      "html_size": 178901,
+      "scenario_count": 0,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/28-802.1X-Client配置.html"
+    },
+    "29": {
+      "no": "29",
+      "title": "微分段配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124638_30005_0.htm",
+      "html_size": 202066,
+      "scenario_count": 0,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/29-微分段配置.html"
+    },
+    "30": {
+      "no": "30",
+      "title": "IP-SGT策略随行配置",
+      "url": "https://www.h3c.com/cn/d_202405/2124639_30005_0.htm",
+      "html_size": 184473,
+      "scenario_count": 1,
+      "parsed": true,
+      "local_path": "/Users/chenzeyong/.codeflicker/remote-skills/h3c-config-helper/corpus/H3C/S6520X-EI/R6636/cg/30-IP-SGT策略随行配置.html"
+    }
+  }
+}
